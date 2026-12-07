@@ -8,6 +8,7 @@ window.HS_DATA = {
  },
  "categories": {
   "all": "All",
+  "game": "Games",
   "product": "Products",
   "ai": "AI & data",
   "edu": "Interactive learning",
@@ -15,6 +16,83 @@ window.HS_DATA = {
   "early": "Early work"
  },
  "works": [
+  {
+   "id": "space",
+   "date": "2026-12",
+   "year": "2026",
+   "category": "game",
+   "access": "live",
+   "featured": false,
+   "status": "Live",
+   "live": true,
+   "title": "Round Cat Ark: Purr",
+   "summary": "A portrait-mode tower defense for phones: vacuum robots storm the space station Purr, and the cat crew holds the line. Free, right in your phone's browser.",
+   "role": "Concept and production",
+   "growth": "My first phone web game taken from prototype to launch: 3D characters, level balance, onboarding, rewarded ads, and carrying saves across when the address changed.",
+   "highlights": [
+    "Place cat crew on the grid to stop a fleet of vacuums and robot sweepers.",
+    "20 cat crew members, four chapters, plus an endless mode.",
+    "Nothing to install and saves stay on your own device; ads only play when you tap 'watch an ad'."
+   ],
+   "stack": [
+    "Three.js",
+    "JavaScript",
+    "Web Audio",
+    "Cloudflare Workers"
+   ],
+   "cover": "assets/img/works/space-key.webp",
+   "links": [
+    {
+     "label": "Play",
+     "href": "https://space.hachimanstudio.com/"
+    }
+   ],
+   "gallery": [
+    "assets/img/works/space-key.webp",
+    "assets/img/works/space-title.webp"
+   ]
+  },
+  {
+   "id": "hachiman-farm",
+   "date": "2026-11",
+   "year": "2026",
+   "category": "game",
+   "access": "live",
+   "featured": false,
+   "status": "Playable demo",
+   "live": true,
+   "title": "Round Cat Tales: Hachiman Farm",
+   "summary": "A cozy pixel game: while their owner commutes to the city, orange tabby Hachiman and white cat Olleh run the farm and a little diner. The whole town knows; only the owner hasn't noticed.",
+   "role": "Concept and production",
+   "growth": "My first full game in Godot: time and days, farming, raising hens, running a diner, and touch controls for phones.",
+   "highlights": [
+    "Farm work the cat way: dig with paws, grow vegetables, look after the hens.",
+    "A little diner next to the farm: prep, cook and serve the animal guests.",
+    "The demo covers the first 14 days of spring, playable on the web and on Windows."
+   ],
+   "stack": [
+    "Godot 4.7",
+    "GDScript",
+    "Pixel art"
+   ],
+   "cover": "assets/img/works/farm-key.webp",
+   "links": [
+    {
+     "label": "Play on itch.io",
+     "href": "https://duicn187532.itch.io/hachiman-farm"
+    },
+    {
+     "label": "Full-screen web version",
+     "href": "https://hachiman-farm-godot.duicn187532.workers.dev/"
+    }
+   ],
+   "gallery": [
+    "assets/img/works/farm-key.webp",
+    "assets/img/works/farm-shot-1.webp",
+    "assets/img/works/farm-shot-2.webp",
+    "assets/img/works/farm-shot-3.webp"
+   ]
+  },
   {
    "id": "meetbook",
    "date": "2025-02",

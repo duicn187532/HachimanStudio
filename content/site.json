@@ -2,7 +2,8 @@
   "settings": {
     "email": "duicn187532@gmail.com",
     "github": "https://github.com/duicn187532",
-    "goatcounter": "duicn187532"
+    "goatcounter": "duicn187532",
+    "adsense": ""
   },
   "pages": {
     "index": {
@@ -38,6 +39,16 @@
     "og_description": {
       "zh": "八萬爸的個人作品集：把日常的麻煩做成好用的小工具。有想法卻不知道怎麼做，歡迎來信聊聊。",
       "en": "Hachiman's Dad's portfolio: turning everyday hassles into handy little tools. Have an idea but not sure how to build it? Drop me an email."
+    },
+    "privacy": {
+      "title": {
+        "zh": "隱私權政策｜HACHIMAN STUDIO 八萬工作室",
+        "en": "Privacy policy | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "八萬工作室網站與遊戲的隱私權政策：存檔、訪客統計、主機紀錄與獎勵廣告。",
+        "en": "Privacy policy for HACHIMAN STUDIO's websites and games: saves, visitor statistics, hosting logs and rewarded ads."
+      }
     }
   },
   "hero": {
@@ -51,7 +62,7 @@
     },
     "stats": [
       {
-        "num": "16",
+        "num": "18",
         "label": {
           "zh": "件作品",
           "en": "works"
@@ -81,14 +92,24 @@
       "en": "Not sure how to build yours? Email me"
     }
   },
+  "games": {
+    "heading": {
+      "zh": "八萬工作室的遊戲",
+      "en": "Games from HACHIMAN STUDIO"
+    },
+    "intro": {
+      "zh": "貓咪接下人類的工作：守太空站、顧牧場、開餐館。免費，打開網頁就能玩。",
+      "en": "Cats take on human jobs: guarding a space station, running a farm, cooking in a diner. Free to play in your browser."
+    }
+  },
   "about": {
     "heading": {
       "zh": "嗨，我是八萬爸。",
       "en": "Hi, I'm Hachiman's Dad."
     },
     "intro": {
-      "zh": "HACHIMAN STUDIO 八萬工作室是我的個人品牌，目前沒有登記營業，也不以營利為目的。工作室只有我一個人：網站上的作品有些是我獨立完成，有些是和同事、朋友合作，每件作品都寫著我負責的部分。",
-      "en": "HACHIMAN STUDIO is my personal brand. It is not a registered business and not run for profit. The studio is just me: some works here I built alone and some with colleagues and friends, and each one says which part was mine."
+      "zh": "HACHIMAN STUDIO 八萬工作室是我的個人品牌，目前沒有登記營業。概念諮詢不收費；遊戲裡的獎勵廣告收入，用來支付網域、主機和開發費用。工作室只有我一個人：網站上的作品有些是我獨立完成，有些是和同事、朋友合作，每件作品都寫著我負責的部分。",
+      "en": "HACHIMAN STUDIO is my personal brand. It is not a registered business. Concept consulting is free; the income from the opt-in rewarded ads in my games pays for the domain, hosting and development. The studio is just me: some works here I built alone and some with colleagues and friends, and each one says which part was mine."
     },
     "background": {
       "zh": "從銀行臨櫃起步，做過分行企業金融，現在在數位金融部規劃企業金融的數位產品(非技術職)。2023 年開始自學寫程式，2025 年進入資訊工程碩士在職專班，研究 LLM Agent 的記憶。",
@@ -109,8 +130,8 @@
       {
         "icon": "star",
         "title": {
-          "zh": "自學三年，16 件作品",
-          "en": "Three years self-taught, 16 works"
+          "zh": "自學三年，18 件作品",
+          "en": "Three years self-taught, 18 works"
         },
         "text": {
           "zh": "2023 年從一支爬蟲開始，現在有 3 套內部工具每天在用（合計約 150 人），也在部門裡開 JavaScript 與 Python 課。",
@@ -703,6 +724,13 @@
   },
   "categories": [
     {
+      "key": "game",
+      "label": {
+        "zh": "遊戲",
+        "en": "Games"
+      }
+    },
+    {
       "key": "product",
       "label": {
         "zh": "產品服務",
@@ -739,6 +767,22 @@
     }
   ],
   "statuses": [
+    {
+      "key": "上線中",
+      "label": {
+        "zh": "上線中",
+        "en": "Live"
+      },
+      "live": true
+    },
+    {
+      "key": "試玩版",
+      "label": {
+        "zh": "試玩版",
+        "en": "Playable demo"
+      },
+      "live": true
+    },
     {
       "key": "營運中",
       "label": {

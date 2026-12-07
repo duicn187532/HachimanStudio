@@ -9,7 +9,7 @@ running anything locally.
 
 What it writes:
 
-1. index.html, works.html, growth.html (Chinese) and en/*.html (English), from
+1. index.html, works.html, growth.html, privacy.html (Chinese) and en/*.html (English), from
    templates/*.html and content/site.json. Each text field in the JSON is
    {"zh": ..., "en": ...}; an empty "en" falls back to the Chinese text and is
    listed as a warning.
@@ -19,6 +19,10 @@ What it writes:
    the pages render without any extra request.
 3. Version numbers on CSS / JS: pages load them with ?v=<content hash>, so a
    browser that cached an old copy fetches the new file as soon as it changes.
+4. ads.txt, only when settings.adsense holds an AdSense publisher ID
+   (ca-pub- and 16 digits). The games on subdomains (space.hachimanstudio.com)
+   show AdSense rewarded ads, and Google reads ads.txt from the root domain.
+   With the field empty the file is removed.
 """
 import hashlib
 import html
@@ -34,8 +38,8 @@ except ImportError:  # pragma: no cover
     sys.exit("jinja2 is required: pip install jinja2")
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://duicn187532.github.io/HachimanStudio/"
-PAGES = ["index.html", "works.html", "growth.html"]
+BASE = "https://hachimanstudio.com/"
+PAGES = ["index.html", "works.html", "growth.html", "privacy.html"]
 ASSETS = ["assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js"]
 
 # Fixed interface text (navigation, buttons, labels). Page content lives in content/site.json.
@@ -46,8 +50,9 @@ UI = {
         "skip": "跳到主要內容",
         "home_aria": "HACHIMAN STUDIO 首頁",
         "menu_aria": "開啟選單",
-        "nav_about": "關於", "nav_consult": "概念諮詢", "nav_works": "作品集", "nav_growth": "成長時間線",
-        "nav_contact": "聯絡", "nav_cta": "來信聊聊",
+        "nav_games": "遊戲", "nav_about": "關於", "nav_consult": "概念諮詢", "nav_works": "作品集", "nav_growth": "成長時間線",
+        "nav_contact": "聯絡", "nav_cta": "來信聊聊", "nav_privacy": "隱私權政策",
+        "game_more": "看介紹",
         "footer_aria": "頁尾",
         "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室・八萬爸. 八萬、歐雷角色與標誌為八萬爸所有。",
         "visits": "累計瀏覽 <strong data-visits-count></strong> 次",
@@ -83,8 +88,9 @@ UI = {
         "skip": "Skip to main content",
         "home_aria": "HACHIMAN STUDIO home",
         "menu_aria": "Open menu",
-        "nav_about": "About", "nav_consult": "Consulting", "nav_works": "Portfolio", "nav_growth": "Growth",
-        "nav_contact": "Contact", "nav_cta": "Email me",
+        "nav_games": "Games", "nav_about": "About", "nav_consult": "Consulting", "nav_works": "Portfolio", "nav_growth": "Growth",
+        "nav_contact": "Contact", "nav_cta": "Email me", "nav_privacy": "Privacy",
+        "game_more": "Details",
         "footer_aria": "Footer",
         "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO · Hachiman's Dad. The Hachiman and Olleh characters and logo belong to Hachiman's Dad.",
         "visits": "<strong data-visits-count></strong> views",
@@ -194,20 +200,53 @@ def data_js(site, works, lang):
             "window.HS_DATA = " + body + ";\n")
 
 
-def render_pages(site, versions):
+def game_cards(site, works, lang):
+    """The works in the "game" category, for the games section at the top of the home page."""
+    statuses = {s["key"]: s for s in site["statuses"]}
+    out = []
+    for w in works:
+        if w.get("hidden") or w.get("category") != "game":
+            continue
+        st = statuses.get(w["status"], {"label": {"zh": w["status"], "en": w["status"]}, "live": False})
+        out.append({
+            "id": w["id"], "cover": w["cover"], "live": bool(st.get("live")),
+            "status": pick(st["label"], lang), "title": pick(w["title"], lang), "summary": pick(w["summary"], lang),
+            "links": [{"label": pick(l["label"], lang), "href": l["href"]} for l in w["links"]],
+        })
+    return out
+
+
+def write_ads_txt(site):
+    """ads.txt for AdSense: written when settings.adsense is a publisher ID, removed when it is not.
+    Returns the publisher ID that was written, or ""."""
+    pub = (site["settings"].get("adsense") or "").strip()
+    dest = ROOT / "ads.txt"
+    if re.fullmatch(r"ca-pub-\d{16}", pub):
+        dest.write_text(f"google.com, {pub[3:]}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8", newline="\n")
+        return pub
+    if pub:
+        WARNINGS.append(f"settings.adsense is not a publisher ID (ca-pub- and 16 digits), ads.txt not written: {pub}")
+    if dest.exists():
+        dest.unlink()
+    return ""
+
+
+def render_pages(site, works, versions, adsense):
     icons = json.loads((ROOT / "templates" / "icons.json").read_text(encoding="utf-8"))
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
                       undefined=StrictUndefined, keep_trailing_newline=True)
-    meta_key = {"index.html": "index", "works.html": "works", "growth.html": "growth"}
+    meta_key = {"index.html": "index", "works.html": "works", "growth.html": "growth", "privacy.html": "privacy"}
     for lang in ("zh", "en"):
         r = "../" if lang == "en" else ""
         ui = UI[lang]
+        games = game_cards(site, works, lang)
         for name in PAGES:
             ctx = {
                 "lang": lang, "r": r, "ui": ui, "site": site, "c": site, "base": BASE,
                 "path": "" if name == "index.html" else name,
                 "home": "" if name == "index.html" else "./",
                 "meta": site["pages"][meta_key[name]],
+                "games": games, "adsense": adsense,
                 "data_js": "assets/js/works.en.js" if lang == "en" else "assets/js/works.js",
                 # page content may hold inline HTML (<strong>, <em>, <br>, <a>); it is written by the site owner
                 "t": lambda v, _l=lang: Markup(pick(v, _l) or ""),
@@ -216,7 +255,7 @@ def render_pages(site, versions):
                 "asset": lambda a, _r=r: _r + a + "?v=" + versions[a],
                 "ld_json": Markup(json.dumps({
                     "@context": "https://schema.org", "@type": "Person", "name": ui["person"], "alternateName": ui["studio"],
-                    "image": r + "assets/img/brand/logo-icon.webp", "sameAs": [site["settings"]["github"]],
+                    "url": BASE, "image": BASE + "assets/img/brand/logo-icon.webp", "sameAs": [site["settings"]["github"]],
                 }, ensure_ascii=False, separators=(",", ":"))),
             }
             out = env.get_template(name).render(**ctx)
@@ -250,7 +289,8 @@ def main():
     (ROOT / "assets/js/works.en.js").write_text(data_js(site, works, "en"), encoding="utf-8")
     check_site(site)
     versions = asset_versions()
-    render_pages(site, versions)
+    adsense = write_ads_txt(site)
+    render_pages(site, works, versions, adsense)
     p = ROOT / "404.html"
     p.write_text(stamp(p.read_text(encoding="utf-8"), versions), encoding="utf-8")
     seen = set()
@@ -259,7 +299,7 @@ def main():
             seen.add(w)
             print("warning:", w)
     print("asset versions:", ", ".join(f"{Path(a).name}={v}" for a, v in versions.items()))
-    print("wrote", ", ".join(PAGES), "and en/" + ", en/".join(PAGES))
+    print("wrote", ", ".join(PAGES), "and en/" + ", en/".join(PAGES) + (", ads.txt" if adsense else ""))
 
 
 if __name__ == "__main__":

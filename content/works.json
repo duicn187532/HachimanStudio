@@ -1,5 +1,145 @@
 [
   {
+    "id": "space",
+    "title": {
+      "zh": "圓喵方舟：呼嚕號",
+      "en": "Round Cat Ark: Purr"
+    },
+    "date": "2026-12",
+    "year": "2026",
+    "category": "game",
+    "status": "上線中",
+    "access": "live",
+    "featured": false,
+    "cover": "assets/img/works/space-key.webp",
+    "gallery": [
+      "assets/img/works/space-key.webp",
+      "assets/img/works/space-title.webp"
+    ],
+    "summary": {
+      "zh": "直式手機塔防：吸塵器機器人闖進太空站呼嚕號，派貓咪船員守住防線。免費，手機瀏覽器打開就能玩。",
+      "en": "A portrait-mode tower defense for phones: vacuum robots storm the space station Purr, and the cat crew holds the line. Free, right in your phone's browser."
+    },
+    "role": {
+      "zh": "企劃與製作",
+      "en": "Concept and production"
+    },
+    "growth": {
+      "zh": "第一次把一款手機網頁遊戲從原型做到上線：3D 角色、關卡平衡、新手引導、獎勵廣告，以及換網址時的存檔搬家。",
+      "en": "My first phone web game taken from prototype to launch: 3D characters, level balance, onboarding, rewarded ads, and carrying saves across when the address changed."
+    },
+    "note": {
+      "zh": "",
+      "en": ""
+    },
+    "highlights": {
+      "zh": [
+        "把貓船員放上格子，擋下吸塵器、掃地機組成的無塵艦隊。",
+        "20 位貓船員、四個章節，再加上無盡挑戰。",
+        "免安裝，存檔留在自己的裝置上；廣告只在玩家自己按「看廣告」時播放。"
+      ],
+      "en": [
+        "Place cat crew on the grid to stop a fleet of vacuums and robot sweepers.",
+        "20 cat crew members, four chapters, plus an endless mode.",
+        "Nothing to install and saves stay on your own device; ads only play when you tap 'watch an ad'."
+      ]
+    },
+    "stack": {
+      "zh": [
+        "Three.js",
+        "JavaScript",
+        "Web Audio",
+        "Cloudflare Workers"
+      ],
+      "en": []
+    },
+    "links": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play"
+        },
+        "href": "https://space.hachimanstudio.com/"
+      }
+    ]
+  },
+  {
+    "id": "hachiman-farm",
+    "title": {
+      "zh": "圓喵物語：八萬牧場",
+      "en": "Round Cat Tales: Hachiman Farm"
+    },
+    "date": "2026-11",
+    "year": "2026",
+    "category": "game",
+    "status": "試玩版",
+    "access": "live",
+    "featured": false,
+    "cover": "assets/img/works/farm-key.webp",
+    "gallery": [
+      "assets/img/works/farm-key.webp",
+      "assets/img/works/farm-shot-1.webp",
+      "assets/img/works/farm-shot-2.webp",
+      "assets/img/works/farm-shot-3.webp"
+    ],
+    "summary": {
+      "zh": "主人每天進城上班，橘貓八萬和白貓歐雷就接手牧場和小餐館。全鎮都知道，只有主人沒發現。像素風的慢生活遊戲。",
+      "en": "A cozy pixel game: while their owner commutes to the city, orange tabby Hachiman and white cat Olleh run the farm and a little diner. The whole town knows; only the owner hasn't noticed."
+    },
+    "role": {
+      "zh": "企劃與製作",
+      "en": "Concept and production"
+    },
+    "growth": {
+      "zh": "第一次用 Godot 做完整的遊戲：時間與換日、耕作、養雞、餐館經營，還有手機觸控操作。",
+      "en": "My first full game in Godot: time and days, farming, raising hens, running a diner, and touch controls for phones."
+    },
+    "note": {
+      "zh": "",
+      "en": ""
+    },
+    "highlights": {
+      "zh": [
+        "用貓的方式做農活：用爪子刨土、種菜、照顧雞。",
+        "牧場旁的小餐館：備料、出餐，招待上門的動物客人。",
+        "試玩版收錄春天的前 14 天，網頁和 Windows 都能玩。"
+      ],
+      "en": [
+        "Farm work the cat way: dig with paws, grow vegetables, look after the hens.",
+        "A little diner next to the farm: prep, cook and serve the animal guests.",
+        "The demo covers the first 14 days of spring, playable on the web and on Windows."
+      ]
+    },
+    "stack": {
+      "zh": [
+        "Godot 4.7",
+        "GDScript",
+        "像素美術"
+      ],
+      "en": [
+        "Godot 4.7",
+        "GDScript",
+        "Pixel art"
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "zh": "在 itch.io 試玩",
+          "en": "Play on itch.io"
+        },
+        "href": "https://duicn187532.itch.io/hachiman-farm"
+      },
+      {
+        "label": {
+          "zh": "網頁全螢幕版",
+          "en": "Full-screen web version"
+        },
+        "href": "https://hachiman-farm-godot.duicn187532.workers.dev/"
+      }
+    ]
+  },
+  {
     "id": "meetbook",
     "title": {
       "zh": "MeetBook 會議室預約系統",

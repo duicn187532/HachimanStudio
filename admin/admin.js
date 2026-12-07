@@ -345,6 +345,9 @@
           field('GitHub 網址', textInput(s.settings, 'github', { code: true })),
           field('GoatCounter 代碼（留空不統計）', textInput(s.settings, 'goatcounter', { code: true }))
         ]),
+        group('廣告', [
+          field('AdSense 發布商 ID（ca-pub- 加 16 位數字；留空表示沒有）', textInput(s.settings, 'adsense', { code: true }))
+        ], '遊戲（例如 space.hachimanstudio.com）的獎勵廣告用。填了之後，網站會加上 AdSense 驗證標記並產生 ads.txt；網站本身不放廣告。'),
         group('搜尋引擎與分享預覽', [
           field('首頁標題', biInput(s.pages.index, 'title')),
           field('首頁描述', biInput(s.pages.index, 'description', { multiline: true })),
@@ -352,6 +355,8 @@
           field('作品集頁描述', biInput(s.pages.works, 'description', { multiline: true })),
           field('成長時間線標題', biInput(s.pages.growth, 'title')),
           field('成長時間線描述', biInput(s.pages.growth, 'description', { multiline: true })),
+          field('隱私權政策頁標題', biInput(s.pages.privacy, 'title')),
+          field('隱私權政策頁描述', biInput(s.pages.privacy, 'description', { multiline: true })),
           field('分享到社群時的描述', biInput(s.pages, 'og_description', { multiline: true }))
         ], '顯示在瀏覽器分頁、Google 搜尋結果與 LINE／Facebook 的分享預覽。')
       ];
@@ -366,6 +371,12 @@
           make: function () { return { num: '', label: bi() }; },
           render: function (x) { return [field('數字', textInput(x, 'num')), field('說明', biInput(x, 'label'))]; } }))
       ])];
+    } },
+    { id: 'games', label: '首頁・遊戲', render: function (s) {
+      return [group('遊戲區', [
+        field('標題', biInput(s.games, 'heading')),
+        field('說明', biInput(s.games, 'intro', { multiline: true }))
+      ], '遊戲卡片來自「作品」裡類別是「遊戲」的作品（封面、狀態、介紹、連結），第一個連結會是主要按鈕。沒有遊戲時，這一區和導覽列的「遊戲」都不會出現。')];
     } },
     { id: 'about', label: '首頁・關於我', render: function (s) {
       var a = s.about;
@@ -614,7 +625,7 @@
   }
   function changedSections() {
     var before = JSON.parse(state.saved.site), now = state.data.site, out = [];
-    var map = { settings: ['settings', 'pages'], hero: ['hero'], about: ['about'], cats: ['cats'], consult: ['consult'], featured: ['featured'], process: ['process'],
+    var map = { settings: ['settings', 'pages'], hero: ['hero'], games: ['games'], about: ['about'], cats: ['cats'], consult: ['consult'], featured: ['featured'], process: ['process'],
       journey: ['journey'], contact: ['contact', 'faq'], 'works-page': ['works_page', 'categories', 'statuses'], growth: ['growth_page'] };
     SECTIONS.forEach(function (sec) {
       var keys = map[sec.id];

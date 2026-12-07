@@ -37,7 +37,9 @@ jobs:
       - name: Commit generated pages
         id: commit
         run: |
-          git add -A index.html works.html growth.html 404.html en assets/js/works.js assets/js/works.en.js
+          git add -A index.html works.html growth.html privacy.html 404.html en assets/js/works.js assets/js/works.en.js
+          # ads.txt 只有在 settings.adsense 填了發布商 ID 時才存在
+          git add -A ads.txt 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

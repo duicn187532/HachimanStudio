@@ -8,6 +8,7 @@ window.HS_DATA = {
  },
  "categories": {
   "all": "全部",
+  "game": "遊戲",
   "product": "產品服務",
   "ai": "AI 與資料",
   "edu": "互動教材",
@@ -15,6 +16,83 @@ window.HS_DATA = {
   "early": "早期作品"
  },
  "works": [
+  {
+   "id": "space",
+   "date": "2026-12",
+   "year": "2026",
+   "category": "game",
+   "access": "live",
+   "featured": false,
+   "status": "上線中",
+   "live": true,
+   "title": "圓喵方舟：呼嚕號",
+   "summary": "直式手機塔防：吸塵器機器人闖進太空站呼嚕號，派貓咪船員守住防線。免費，手機瀏覽器打開就能玩。",
+   "role": "企劃與製作",
+   "growth": "第一次把一款手機網頁遊戲從原型做到上線：3D 角色、關卡平衡、新手引導、獎勵廣告，以及換網址時的存檔搬家。",
+   "highlights": [
+    "把貓船員放上格子，擋下吸塵器、掃地機組成的無塵艦隊。",
+    "20 位貓船員、四個章節，再加上無盡挑戰。",
+    "免安裝，存檔留在自己的裝置上；廣告只在玩家自己按「看廣告」時播放。"
+   ],
+   "stack": [
+    "Three.js",
+    "JavaScript",
+    "Web Audio",
+    "Cloudflare Workers"
+   ],
+   "cover": "assets/img/works/space-key.webp",
+   "links": [
+    {
+     "label": "開始玩",
+     "href": "https://space.hachimanstudio.com/"
+    }
+   ],
+   "gallery": [
+    "assets/img/works/space-key.webp",
+    "assets/img/works/space-title.webp"
+   ]
+  },
+  {
+   "id": "hachiman-farm",
+   "date": "2026-11",
+   "year": "2026",
+   "category": "game",
+   "access": "live",
+   "featured": false,
+   "status": "試玩版",
+   "live": true,
+   "title": "圓喵物語：八萬牧場",
+   "summary": "主人每天進城上班，橘貓八萬和白貓歐雷就接手牧場和小餐館。全鎮都知道，只有主人沒發現。像素風的慢生活遊戲。",
+   "role": "企劃與製作",
+   "growth": "第一次用 Godot 做完整的遊戲：時間與換日、耕作、養雞、餐館經營，還有手機觸控操作。",
+   "highlights": [
+    "用貓的方式做農活：用爪子刨土、種菜、照顧雞。",
+    "牧場旁的小餐館：備料、出餐，招待上門的動物客人。",
+    "試玩版收錄春天的前 14 天，網頁和 Windows 都能玩。"
+   ],
+   "stack": [
+    "Godot 4.7",
+    "GDScript",
+    "像素美術"
+   ],
+   "cover": "assets/img/works/farm-key.webp",
+   "links": [
+    {
+     "label": "在 itch.io 試玩",
+     "href": "https://duicn187532.itch.io/hachiman-farm"
+    },
+    {
+     "label": "網頁全螢幕版",
+     "href": "https://hachiman-farm-godot.duicn187532.workers.dev/"
+    }
+   ],
+   "gallery": [
+    "assets/img/works/farm-key.webp",
+    "assets/img/works/farm-shot-1.webp",
+    "assets/img/works/farm-shot-2.webp",
+    "assets/img/works/farm-shot-3.webp"
+   ]
+  },
   {
    "id": "meetbook",
    "date": "2025-02",
