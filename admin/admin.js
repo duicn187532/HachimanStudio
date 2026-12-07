@@ -347,7 +347,7 @@
         ]),
         group('廣告', [
           field('AdSense 發布商 ID（ca-pub- 加 16 位數字；留空表示沒有）', textInput(s.settings, 'adsense', { code: true }))
-        ], '遊戲（例如 space.hachimanstudio.com）的獎勵廣告用。填了之後，網站會加上 AdSense 驗證標記並產生 ads.txt；網站本身不放廣告。'),
+        ], '放在 hachimanstudio.com 子網域上的遊戲，獎勵廣告用。填了之後，網站會加上 AdSense 驗證標記並產生 ads.txt；網站本身不放廣告。'),
         group('搜尋引擎與分享預覽', [
           field('首頁標題', biInput(s.pages.index, 'title')),
           field('首頁描述', biInput(s.pages.index, 'description', { multiline: true })),

@@ -20,8 +20,8 @@ What it writes:
 3. Version numbers on CSS / JS: pages load them with ?v=<content hash>, so a
    browser that cached an old copy fetches the new file as soon as it changes.
 4. ads.txt, only when settings.adsense holds an AdSense publisher ID
-   (ca-pub- and 16 digits). The games on subdomains (space.hachimanstudio.com)
-   show AdSense rewarded ads, and Google reads ads.txt from the root domain.
+   (ca-pub- and 16 digits). Games on hachimanstudio.com subdomains may show
+   AdSense rewarded ads, and Google reads ads.txt from the root domain.
    With the field empty the file is removed.
 """
 import hashlib

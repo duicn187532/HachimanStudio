@@ -62,7 +62,7 @@
     },
     "stats": [
       {
-        "num": "18",
+        "num": "17",
         "label": {
           "zh": "件作品",
           "en": "works"
@@ -98,8 +98,8 @@
       "en": "Games from HACHIMAN STUDIO"
     },
     "intro": {
-      "zh": "貓咪接下人類的工作：守太空站、顧牧場、開餐館。免費，打開網頁就能玩。",
-      "en": "Cats take on human jobs: guarding a space station, running a farm, cooking in a diner. Free to play in your browser."
+      "zh": "貓咪接下人類的工作：顧牧場、開餐館。免費，打開網頁就能玩。",
+      "en": "Cats take on human jobs: running a farm and cooking in a diner. Free to play in your browser."
     }
   },
   "about": {
@@ -130,8 +130,8 @@
       {
         "icon": "star",
         "title": {
-          "zh": "自學三年，18 件作品",
-          "en": "Three years self-taught, 18 works"
+          "zh": "自學三年，17 件作品",
+          "en": "Three years self-taught, 17 works"
         },
         "text": {
           "zh": "2023 年從一支爬蟲開始，現在有 3 套內部工具每天在用（合計約 150 人），也在部門裡開 JavaScript 與 Python 課。",

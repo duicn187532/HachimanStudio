@@ -17,42 +17,6 @@ window.HS_DATA = {
  },
  "works": [
   {
-   "id": "space",
-   "date": "2026-12",
-   "year": "2026",
-   "category": "game",
-   "access": "live",
-   "featured": false,
-   "status": "上線中",
-   "live": true,
-   "title": "圓喵方舟：呼嚕號",
-   "summary": "直式手機塔防：吸塵器機器人闖進太空站呼嚕號，派貓咪船員守住防線。免費，手機瀏覽器打開就能玩。",
-   "role": "企劃與製作",
-   "growth": "第一次把一款手機網頁遊戲從原型做到上線：3D 角色、關卡平衡、新手引導、獎勵廣告，以及換網址時的存檔搬家。",
-   "highlights": [
-    "把貓船員放上格子，擋下吸塵器、掃地機組成的無塵艦隊。",
-    "20 位貓船員、四個章節，再加上無盡挑戰。",
-    "免安裝，存檔留在自己的裝置上；廣告只在玩家自己按「看廣告」時播放。"
-   ],
-   "stack": [
-    "Three.js",
-    "JavaScript",
-    "Web Audio",
-    "Cloudflare Workers"
-   ],
-   "cover": "assets/img/works/space-key.webp",
-   "links": [
-    {
-     "label": "開始玩",
-     "href": "https://space.hachimanstudio.com/"
-    }
-   ],
-   "gallery": [
-    "assets/img/works/space-key.webp",
-    "assets/img/works/space-title.webp"
-   ]
-  },
-  {
    "id": "hachiman-farm",
    "date": "2026-11",
    "year": "2026",

@@ -401,6 +401,11 @@ ul.works { list-style: none; margin: 0; padding: 0; }
 .game-body p { color: var(--muted); margin: 0; }
 .game-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
 .game-actions .btn { min-height: 46px; }
+@media (min-width: 761px) {
+  .game:only-child { grid-column: 1 / -1; flex-direction: row; }
+  .game:only-child .game-cover { flex: 0 0 58%; aspect-ratio: auto; min-height: 320px; }
+  .game:only-child .game-body { padding: 32px; justify-content: center; }
+}
 @media (max-width: 760px) { .games { grid-template-columns: 1fr; gap: 22px; } .game-body { padding: 18px 18px 20px; } }
 
 /* ---------- prose（隱私權政策等長文） ---------- */

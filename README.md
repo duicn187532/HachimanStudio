@@ -3,7 +3,7 @@
 HACHIMAN STUDIO 八萬工作室是八萬爸的個人品牌（品牌名與吉祥物來自家裡的兩隻貓八萬與歐雷），目前沒有登記營業。概念諮詢不收費；遊戲裡的獎勵廣告收入用來支付網域、主機和開發費用。
 
 網址：**https://hachimanstudio.com**（GitHub Pages 自訂網域；舊網址 `duicn187532.github.io/HachimanStudio/` 會自動轉過來）。
-遊戲放在子網域，例如 `space.hachimanstudio.com`（圓喵方舟，另一個專案，部署在 Cloudflare Workers）。
+遊戲可以放在子網域（另外的專案，部署在 Cloudflare Workers）。
 
 提供繁體中文與英文（`en/`）兩種語系，導覽列右上角可切換。
 
@@ -65,11 +65,11 @@ Settings → Pages → Build and deployment → Source 選「Deploy from a branc
 - 網域在 Cloudflare 買、DNS 也在 Cloudflare。根網域是 4 筆 A（`185.199.108.153`～`185.199.111.153`）和 4 筆 AAAA（`2606:50c0:8000::153`～`2606:50c0:8003::153`），`www` 是 CNAME 指到 `duicn187532.github.io`。全部設成「只限 DNS」（灰色雲朵），GitHub 才能自己申請 HTTPS 憑證。
 - repo 根目錄的 `CNAME` 檔寫著網域，Settings → Pages 勾「Enforce HTTPS」。
 - `tools/build_site.py` 的 `BASE` 是 `https://hachimanstudio.com/`（canonical、hreflang、分享圖用）；`404.html` 的 `<base href="/">`。
-- `space.` 等遊戲子網域是 Cloudflare Workers 的自訂網域，跟這個 repo 無關，DNS 不要動到它們。
+- 遊戲子網域是 Cloudflare Workers 的自訂網域，跟這個 repo 無關，DNS 不要動到它們。
 
 ## 廣告（AdSense）
 
-網站本身不放廣告。遊戲（例如圓喵方舟）裡有玩家自己按了才播的獎勵廣告，AdSense 要求驗證網站和放 `ads.txt` 在根網域，所以這兩樣放在這裡：
+網站本身不放廣告。遊戲裡可以有玩家自己按了才播的獎勵廣告，AdSense 要求驗證網站和放 `ads.txt` 在根網域，所以這兩樣放在這裡：
 
 - 後台「網站設定 → 廣告」或 `content/site.json` 的 `settings.adsense` 填發布商 ID（`ca-pub-` 加 16 位數字）。
 - 建置時每頁加上 `<meta name="google-adsense-account">`，並產生根目錄的 `ads.txt`。留空就不加，`ads.txt` 也會刪掉。
