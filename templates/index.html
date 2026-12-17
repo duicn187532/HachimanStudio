@@ -48,7 +48,11 @@
                 {%- for l in g.links %}
                 <a class="btn {{ 'btn-primary' if loop.first else 'btn-ghost' }}" href="{{ l.href }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
                 {%- endfor %}
+                {%- if g.page %}
+                <a class="btn btn-ghost" href="{{ g.page }}">{{ ui.game_more }}</a>
+                {%- else %}
                 <button type="button" class="btn btn-ghost work-link" data-id="{{ g.id }}" aria-haspopup="dialog">{{ ui.game_more }}</button>
+                {%- endif %}
               </div>
             </div>
           </li>

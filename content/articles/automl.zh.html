@@ -1,0 +1,53 @@
+<p>想試試機器學習的人，常常卡在第一步：安裝 Python、處理套件版本，或是公司電腦根本不能裝東西。AutoML Workbench 把整套流程放進瀏覽器。下載壓縮檔、解壓縮、雙擊 <code>index.html</code>，就可以開始，斷網也能用，資料不會離開你的電腦。</p>
+{{ fig('assets/img/works/automl-shot-1.webp', 'AutoML Workbench 的資料頁，匯入鐵達尼號資料後列出資料品質報告', '匯入資料後，先看資料品質報告。', 1280, 800) }}
+
+<h2 id="steps">三步驟完成一次訓練</h2>
+<ol>
+  <li><strong>匯入資料。</strong>支援 CSV、Excel、JSON、Parquet 和圖片資料夾，也附有範例資料。匯入後會列出缺值、離群值、重複列等問題。</li>
+  <li><strong>自動訓練。</strong>選要預測的欄位，再決定要花多少時間：快速約 1 分鐘，平衡約 5 分鐘，最佳品質約 15 分鐘。</li>
+  <li><strong>看結果。</strong>比較每個模型的分數和訓練時間，用選好的模型預測新資料，或匯出成單一 HTML 檔給別人用。</li>
+</ol>
+<p>熟悉機器學習的人可以打開進階功能：自己挑模型和參數、用拖拉的方式設計神經網路，或直接在瀏覽器裡寫 Python。</p>
+
+<h2 id="leakage">分數太漂亮時，先懷疑資料</h2>
+<p>新手最容易踩到的是「資料洩漏」：某個欄位其實已經包含答案，模型看起來很準，上線後卻完全不能用。</p>
+<p>以常見的鐵達尼號資料為例，要預測的是乘客有沒有生還，資料裡卻有一欄 <code>alive</code>，寫的就是同一件事。工作台會在訓練前找出這種欄位，預設排除，並說明原因。想用還是可以用，但要自己按下去。</p>
+{{ fig('assets/img/works/automl-shot-2.webp', '自動訓練頁面跳出提醒，alive 欄位可能洩漏答案', '八萬抓到 alive 這一欄幾乎等於答案，訓練時預設排除。', 1280, 800) }}
+<p>評估分數也採同樣的態度：資料的前處理只用訓練資料計算，保留下來的測試資料只在最後評估一次，所有隨機步驟都記錄種子，用同樣的設定重跑會得到同樣的結果。</p>
+
+<h2 id="file">為什麼雙擊就能開</h2>
+<p>直接從資料夾打開網頁時，瀏覽器會擋掉很多功能。我先把每一項實際測過，再決定架構：</p>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">瀏覽器的限制</th><th scope="col">改成怎麼做</th></tr></thead>
+  <tbody>
+    <tr><td>不能載入 ES module</td><td>把程式打包成單一的傳統指令檔</td></tr>
+    <tr><td>不能用 fetch 讀本機檔案</td><td>運算引擎切成小塊，轉成文字再用一般的 script 載入，載入後檢查雜湊值</td></tr>
+    <tr><td>不能從檔案建立背景執行緒</td><td>把背景程式包在主程式裡，執行時再產生</td></tr>
+    <tr><td>瀏覽器儲存可能被清掉</td><td>平常自動存在瀏覽器，正式存檔請匯出專案壓縮檔</td></tr>
+  </tbody>
+</table></div>
+<p>代價是引擎檔案大約大了三分之一。換來的是不用架伺服器，也不用安裝任何東西。</p>
+
+<h2 id="speed">實際速度</h2>
+<p>下面是在瀏覽器裡訓練梯度提升樹的實測，條件是 20 個特徵、200 棵樹、單執行緒：</p>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">資料筆數</th><th scope="col">XGBoost</th><th scope="col">LightGBM</th><th scope="col">HistGBDT</th></tr></thead>
+  <tbody>
+    <tr><td>1 萬</td><td>2.0 秒</td><td>1.6 秒</td><td>1.5 秒</td></tr>
+    <tr><td>10 萬</td><td>5.5 秒</td><td>6.8 秒</td><td>5.0 秒</td></tr>
+    <tr><td>50 萬</td><td>23 秒</td><td>30 秒</td><td>21 秒</td></tr>
+  </tbody>
+</table></div>
+<p>第一次使用 Python 模型時，要先等大約 10 秒啟動環境。LightGBM 訓練不慢，但在大量資料上預測很慢，50 萬筆要 32 秒，XGBoost 只要 2.6 秒，所以只有「最佳品質」模式才會用到它。</p>
+
+<h2 id="limits">適合與不適合</h2>
+<ul>
+  <li>適合學習、教學、快速驗證想法，或資料不方便上傳的情況。</li>
+  <li>資料量建議在 50 萬筆、20 個欄位以內，超過會跳出提醒。</li>
+  <li>目前在 Chrome 和 Edge 桌機版測試過，Firefox 和 Safari 還沒有驗證。</li>
+  <li>還沒有支援文字 embedding、語音和強化學習。</li>
+</ul>
+
+<h2 id="learned">這個專案教我的事</h2>
+<p>把機器學習流程搬進瀏覽器，讓沒有 Python 環境的人也能訓練模型，需要先弄清楚瀏覽器做得到什麼。所以每個重要的選擇都先實測，再寫成決策紀錄。例如原本規劃用 DuckDB 處理資料，評估後發現 50 萬筆以內用不到，就改用比較簡單的做法，原因也一起記下來。</p>
+<p>程式碼、決策紀錄和完整的模型相容性測試都在 <a href="https://github.com/duicn187532/AutoML" target="_blank" rel="noopener">GitHub</a>。</p>

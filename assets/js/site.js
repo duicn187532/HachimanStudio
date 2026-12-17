@@ -20,7 +20,7 @@
       availAria: '可用性', src: '附原始碼', srcTip: '可以在 GitHub 看到原始碼', nosrc: '原始碼未公開', nosrcTip: '原始碼不公開',
       all: '全部', shot: ' 畫面', more: '更多畫面', nth: function (n) { return '第 ' + n + ' 張畫面'; },
       role: '我的角色：', points: '重點', stack: '技術', privateNote: '此專案為非公開專案，歡迎來信詢問細節。',
-      growth: '成長', sep: '・',
+      growth: '成長', sep: '・', full: '看完整介紹',
       month: function (d) { var p = d.split('-'); return p[0] + ' 年 ' + Number(p[1]) + ' 月'; }
     },
     en: {
@@ -30,7 +30,7 @@
       availAria: 'Availability', src: 'Source code', srcTip: 'Source code is on GitHub', nosrc: 'Private source', nosrcTip: 'Source code is not public',
       all: 'All', shot: ' screenshot', more: 'More screenshots', nth: function (n) { return 'Screenshot ' + n; },
       role: 'My role: ', points: 'Highlights', stack: 'Tech', privateNote: 'This project is not public. Feel free to email me for details.',
-      growth: 'Growth', sep: ' · ',
+      growth: 'Growth', sep: ' · ', full: 'Read the full story',
       month: function (d) { var p = d.split('-'); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(p[1]) - 1] + ' ' + p[0]; }
     }
   }[LANG];
@@ -198,8 +198,8 @@
       '<h3>' + STR.points + '</h3><ul class="points">' + w.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
       '<h3>' + STR.stack + '</h3><ul class="tags">' + w.stack.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       (hasNote ? '<div class="dlg-note"><img src="' + u('assets/img/brand/olleh-portrait.webp') + '" alt=""><span>' + esc(w.note) + '</span></div>' : '') +
-      (w.links.length ? '<div class="dlg-links">' + w.links.map(function (l, i) {
-        return '<a class="btn ' + (i === 0 ? 'btn-primary' : 'btn-ghost') + ' btn-sm" href="' + esc(u(l.href)) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
+      (w.links.length ? '<div class="dlg-links">' + (w.page ? '<a class="btn btn-primary btn-sm" href="' + esc(u(w.page)) + '">' + STR.full + '</a>' : '') + w.links.map(function (l, i) {
+        return '<a class="btn ' + (i === 0 && !w.page ? 'btn-primary' : 'btn-ghost') + ' btn-sm" href="' + esc(u(l.href)) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
       }).join('') + '</div>' : '<div class="dlg-note"><img src="' + u('assets/img/brand/hachiman-peek.webp') + '" alt=""><span>' + STR.privateNote + '</span></div>') +
       '</div>';
     lastFocus = document.activeElement;

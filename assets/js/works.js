@@ -55,7 +55,8 @@ window.HS_DATA = {
     "assets/img/works/farm-shot-1.webp",
     "assets/img/works/farm-shot-2.webp",
     "assets/img/works/farm-shot-3.webp"
-   ]
+   ],
+   "page": "games/hachiman-farm.html"
   },
   {
    "id": "meetbook",
@@ -96,7 +97,8 @@ window.HS_DATA = {
      "href": "https://github.com/duicn187532/MeetBook"
     }
    ],
-   "note": "此系統為正式營運服務，不公開正式站入口。「線上示範」是複製原本前端程式碼、把後端換成瀏覽器內虛構資料的離線版本，不會連到正式環境。"
+   "note": "此系統為正式營運服務，不公開正式站入口。「線上示範」是複製原本前端程式碼、把後端換成瀏覽器內虛構資料的離線版本，不會連到正式環境。",
+   "page": "projects/meetbook.html"
   },
   {
    "id": "automl",
@@ -139,7 +141,8 @@ window.HS_DATA = {
     "assets/img/works/automl-shot-1.webp",
     "assets/img/works/automl-shot-2.webp",
     "assets/img/works/automl-shot-3.webp"
-   ]
+   ],
+   "page": "projects/automl-workbench.html"
   },
   {
    "id": "tongling",
@@ -184,7 +187,8 @@ window.HS_DATA = {
      "href": "https://github.com/duicn187532/tongling-prototype"
     }
    ],
-   "note": "「線上示範」是正式版（Alpha）介面：在本機用正式版後端載入虛構的範例專案、操作一輪後錄下資料，在瀏覽器內重播。可以瀏覽各頁面與切換 Agent／手動流程，但不會執行 AI 或儲存變更。"
+   "note": "「線上示範」是正式版（Alpha）介面：在本機用正式版後端載入虛構的範例專案、操作一輪後錄下資料，在瀏覽器內重播。可以瀏覽各頁面與切換 Agent／手動流程，但不會執行 AI 或儲存變更。",
+   "page": "projects/tongling.html"
   },
   {
    "id": "cslab",
@@ -225,7 +229,8 @@ window.HS_DATA = {
     "assets/img/works/cslab-shot-1.webp",
     "assets/img/works/cslab-shot-2.webp",
     "assets/img/works/cslab-shot-3.webp"
-   ]
+   ],
+   "page": "projects/cs-lab.html"
   },
   {
    "id": "research",
@@ -264,7 +269,8 @@ window.HS_DATA = {
    "gallery": [
     "assets/img/works/research-shot-1.webp",
     "assets/img/works/research-shot-2.webp"
-   ]
+   ],
+   "page": "projects/paper-reading-room.html"
   },
   {
    "id": "walk",

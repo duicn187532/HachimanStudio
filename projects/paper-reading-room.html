@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論文精讀室：同一段論文，三種深度的解釋 - HACHIMAN STUDIO 八萬工作室</title>
+  <meta name="description" content="論文精讀室整理了 9 篇 AI Agent 記憶相關論文。介紹三種解釋深度、五個閱讀面向、間隔複習與章節測驗，以及怎麼分清楚作者的結論與自己的推論。">
+  <link rel="canonical" href="https://hachimanstudio.com/projects/paper-reading-room.html">
+  <meta name="theme-color" content="#C86A2D">
+  <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/brand/logo-icon.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HACHIMAN STUDIO 八萬工作室">
+  <meta property="og:title" content="論文精讀室：同一段論文，三種深度的解釋">
+  <meta property="og:description" content="論文精讀室整理了 9 篇 AI Agent 記憶相關論文。介紹三種解釋深度、五個閱讀面向、間隔複習與章節測驗，以及怎麼分清楚作者的結論與自己的推論。">
+  <meta property="og:url" content="https://hachimanstudio.com/projects/paper-reading-room.html">
+  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/research-shot-1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=4ed0dace">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","name":"論文精讀室","url":"https://hachimanstudio.com/projects/paper-reading-room.html","description":"論文精讀室整理了 9 篇 AI Agent 記憶相關論文。介紹三種解釋深度、五個閱讀面向、間隔複習與章節測驗，以及怎麼分清楚作者的結論與自己的推論。","image":"https://hachimanstudio.com/assets/img/works/research-shot-1.webp","@type":"Article","headline":"論文精讀室：同一段論文，三種深度的解釋","author":{"@type":"Person","name":"八萬爸","url":"https://hachimanstudio.com/"},"dateModified":"2026-12-17","inLanguage":"zh-Hant"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><circle cx="6.3" cy="10.3" r="2.1"/><circle cx="10" cy="6.6" r="2.2"/><circle cx="14.2" cy="6.6" r="2.2"/><circle cx="17.8" cy="10.3" r="2.1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="HACHIMAN STUDIO 首頁">
+        <img src="../assets/img/brand/logo-icon.webp" alt="" width="44" height="44">
+        <span class="brand-text"><strong>HACHIMAN</strong><span>八萬工作室</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#games">遊戲</a></li>
+        <li><a href="../#about">關於</a></li>
+        <li><a href="../#consult">概念諮詢</a></li>
+        <li><a href="../works.html">作品集</a></li>
+        <li><a href="../growth.html">成長時間線</a></li>
+        <li><a class="lang-switch" href="../en/" lang="en" hreflang="en">EN</a></li>
+        <li><a class="btn btn-primary btn-sm" href="../#contact">來信聊聊</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article>
+      <header class="page-hero article-hero">
+        <div class="wrap">
+          <div>
+            <nav class="crumbs" aria-label="目前位置"><a href="../works.html">作品集</a>
+              <span aria-hidden="true">›</span> <span>論文精讀室</span>
+            </nav>
+            <h1><span>論文精讀室：</span><span>同一段論文，三種深度的解釋</span></h1>
+            <p>我研究 LLM Agent 的長期記憶，讀過的論文都整理在這裡。同一段內容有五歲、大學生、研究生三種說法，公式一個符號一個符號拆開。</p>
+            <div class="article-actions">
+              <a class="btn btn-primary" href="https://duicn187532.github.io/self-research/" target="_blank" rel="noopener">開啟網站 ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/duicn187532/self-research" target="_blank" rel="noopener">原始碼 ↗</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="wrap article-grid">
+        <div class="prose article-body">
+<p>我在碩士在職專班研究 LLM Agent 的長期記憶：當對話中斷、記憶過期或互相干擾時，Agent 怎麼還能記得對的事。讀過的論文都整理在這個網站，每篇一頁，用同一套方法讀。</p>
+<figure><img src="../assets/img/works/research-shot-1.webp" alt="論文精讀室首頁的書架，列出論文與閱讀進度" loading="lazy" width="1280" height="800"><figcaption>書架：列出每篇論文的重點，以及讀到第幾節。</figcaption></figure>
+
+<h2 id="levels">三種深度，同一段內容</h2>
+<p>每一節都可以切換解釋的深度：</p>
+<ul>
+  <li><strong>五歲</strong>：用生活例子說清楚在做什麼。</li>
+  <li><strong>大學生</strong>：說明方法的步驟，以及為什麼這樣設計。</li>
+  <li><strong>研究生</strong>：談假設、公式和實驗設計的細節。</li>
+</ul>
+<p>建議先看最簡單的版本，知道這一節要回答什麼問題，再切到深的。公式會一個符號一個符號拆開，說明各自代表什麼。</p>
+
+<h2 id="five">每篇都問五個問題</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">面向</th><th scope="col">要回答的問題</th></tr></thead>
+  <tbody>
+    <tr><td>Problem</td><td>以前的做法哪裡不夠？</td></tr>
+    <tr><td>Method</td><td>這篇提出什麼方法，關鍵步驟是哪一步？</td></tr>
+    <tr><td>Benchmark</td><td>用什麼資料比較，比較得公平嗎？</td></tr>
+    <tr><td>Contribution</td><td>真正新的東西是什麼？</td></tr>
+    <tr><td>Gap</td><td>還有什麼沒有回答？</td></tr>
+  </tbody>
+</table></div>
+<p>每一項都連到對應的章節。另外有一頁研究工作台，把不同論文的方法和評測放在一起比較。</p>
+
+<h2 id="evidence">分清楚作者說的和我推論的</h2>
+<p>整理論文時，很容易把自己的理解寫成作者的結論。所以網站把兩者標開：哪些是原文的說法和數字，哪些是我推導的，哪些原文根本沒有提供。每篇都註明核對的是哪一個版本的 PDF，以及核對到哪些頁面。</p>
+<p>有些練習裡會出現示範用的數字，例如讓你拖拉滑桿，感受相對進步和百分點的差別。那些數字是虛構的，旁邊都有註明，請不要引用。</p>
+<figure><img src="../assets/img/works/research-shot-2.webp" alt="論文內頁，表格列出主張、原文依據與推論邊界" loading="lazy" width="1280" height="800"><figcaption>每個主張旁邊都列出原文依據，以及不能再往外推的範圍。</figcaption></figure>
+
+<h2 id="review">讀過之後，還要記得住</h2>
+<p>每節讀完可以標「理解」「部分理解」或「需要複習」，網站會排下一次複習的日子：需要複習是隔天，部分理解是 3 天後，理解是 7 天後，再來拉長到 21 天和 60 天。</p>
+<p>每篇最後有跨章節的測驗。答錯時只會告訴你該回去讀哪一節，等這一輪結束才公布答案和理由。出題時也會檢查，避免正確答案總是最長的那一個。</p>
+
+<h2 id="papers">目前收錄的論文</h2>
+<ul>
+  <li>FadeMem：受生物啟發的遺忘機制</li>
+  <li>Zep：用時序知識圖譜當作 Agent 的記憶</li>
+  <li>STALE：Agent 知不知道自己的記憶已經過期？</li>
+  <li>Always-On Agents：長期運作的 Agent 如何保存記憶與狀態（綜述）</li>
+  <li>StateMem：記憶系統能不能追蹤一直在變的狀態？</li>
+  <li>Memora：個人化 Agent 的長期記憶與遺忘評測</li>
+  <li>CASK：這是誰的記憶？依範圍決定能不能寫入</li>
+  <li>APEX-MEM：加入時間推理的半結構化記憶</li>
+  <li>ATMS（de Kleer，1986）：依假設維護信念的經典論文</li>
+</ul>
+<p>最後一篇是四十年前的論文。它處理的是「依據改變時，哪些結論還能相信」，和今天 Agent 記憶過期的問題很像。</p>
+
+<h2 id="how">怎麼使用</h2>
+<p>打開網站，從書架挑一篇就能開始讀，不用註冊。進度、筆記和作答都存在你的瀏覽器裡，可以下載備份，筆記也能匯出成 Markdown。</p>
+<p>網站的原始碼放在 <a href="https://github.com/duicn187532/self-research" target="_blank" rel="noopener">GitHub</a>。如果哪一段解釋有問題，歡迎來信或留言告訴我。</p>
+
+        </div>
+        <aside class="article-side">
+          <section class="side-card">
+            <h2>基本資料</h2>
+            <dl>
+              <dt>狀態</dt><dd>開源，可直接使用</dd>
+              <dt>時間</dt><dd>2026 年 10 月</dd>
+              <dt>我的角色</dt><dd>設計與開發</dd>
+              <dt>目前收錄</dt><dd>9 篇論文</dd>
+              <dt>技術</dt><dd>HTML、JavaScript、localStorage，純靜態網站</dd>
+              <dt>最後更新</dt><dd><time datetime="2026-12-17">2026-12-17</time></dd>
+            </dl>
+          </section>
+          <nav class="side-card" aria-labelledby="toc-title">
+            <h2 id="toc-title">這一頁</h2>
+            <ul><li><a href="#levels">三種深度，同一段內容</a></li><li><a href="#five">每篇都問五個問題</a></li><li><a href="#evidence">分清楚作者說的和我推論的</a></li><li><a href="#review">讀過之後，還要記得住</a></li><li><a href="#papers">目前收錄的論文</a></li><li><a href="#how">怎麼使用</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="alt" aria-labelledby="more-title" style="padding-top:56px;padding-bottom:64px">
+      <div class="wrap">
+        <h2 id="more-title" class="stories-title">其他作品</h2>
+        <ul class="stories">
+          <li><a href="../games/hachiman-farm.html"><img src="../assets/img/works/farm-key.webp" alt="" loading="lazy" width="800" height="500"><span><strong>圓喵物語：八萬牧場</strong><span>兩隻貓趁主人上班，偷偷撐起牧場和食堂。</span></span></a></li>
+          <li><a href="../projects/meetbook.html"><img src="../assets/img/works/meetbook-shot.webp" alt="" loading="lazy" width="800" height="500"><span><strong>MeetBook 會議室預約系統</strong><span>三個入口共用一套衝突檢查，避免會議室被重複預約。</span></span></a></li>
+          <li><a href="../projects/automl-workbench.html"><img src="../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="800" height="500"><span><strong>AutoML Workbench</strong><span>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="brand" href="../"><img src="../assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
+        <nav aria-label="頁尾"><ul><li><a href="../#games">遊戲</a></li><li><a href="../#about">關於</a></li><li><a href="../#consult">概念諮詢</a></li><li><a href="../works.html">作品集</a></li><li><a href="../growth.html">成長時間線</a></li><li><a href="../#contact">聯絡</a></li><li><a data-contact="github" href="https://github.com/duicn187532" target="_blank" rel="noopener">GitHub</a></li><li><a href="../privacy.html">隱私權政策</a></li></ul></nav>
+      </div>
+      <div class="copy"><span>© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室・八萬爸. 八萬、歐雷角色與標誌為八萬爸所有。</span><span class="copy-right"><span class="visits" data-visits hidden>累計瀏覽 <strong data-visits-count></strong> 次</span><span>Made with 🐾</span></span></div>
+    </div>
+  </footer>
+
+  <dialog class="work-dialog" aria-labelledby="dlg-title">
+    <button class="dlg-close" type="button" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dlg-content"></div>
+  </dialog>
+
+  <script src="../assets/js/works.js?v=ea3c5096"></script>
+  <script src="../assets/js/site.js?v=27fc290a"></script>
+</body>
+</html>

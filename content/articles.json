@@ -1,0 +1,492 @@
+[
+  {
+    "id": "hachiman-farm",
+    "work": "hachiman-farm",
+    "path": "games/hachiman-farm.html",
+    "updated": "2026-12-17",
+    "cover": "assets/img/works/farm-key.webp",
+    "og_image": "assets/img/works/farm-key.webp",
+    "name": {
+      "zh": "圓喵物語：八萬牧場",
+      "en": ""
+    },
+    "title": {
+      "zh": "圓喵物語：八萬牧場",
+      "en": ""
+    },
+    "lead": {
+      "zh": "主人每天搭車進城上班，半夜才回家。白天的牧場和食堂，其實是家裡兩隻貓在撐。免費試玩版可以直接在瀏覽器玩。",
+      "en": ""
+    },
+    "card": {
+      "zh": "兩隻貓趁主人上班，偷偷撐起牧場和食堂。",
+      "en": ""
+    },
+    "description": {
+      "zh": "《圓喵物語：八萬牧場》是貓咪經營牧場的像素遊戲：用肉球刨土種菜、撿雞蛋、照單子做菜。這裡有遊戲介紹、角色、操作方式、常見問題與更新紀錄，免費試玩，手機和電腦都能玩。",
+      "en": ""
+    },
+    "facts": [
+      {
+        "k": {
+          "zh": "類型",
+          "en": ""
+        },
+        "v": {
+          "zh": "貓咪經營牧場、慢生活",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "平台",
+          "en": ""
+        },
+        "v": {
+          "zh": "網頁（電腦、手機橫拿）、Windows、Android",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "語言",
+          "en": ""
+        },
+        "v": {
+          "zh": "繁體中文、英文",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "價格",
+          "en": ""
+        },
+        "v": {
+          "zh": "試玩版免費",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "試玩長度",
+          "en": ""
+        },
+        "v": {
+          "zh": "春天的前 14 天，大約一小時起跳",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "引擎",
+          "en": ""
+        },
+        "v": {
+          "zh": "Godot 4.7",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "我的角色",
+          "en": ""
+        },
+        "v": {
+          "zh": "企劃與製作",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "meetbook",
+    "work": "meetbook",
+    "path": "projects/meetbook.html",
+    "updated": "2026-12-17",
+    "cover": "assets/img/works/meetbook-shot.webp",
+    "og_image": "assets/img/works/meetbook-shot.webp",
+    "name": {
+      "zh": "MeetBook 會議室預約系統",
+      "en": ""
+    },
+    "title": {
+      "zh": "MeetBook：部門 60 人的會議室預約",
+      "en": ""
+    },
+    "lead": {
+      "zh": "網頁、LINE、AI 助理三個入口都能訂會議室，背後共用同一套衝突檢查。這一頁寫它怎麼避免重複預約，以及從 2025 年用到現在改了哪些地方。",
+      "en": ""
+    },
+    "card": {
+      "zh": "三個入口共用一套衝突檢查，避免會議室被重複預約。",
+      "en": ""
+    },
+    "description": {
+      "zh": "MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。",
+      "en": ""
+    },
+    "facts": [
+      {
+        "k": {
+          "zh": "狀態",
+          "en": ""
+        },
+        "v": {
+          "zh": "營運中，部門約 60 人使用",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "時間",
+          "en": ""
+        },
+        "v": {
+          "zh": "2025 年 2 月起",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "我的角色",
+          "en": ""
+        },
+        "v": {
+          "zh": "產品規劃、全端開發、維運",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "技術",
+          "en": ""
+        },
+        "v": {
+          "zh": "React 19、Vite、Tailwind、Cloudflare Workers、D1、LINE Messaging API、MCP",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "automl",
+    "work": "automl",
+    "path": "projects/automl-workbench.html",
+    "updated": "2026-12-17",
+    "cover": "assets/img/works/automl-shot-1.webp",
+    "og_image": "assets/img/works/automl-shot-1.webp",
+    "name": {
+      "zh": "AutoML Workbench",
+      "en": ""
+    },
+    "title": {
+      "zh": "AutoML Workbench：雙擊就能用的機器學習工作台",
+      "en": ""
+    },
+    "lead": {
+      "zh": "不用裝 Python，也不用上傳資料。解壓縮後雙擊 index.html，就能在瀏覽器裡整理資料、訓練模型、比較結果。",
+      "en": ""
+    },
+    "card": {
+      "zh": "不裝 Python、不上傳資料，在瀏覽器裡訓練模型。",
+      "en": ""
+    },
+    "description": {
+      "zh": "AutoML Workbench 是在瀏覽器執行的機器學習工作台，無後端、可離線。介紹使用步驟、如何偵測資料洩漏、在 file:// 下執行 XGBoost 的做法，以及實測速度與限制。",
+      "en": ""
+    },
+    "facts": [
+      {
+        "k": {
+          "zh": "狀態",
+          "en": ""
+        },
+        "v": {
+          "zh": "開源（AGPL-3.0），可線上試用",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "時間",
+          "en": ""
+        },
+        "v": {
+          "zh": "2025 年 8 月起",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "我的角色",
+          "en": ""
+        },
+        "v": {
+          "zh": "設計與開發",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "建議瀏覽器",
+          "en": ""
+        },
+        "v": {
+          "zh": "Chrome、Edge 桌機版",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "技術",
+          "en": ""
+        },
+        "v": {
+          "zh": "TypeScript、React、TensorFlow.js、Pyodide、XGBoost、LightGBM、ECharts",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "tongling",
+    "work": "tongling",
+    "path": "projects/tongling.html",
+    "updated": "2026-12-17",
+    "cover": "assets/img/works/tongling-shot.webp",
+    "og_image": "assets/img/works/tongling-shot.webp",
+    "name": {
+      "zh": "彤靈談心 TongLing",
+      "en": ""
+    },
+    "title": {
+      "zh": "彤靈談心：從一句需求到可以交付的 PRD",
+      "en": ""
+    },
+    "lead": {
+      "zh": "給金融業 PM 用的需求整理工作台。AI 負責找資料、整理、起草，要不要採用由人決定，每一條需求都查得到出處。",
+      "en": ""
+    },
+    "card": {
+      "zh": "AI 起草、人來決定，每一條需求都查得到出處。",
+      "en": ""
+    },
+    "description": {
+      "zh": "彤靈談心是在個人電腦執行的金融需求整理與 PRD 工作台。介紹從一句需求到 PRD 與 IT 交付的流程、來源追溯的設計、資料留在本機的架構，以及目前 Alpha 版的限制。",
+      "en": ""
+    },
+    "facts": [
+      {
+        "k": {
+          "zh": "狀態",
+          "en": ""
+        },
+        "v": {
+          "zh": "Alpha，開源（Apache-2.0）",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "時間",
+          "en": ""
+        },
+        "v": {
+          "zh": "2026 年 10 月",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "我的角色",
+          "en": ""
+        },
+        "v": {
+          "zh": "產品設計、原型、開發",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "執行環境",
+          "en": ""
+        },
+        "v": {
+          "zh": "Windows 主機，可完全離線",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "技術",
+          "en": ""
+        },
+        "v": {
+          "zh": "Python、FastAPI、SQLite、React、TypeScript、Mermaid、Ollama（選用）",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "cslab",
+    "work": "cslab",
+    "path": "projects/cs-lab.html",
+    "updated": "2026-12-17",
+    "cover": "assets/img/works/cslab-shot-2.webp",
+    "og_image": "assets/img/works/cslab-shot-2.webp",
+    "name": {
+      "zh": "CS LAB 資工互動自學",
+      "en": ""
+    },
+    "title": {
+      "zh": "CS LAB：把資工課本變成可以動手的實驗",
+      "en": ""
+    },
+    "lead": {
+      "zh": "九門資工課的繁體中文互動教材。先猜結果，再操作模擬器，最後用測驗確認自己真的懂了。免費，不用註冊。",
+      "en": ""
+    },
+    "card": {
+      "zh": "九門資工課，先猜結果、再動手操作模擬器。",
+      "en": ""
+    },
+    "description": {
+      "zh": "CS LAB 是九門資工課的繁體中文互動教材，包含作業系統、計算機網路、資料結構等。介紹每一章的學習步驟、主課程 OS LAB 的章節與模擬器，以及怎麼開始。",
+      "en": ""
+    },
+    "facts": [
+      {
+        "k": {
+          "zh": "狀態",
+          "en": ""
+        },
+        "v": {
+          "zh": "開源，可直接使用",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "時間",
+          "en": ""
+        },
+        "v": {
+          "zh": "2026 年 10 月",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "我的角色",
+          "en": ""
+        },
+        "v": {
+          "zh": "教材設計與開發",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "費用",
+          "en": ""
+        },
+        "v": {
+          "zh": "免費，不用註冊",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "技術",
+          "en": ""
+        },
+        "v": {
+          "zh": "HTML、JavaScript、MathML，純靜態網站",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "research",
+    "work": "research",
+    "path": "projects/paper-reading-room.html",
+    "updated": "2026-12-17",
+    "cover": "assets/img/works/research-shot-1.webp",
+    "og_image": "assets/img/works/research-shot-1.webp",
+    "name": {
+      "zh": "論文精讀室",
+      "en": ""
+    },
+    "title": {
+      "zh": "論文精讀室：同一段論文，三種深度的解釋",
+      "en": ""
+    },
+    "lead": {
+      "zh": "我研究 LLM Agent 的長期記憶，讀過的論文都整理在這裡。同一段內容有五歲、大學生、研究生三種說法，公式一個符號一個符號拆開。",
+      "en": ""
+    },
+    "card": {
+      "zh": "同一段論文有三種深度，公式逐個符號拆開。",
+      "en": ""
+    },
+    "description": {
+      "zh": "論文精讀室整理了 9 篇 AI Agent 記憶相關論文。介紹三種解釋深度、五個閱讀面向、間隔複習與章節測驗，以及怎麼分清楚作者的結論與自己的推論。",
+      "en": ""
+    },
+    "facts": [
+      {
+        "k": {
+          "zh": "狀態",
+          "en": ""
+        },
+        "v": {
+          "zh": "開源，可直接使用",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "時間",
+          "en": ""
+        },
+        "v": {
+          "zh": "2026 年 10 月",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "我的角色",
+          "en": ""
+        },
+        "v": {
+          "zh": "設計與開發",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "目前收錄",
+          "en": ""
+        },
+        "v": {
+          "zh": "9 篇論文",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "zh": "技術",
+          "en": ""
+        },
+        "v": {
+          "zh": "HTML、JavaScript、localStorage，純靜態網站",
+          "en": ""
+        }
+      }
+    ]
+  }
+]

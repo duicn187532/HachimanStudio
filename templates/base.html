@@ -1,22 +1,24 @@
 <!doctype html>
-<html lang="{{ 'en' if lang == 'en' else 'zh-Hant-TW' }}" class="no-js"{% if lang == 'en' %} data-root="../"{% endif %}>
+<html lang="{{ 'en' if lang == 'en' else 'zh-Hant-TW' }}" class="no-js"{% if r %} data-root="{{ r }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ t(meta.title) }}</title>
   <meta name="description" content="{{ attr(meta.description) }}">
   <link rel="canonical" href="{{ base }}{{ 'en/' if lang == 'en' else '' }}{{ path }}">
+  {%- if both_langs %}
   <link rel="alternate" hreflang="zh-Hant" href="{{ base }}{{ path }}">
   <link rel="alternate" hreflang="en" href="{{ base }}en/{{ path }}">
+  {%- endif %}
   <meta name="theme-color" content="#C86A2D">
   <link rel="icon" type="image/png" href="{{ r }}assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="{{ r }}assets/img/brand/logo-icon.webp">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ 'article' if article else 'website' }}">
   <meta property="og:site_name" content="{{ ui.studio }}">
-  <meta property="og:title" content="{{ ui.studio }}">
-  <meta property="og:description" content="{{ attr(site.pages.og_description) }}">
+  <meta property="og:title" content="{{ attr(article.title) if article else ui.studio }}">
+  <meta property="og:description" content="{{ attr(meta.description) if article else attr(site.pages.og_description) }}">
   <meta property="og:url" content="{{ base }}{{ 'en/' if lang == 'en' else '' }}{{ path }}">
-  <meta property="og:image" content="{{ base }}assets/img/og-image.jpg">
+  <meta property="og:image" content="{{ base }}{{ article.og_image if article else 'assets/img/og-image.jpg' }}">
   <meta name="twitter:card" content="summary_large_image">
   {%- if adsense %}
   <meta name="google-adsense-account" content="{{ adsense }}">
@@ -36,7 +38,7 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="./" aria-label="{{ ui.home_aria }}">
+      <a class="brand" href="{{ p or './' }}" aria-label="{{ ui.home_aria }}">
         <img src="{{ r }}assets/img/brand/logo-icon.webp" alt="" width="44" height="44">
         <span class="brand-text"><strong>HACHIMAN</strong><span>八萬工作室</span></span>
       </a>
@@ -49,9 +51,9 @@
         {%- endif %}
         <li><a href="{{ home }}#about">{{ ui.nav_about }}</a></li>
         <li><a href="{{ home }}#consult">{{ ui.nav_consult }}</a></li>
-        <li><a href="works.html">{{ ui.nav_works }}</a></li>
-        <li><a href="growth.html">{{ ui.nav_growth }}</a></li>
-        {% if lang == 'en' %}<li><a class="lang-switch" href="../{{ path }}" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>{% else %}<li><a class="lang-switch" href="en/{{ path }}" lang="en" hreflang="en">EN</a></li>{% endif %}
+        <li><a href="{{ p }}works.html">{{ ui.nav_works }}</a></li>
+        <li><a href="{{ p }}growth.html">{{ ui.nav_growth }}</a></li>
+        {% if lang == 'en' %}<li><a class="lang-switch" href="{{ r }}{{ path if both_langs else '' }}" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>{% else %}<li><a class="lang-switch" href="{{ r }}en/{{ path if both_langs else '' }}" lang="en" hreflang="en">EN</a></li>{% endif %}
         <li><a class="btn btn-primary btn-sm" href="{{ home }}#contact">{{ ui.nav_cta }}</a></li>
       </ul>
     </div>
@@ -64,8 +66,8 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
-        <a class="brand" href="./"><img src="{{ r }}assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
-        <nav aria-label="{{ ui.footer_aria }}"><ul>{% if games %}<li><a href="{{ home }}#games">{{ ui.nav_games }}</a></li>{% endif %}<li><a href="{{ home }}#about">{{ ui.nav_about }}</a></li><li><a href="{{ home }}#consult">{{ ui.nav_consult }}</a></li><li><a href="works.html">{{ ui.nav_works }}</a></li><li><a href="growth.html">{{ ui.nav_growth }}</a></li><li><a href="{{ home }}#contact">{{ ui.nav_contact }}</a></li><li><a data-contact="github" href="{{ site.settings.github }}" target="_blank" rel="noopener">GitHub</a></li><li><a href="privacy.html">{{ ui.nav_privacy }}</a></li></ul></nav>
+        <a class="brand" href="{{ p or './' }}"><img src="{{ r }}assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
+        <nav aria-label="{{ ui.footer_aria }}"><ul>{% if games %}<li><a href="{{ home }}#games">{{ ui.nav_games }}</a></li>{% endif %}<li><a href="{{ home }}#about">{{ ui.nav_about }}</a></li><li><a href="{{ home }}#consult">{{ ui.nav_consult }}</a></li><li><a href="{{ p }}works.html">{{ ui.nav_works }}</a></li><li><a href="{{ p }}growth.html">{{ ui.nav_growth }}</a></li><li><a href="{{ home }}#contact">{{ ui.nav_contact }}</a></li><li><a data-contact="github" href="{{ site.settings.github }}" target="_blank" rel="noopener">GitHub</a></li><li><a href="{{ p }}privacy.html">{{ ui.nav_privacy }}</a></li></ul></nav>
       </div>
       <div class="copy"><span>{{ ui.copyright|safe }}</span><span class="copy-right"><span class="visits" data-visits hidden>{{ ui.visits|safe }}</span><span>Made with 🐾</span></span></div>
     </div>

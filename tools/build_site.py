@@ -23,6 +23,10 @@ What it writes:
    (ca-pub- and 16 digits). Games on hachimanstudio.com subdomains may show
    AdSense rewarded ads, and Google reads ads.txt from the root domain.
    With the field empty the file is removed.
+5. Stand-alone pages (projects/*.html, games/*.html), from content/articles.json
+   (title, lead, facts, cover) and content/articles/<id>.<lang>.html (the text).
+   A page is written only for the languages that have a text file.
+6. sitemap.xml, listing every page above.
 """
 import hashlib
 import html
@@ -81,6 +85,7 @@ UI = {
         "timeline_aria": "作品時間線，由新到舊",
         "start": "起點・",
         "all": "全部",
+        "stories": "完整介紹", "crumbs_aria": "目前位置", "facts": "基本資料", "updated": "最後更新", "more_pages": "其他作品", "toc": "這一頁",
     },
     "en": {
         "studio": "HACHIMAN STUDIO",
@@ -119,6 +124,7 @@ UI = {
         "timeline_aria": "Timeline of works, newest first",
         "start": "The start · ",
         "all": "All",
+        "stories": "Full stories", "crumbs_aria": "Breadcrumb", "facts": "At a glance", "updated": "Last updated", "more_pages": "More works", "toc": "On this page",
     },
 }
 
@@ -156,7 +162,21 @@ def stamp(text, versions, prefix=""):
     return text
 
 
-def data_js(site, works, lang):
+def load_articles():
+    """content/articles.json, each with the languages that have a text file in content/articles/."""
+    f = ROOT / "content" / "articles.json"
+    out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    for a in out:
+        a["langs"] = [x for x in ("zh", "en") if (ROOT / "content/articles" / f"{a['id']}.{x}.html").exists()]
+    return out
+
+
+def page_of(work_id, articles, lang):
+    """Path of a work's own page from the language's root folder, or "" when it has none in this language."""
+    return next((a["path"] for a in articles if a["work"] == work_id and lang in a["langs"]), "")
+
+
+def data_js(site, works, lang, articles=()):
     """The works / timeline / settings data the browser needs, localized."""
     statuses = {s["key"]: s for s in site["statuses"]}
     out_works = []
@@ -185,6 +205,9 @@ def data_js(site, works, lang):
             o["note"] = note
         if w.get("gallery"):
             o["gallery"] = w["gallery"]
+        page = page_of(w["id"], articles, lang)
+        if page:
+            o["page"] = ("en/" if lang == "en" else "") + page
         out_works.append(o)
     g = site["growth_page"]
     data = {
@@ -200,7 +223,7 @@ def data_js(site, works, lang):
             "window.HS_DATA = " + body + ";\n")
 
 
-def game_cards(site, works, lang):
+def game_cards(site, works, lang, articles=()):
     """The works in the "game" category, for the games section at the top of the home page."""
     statuses = {s["key"]: s for s in site["statuses"]}
     out = []
@@ -212,8 +235,20 @@ def game_cards(site, works, lang):
             "id": w["id"], "cover": w["cover"], "live": bool(st.get("live")),
             "status": pick(st["label"], lang), "title": pick(w["title"], lang), "summary": pick(w["summary"], lang),
             "links": [{"label": pick(l["label"], lang), "href": l["href"]} for l in w["links"]],
+            "page": page_of(w["id"], articles, lang),
         })
     return out
+
+
+def write_sitemap(articles):
+    """sitemap.xml: the fixed pages in both languages, then the stand-alone pages with their date."""
+    rows = [(("" if n == "index.html" else n), None) for n in PAGES]
+    urls = [(BASE + x + p, d) for x in ("", "en/") for p, d in rows]
+    urls += [(BASE + ("en/" if x == "en" else "") + a["path"], a["updated"]) for a in articles for x in a["langs"]]
+    body = "".join(f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
+                                      encoding="utf-8", newline="\n")
 
 
 def write_ads_txt(site):
@@ -231,21 +266,32 @@ def write_ads_txt(site):
     return ""
 
 
-def render_pages(site, works, versions, adsense):
+def render_pages(site, works, versions, adsense, articles=()):
     icons = json.loads((ROOT / "templates" / "icons.json").read_text(encoding="utf-8"))
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
                       undefined=StrictUndefined, keep_trailing_newline=True)
     meta_key = {"index.html": "index", "works.html": "works", "growth.html": "growth", "privacy.html": "privacy"}
+    by_id = {w["id"]: w for w in works}
     for lang in ("zh", "en"):
-        r = "../" if lang == "en" else ""
         ui = UI[lang]
-        games = game_cards(site, works, lang)
-        for name in PAGES:
+        games = game_cards(site, works, lang, articles)
+        mine = [a for a in articles if lang in a["langs"]]
+        for name in PAGES + [a["path"] for a in mine]:
+            art = next((a for a in mine if a["path"] == name), None)
+            # r: back to the site root (assets, demos); p: back to this language's root (other pages)
+            p = "../" * name.count("/")
+            r = p + ("../" if lang == "en" else "")
             ctx = {
-                "lang": lang, "r": r, "ui": ui, "site": site, "c": site, "base": BASE,
+                "lang": lang, "r": r, "p": p, "ui": ui, "site": site, "c": site, "base": BASE,
                 "path": "" if name == "index.html" else name,
-                "home": "" if name == "index.html" else "./",
-                "meta": site["pages"][meta_key[name]],
+                "home": "" if name == "index.html" else (p or "./"),
+                "both_langs": art is None or len(art["langs"]) == 2,
+                "article": art,
+                "work": by_id.get(art["work"]) if art else None,
+                # on a stand-alone page the list starts after that page, so each page points to different ones
+                "stories": [{"id": a["id"], "path": p + a["path"], "cover": a["cover"], "name": pick(a["name"], lang), "lead": pick(a["card"], lang)}
+                            for a in (mine[mine.index(art) + 1:] + mine[:mine.index(art)] if art else mine)],
+                "meta": {"title": {lang: f"{pick(art['title'], lang)} - {ui['studio']}"}, "description": art["description"]} if art else site["pages"][meta_key[name]],
                 "games": games, "adsense": adsense,
                 "data_js": "assets/js/works.en.js" if lang == "en" else "assets/js/works.js",
                 # page content may hold inline HTML (<strong>, <em>, <br>, <a>); it is written by the site owner
@@ -258,11 +304,32 @@ def render_pages(site, works, versions, adsense):
                     "url": BASE, "image": BASE + "assets/img/brand/logo-icon.webp", "sameAs": [site["settings"]["github"]],
                 }, ensure_ascii=False, separators=(",", ":"))),
             }
-            out = env.get_template(name).render(**ctx)
+            if art:
+                src = (ROOT / "content/articles" / f"{art['id']}.{lang}.html").read_text(encoding="utf-8")
+                src = '{% from "macros.html" import fig with context %}' + src
+                ctx["body"] = Markup(env.from_string(src).render(**ctx))
+                ctx["toc"] = re.findall(r'<h2 id="([\w-]+)">(.*?)</h2>', ctx["body"])
+                ctx["ld_json"] = Markup(json.dumps(article_ld(art, ctx["work"], lang, ui), ensure_ascii=False, separators=(",", ":")))
+            out = env.get_template("article.html" if art else name).render(**ctx)
             # in templates every page-level text is checked once for English fallbacks
             dest = ROOT / ("en/" + name if lang == "en" else name)
-            dest.parent.mkdir(exist_ok=True)
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(out, encoding="utf-8")
+
+
+def article_ld(art, work, lang, ui):
+    """schema.org data for a stand-alone page: a game is a VideoGame, the others are articles about a work."""
+    url = BASE + ("en/" if lang == "en" else "") + art["path"]
+    me = {"@type": "Person", "name": ui["person"], "url": BASE}
+    d = {"@context": "https://schema.org", "name": strip_tags(pick(art["name"], lang)), "url": url,
+         "description": strip_tags(pick(art["description"], lang)), "image": BASE + art["og_image"]}
+    if work and work.get("category") == "game":
+        d.update({"@type": "VideoGame", "author": me, "applicationCategory": "Game", "operatingSystem": "Web, Windows, Android",
+                  "inLanguage": ["zh-Hant", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}})
+    else:
+        d.update({"@type": "Article", "headline": strip_tags(pick(art["title"], lang)), "author": me, "dateModified": art["updated"],
+                  "inLanguage": "en" if lang == "en" else "zh-Hant"})
+    return d
 
 
 def check_site(site):
@@ -285,12 +352,14 @@ def main():
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
         sys.exit("duplicate work id: " + ", ".join(sorted(dup)))
-    (ROOT / "assets/js/works.js").write_text(data_js(site, works, "zh"), encoding="utf-8")
-    (ROOT / "assets/js/works.en.js").write_text(data_js(site, works, "en"), encoding="utf-8")
+    articles = load_articles()
+    (ROOT / "assets/js/works.js").write_text(data_js(site, works, "zh", articles), encoding="utf-8")
+    (ROOT / "assets/js/works.en.js").write_text(data_js(site, works, "en", articles), encoding="utf-8")
     check_site(site)
     versions = asset_versions()
     adsense = write_ads_txt(site)
-    render_pages(site, works, versions, adsense)
+    render_pages(site, works, versions, adsense, articles)
+    write_sitemap(articles)
     p = ROOT / "404.html"
     p.write_text(stamp(p.read_text(encoding="utf-8"), versions), encoding="utf-8")
     seen = set()
@@ -299,7 +368,8 @@ def main():
             seen.add(w)
             print("warning:", w)
     print("asset versions:", ", ".join(f"{Path(a).name}={v}" for a, v in versions.items()))
-    print("wrote", ", ".join(PAGES), "and en/" + ", en/".join(PAGES) + (", ads.txt" if adsense else ""))
+    print("wrote", ", ".join(PAGES), "and en/" + ", en/".join(PAGES) + (", ads.txt" if adsense else "") + ", sitemap.xml")
+    print("stand-alone pages:", ", ".join(f"{a['path']} ({'/'.join(a['langs'])})" for a in articles) or "none")
 
 
 if __name__ == "__main__":

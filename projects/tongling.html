@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>彤靈談心：從一句需求到可以交付的 PRD - HACHIMAN STUDIO 八萬工作室</title>
+  <meta name="description" content="彤靈談心是在個人電腦執行的金融需求整理與 PRD 工作台。介紹從一句需求到 PRD 與 IT 交付的流程、來源追溯的設計、資料留在本機的架構，以及目前 Alpha 版的限制。">
+  <link rel="canonical" href="https://hachimanstudio.com/projects/tongling.html">
+  <meta name="theme-color" content="#C86A2D">
+  <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/brand/logo-icon.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HACHIMAN STUDIO 八萬工作室">
+  <meta property="og:title" content="彤靈談心：從一句需求到可以交付的 PRD">
+  <meta property="og:description" content="彤靈談心是在個人電腦執行的金融需求整理與 PRD 工作台。介紹從一句需求到 PRD 與 IT 交付的流程、來源追溯的設計、資料留在本機的架構，以及目前 Alpha 版的限制。">
+  <meta property="og:url" content="https://hachimanstudio.com/projects/tongling.html">
+  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/tongling-shot.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=4ed0dace">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","name":"彤靈談心 TongLing","url":"https://hachimanstudio.com/projects/tongling.html","description":"彤靈談心是在個人電腦執行的金融需求整理與 PRD 工作台。介紹從一句需求到 PRD 與 IT 交付的流程、來源追溯的設計、資料留在本機的架構，以及目前 Alpha 版的限制。","image":"https://hachimanstudio.com/assets/img/works/tongling-shot.webp","@type":"Article","headline":"彤靈談心：從一句需求到可以交付的 PRD","author":{"@type":"Person","name":"八萬爸","url":"https://hachimanstudio.com/"},"dateModified":"2026-12-17","inLanguage":"zh-Hant"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><circle cx="6.3" cy="10.3" r="2.1"/><circle cx="10" cy="6.6" r="2.2"/><circle cx="14.2" cy="6.6" r="2.2"/><circle cx="17.8" cy="10.3" r="2.1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="HACHIMAN STUDIO 首頁">
+        <img src="../assets/img/brand/logo-icon.webp" alt="" width="44" height="44">
+        <span class="brand-text"><strong>HACHIMAN</strong><span>八萬工作室</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#games">遊戲</a></li>
+        <li><a href="../#about">關於</a></li>
+        <li><a href="../#consult">概念諮詢</a></li>
+        <li><a href="../works.html">作品集</a></li>
+        <li><a href="../growth.html">成長時間線</a></li>
+        <li><a class="lang-switch" href="../en/" lang="en" hreflang="en">EN</a></li>
+        <li><a class="btn btn-primary btn-sm" href="../#contact">來信聊聊</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article>
+      <header class="page-hero article-hero">
+        <div class="wrap">
+          <div>
+            <nav class="crumbs" aria-label="目前位置"><a href="../works.html">作品集</a>
+              <span aria-hidden="true">›</span> <span>彤靈談心 TongLing</span>
+            </nav>
+            <h1><span>彤靈談心：</span><span>從一句需求到可以交付的 PRD</span></h1>
+            <p>給金融業 PM 用的需求整理工作台。AI 負責找資料、整理、起草，要不要採用由人決定，每一條需求都查得到出處。</p>
+            <div class="article-actions">
+              <a class="btn btn-primary" href="../demos/tongling/" target="_blank" rel="noopener">線上示範 ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/duicn187532/tongling-alpha" target="_blank" rel="noopener">原始碼 ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/duicn187532/tongling-prototype" target="_blank" rel="noopener">Prototype 原始碼 ↗</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="wrap article-grid">
+        <div class="prose article-body">
+<p>在金融業寫需求文件，難的往往不是寫字。一句「客戶想在手機上申請」背後，有法規、有舊系統、有三場會議的結論，還有好幾份版本不同的文件。等 IT 問「這一條的依據是什麼」，還得回頭一份一份翻。</p>
+<p>我在工作上也要寫這種文件，所以做了彤靈談心：把找資料、整理需求、寫 PRD 和交付檢查放在同一個流程，每一步都留下出處。</p>
+<figure><img src="../assets/img/works/tongling-shot.webp" alt="彤靈談心審閱提案的畫面，列出需要人判斷的項目" loading="lazy" width="1280" height="800"><figcaption>審閱提案：只列出需要你判斷的項目。畫面是虛構的範例專案。</figcaption></figure>
+
+<h2 id="flow">從一句話到 PRD</h2>
+<ol>
+  <li><strong>需求與依據。</strong>輸入一句需求，匯入相關文件。系統會找出相關段落，標上來源。</li>
+  <li><strong>審閱提案。</strong>AI 把內容整理成一條一條的提案，你決定採納或拒絕。想修改時寫下想法就好，AI 會整理成正式的需求。</li>
+  <li><strong>PRD。</strong>採納的需求組成草稿，可以繼續編輯，再檢查有沒有漏掉什麼。</li>
+  <li><strong>版本與 IT 交付。</strong>定版後產生交付包，交付前要先通過版本和審閱檢查。</li>
+</ol>
+<p>流程可以交給 Agent 自動往下走，它會在需要人決定的地方停下來。不習慣的話，隨時能切回手動。</p>
+
+<h2 id="rules">AI 只給建議</h2>
+<p>金融業的規則不能靠猜。所以 AI 的產出一律標成「待審建議」，人沒有按下採納，就不會進到 PRD。需求和技術設計的候選內容都附上原文段落，點開就能對照。找不到來源時，系統會請你補文件或自己輸入，不會硬寫一段看起來很合理的內容。</p>
+<p>首頁的進度也照這個原則計算。它看的是五個可以驗證的里程碑：有需求起點、有證據、需求已確認、有 PRD 草稿、業務版本已定版。AI 跑到百分之幾是另外顯示的，兩件事不會混在一起。</p>
+
+<h2 id="local">資料留在自己的電腦</h2>
+<p>彤靈裝在一台 Windows 主機上，資料庫、上傳的文件、模型和金鑰都放在這台主機。AI 模型可以用本機的 Ollama，也可以由管理者設定外部服務。什麼都不接的話，還有離線規則模式，可以先把流程走過一遍，但它不能代替真正的語意分析。</p>
+<p>其他同事可以用配對碼連到同一台主機，各自只看得到自己的專案，也碰不到管理設定。</p>
+<p>如果公司已經有文件系統，可以透過固定的介面串接。查詢時預設只送出關鍵字，專案名稱和需求全文不會跟著送出去。對方服務斷線時，內建的知識庫還是能用。</p>
+
+<h2 id="dashboard">給 PM 的總覽</h2>
+<p>手上同時有好幾個案子時，首頁會照「需要處理的程度」排序，告訴你每個案子卡在哪一步、下一步建議做什麼，旁邊是自己記的待辦和日期。</p>
+
+<h2 id="limits">目前的限制</h2>
+<ul>
+  <li>這是 Alpha 版，以單台主機、個人或小團隊試用為主。</li>
+  <li>沒有企業單一登入，審閱者的名字也還不是正式的身分驗證。</li>
+  <li>圖片檔只會記錄檔名和尺寸，不會辨識圖裡的文字。</li>
+  <li>正式的金融規則、系統設計和簽核，仍然要由 PM、SA 和 QA 核對。</li>
+</ul>
+
+<h2 id="learned">這個專案教我的事</h2>
+<p>從原型做到正式版，我定下三件事：資料和模型放在本機；Agent 可以往下做，但要停在需要人決定的地方；AI 只給建議，決策由人來做。功能怎麼取捨，都回頭對照這三件事。</p>
+<h2 id="try">可以試試看</h2>
+<p><a href="../demos/tongling/" target="_blank" rel="noopener">線上示範</a>用的是正式版的介面，裡面是我先用虛構專案操作一輪、錄下來的資料。可以瀏覽每一頁、切換 Agent 和手動流程，但不會真的執行 AI，也不會儲存。想在自己的電腦上安裝，步驟寫在 <a href="https://github.com/duicn187532/tongling-alpha" target="_blank" rel="noopener">GitHub</a>。</p>
+
+        </div>
+        <aside class="article-side">
+          <section class="side-card">
+            <h2>基本資料</h2>
+            <dl>
+              <dt>狀態</dt><dd>Alpha，開源（Apache-2.0）</dd>
+              <dt>時間</dt><dd>2026 年 10 月</dd>
+              <dt>我的角色</dt><dd>產品設計、原型、開發</dd>
+              <dt>執行環境</dt><dd>Windows 主機，可完全離線</dd>
+              <dt>技術</dt><dd>Python、FastAPI、SQLite、React、TypeScript、Mermaid、Ollama（選用）</dd>
+              <dt>最後更新</dt><dd><time datetime="2026-12-17">2026-12-17</time></dd>
+            </dl>
+          </section>
+          <nav class="side-card" aria-labelledby="toc-title">
+            <h2 id="toc-title">這一頁</h2>
+            <ul><li><a href="#flow">從一句話到 PRD</a></li><li><a href="#rules">AI 只給建議</a></li><li><a href="#local">資料留在自己的電腦</a></li><li><a href="#dashboard">給 PM 的總覽</a></li><li><a href="#limits">目前的限制</a></li><li><a href="#learned">這個專案教我的事</a></li><li><a href="#try">可以試試看</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="alt" aria-labelledby="more-title" style="padding-top:56px;padding-bottom:64px">
+      <div class="wrap">
+        <h2 id="more-title" class="stories-title">其他作品</h2>
+        <ul class="stories">
+          <li><a href="../projects/cs-lab.html"><img src="../assets/img/works/cslab-shot-2.webp" alt="" loading="lazy" width="800" height="500"><span><strong>CS LAB 資工互動自學</strong><span>九門資工課，先猜結果、再動手操作模擬器。</span></span></a></li>
+          <li><a href="../projects/paper-reading-room.html"><img src="../assets/img/works/research-shot-1.webp" alt="" loading="lazy" width="800" height="500"><span><strong>論文精讀室</strong><span>同一段論文有三種深度，公式逐個符號拆開。</span></span></a></li>
+          <li><a href="../games/hachiman-farm.html"><img src="../assets/img/works/farm-key.webp" alt="" loading="lazy" width="800" height="500"><span><strong>圓喵物語：八萬牧場</strong><span>兩隻貓趁主人上班，偷偷撐起牧場和食堂。</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="brand" href="../"><img src="../assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
+        <nav aria-label="頁尾"><ul><li><a href="../#games">遊戲</a></li><li><a href="../#about">關於</a></li><li><a href="../#consult">概念諮詢</a></li><li><a href="../works.html">作品集</a></li><li><a href="../growth.html">成長時間線</a></li><li><a href="../#contact">聯絡</a></li><li><a data-contact="github" href="https://github.com/duicn187532" target="_blank" rel="noopener">GitHub</a></li><li><a href="../privacy.html">隱私權政策</a></li></ul></nav>
+      </div>
+      <div class="copy"><span>© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室・八萬爸. 八萬、歐雷角色與標誌為八萬爸所有。</span><span class="copy-right"><span class="visits" data-visits hidden>累計瀏覽 <strong data-visits-count></strong> 次</span><span>Made with 🐾</span></span></div>
+    </div>
+  </footer>
+
+  <dialog class="work-dialog" aria-labelledby="dlg-title">
+    <button class="dlg-close" type="button" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dlg-content"></div>
+  </dialog>
+
+  <script src="../assets/js/works.js?v=ea3c5096"></script>
+  <script src="../assets/js/site.js?v=27fc290a"></script>
+</body>
+</html>

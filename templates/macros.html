@@ -1,0 +1,4 @@
+{#- 文章裡的圖：{{ fig('assets/img/works/xxx.webp', '替代文字', '圖說', 寬, 高) }} #}
+{% macro fig(src, alt, caption='', w=1280, h=800) -%}
+<figure><img src="{{ r }}{{ src }}" alt="{{ alt }}" loading="lazy" width="{{ w }}" height="{{ h }}">{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endmacro %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{#- 一件作品或一款遊戲的獨立頁面。標題、開頭、基本資料在 content/articles.json，內文在 content/articles/<id>.<語言>.html。 #}
+{% block main %}
+    <article>
+      <header class="page-hero article-hero">
+        <div class="wrap">
+          <div>
+            <nav class="crumbs" aria-label="{{ ui.crumbs_aria }}">
+              {%- if work and work.category == 'game' %}<a href="{{ home }}#games">{{ ui.nav_games }}</a>{% else %}<a href="{{ p }}works.html">{{ ui.nav_works }}</a>{% endif %}
+              <span aria-hidden="true">›</span> <span>{{ t(article.name) }}</span>
+            </nav>
+            <h1>{% for part in t(article.title).split('：') %}<span>{{ part }}{{ '' if loop.last else '：' }}</span>{% endfor %}</h1>
+            <p>{{ t(article.lead) }}</p>
+            {%- if work and work.links %}
+            <div class="article-actions">
+              {%- for l in work.links %}
+              <a class="btn {{ 'btn-primary' if loop.first else 'btn-ghost' }}" href="{{ l.href if '://' in l.href else r ~ l.href }}" target="_blank" rel="noopener">{{ t(l.label) }} ↗</a>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+          </div>
+        </div>
+      </header>
+      <div class="wrap article-grid">
+        <div class="prose article-body">
+{{ body }}
+        </div>
+        <aside class="article-side">
+          <section class="side-card">
+            <h2>{{ ui.facts }}</h2>
+            <dl>
+              {%- for f in article.facts %}
+              <dt>{{ t(f.k) }}</dt><dd>{{ t(f.v) }}</dd>
+              {%- endfor %}
+              <dt>{{ ui.updated }}</dt><dd><time datetime="{{ article.updated }}">{{ article.updated }}</time></dd>
+            </dl>
+          </section>
+          <nav class="side-card" aria-labelledby="toc-title">
+            <h2 id="toc-title">{{ ui.toc }}</h2>
+            <ul>{% for id, label in toc %}<li><a href="#{{ id }}">{{ label|safe }}</a></li>{% endfor %}</ul>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    {%- if stories %}
+    <section class="alt" aria-labelledby="more-title" style="padding-top:56px;padding-bottom:64px">
+      <div class="wrap">
+        <h2 id="more-title" class="stories-title">{{ ui.more_pages }}</h2>
+        <ul class="stories">
+          {%- for a in stories[:3] %}
+          <li><a href="{{ a.path }}"><img src="{{ r }}{{ a.cover }}" alt="" loading="lazy" width="800" height="500"><span><strong>{{ a.name }}</strong><span>{{ a.lead }}</span></span></a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+    {%- endif %}
+{% endblock %}
