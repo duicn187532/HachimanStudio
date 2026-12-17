@@ -55,7 +55,8 @@ window.HS_DATA = {
     "assets/img/works/farm-shot-1.webp",
     "assets/img/works/farm-shot-2.webp",
     "assets/img/works/farm-shot-3.webp"
-   ]
+   ],
+   "page": "en/games/hachiman-farm.html"
   },
   {
    "id": "meetbook",
@@ -96,7 +97,8 @@ window.HS_DATA = {
      "href": "https://github.com/duicn187532/MeetBook"
     }
    ],
-   "note": "This is a live production service, so its real site is not linked. The demo is the original frontend code with the backend replaced by made-up data inside your browser; it never contacts the real system."
+   "note": "This is a live production service, so its real site is not linked. The demo is the original frontend code with the backend replaced by made-up data inside your browser; it never contacts the real system.",
+   "page": "en/projects/meetbook.html"
   },
   {
    "id": "automl",
@@ -139,7 +141,8 @@ window.HS_DATA = {
     "assets/img/works/automl-shot-1.webp",
     "assets/img/works/automl-shot-2.webp",
     "assets/img/works/automl-shot-3.webp"
-   ]
+   ],
+   "page": "en/projects/automl-workbench.html"
   },
   {
    "id": "tongling",
@@ -184,7 +187,8 @@ window.HS_DATA = {
      "href": "https://github.com/duicn187532/tongling-prototype"
     }
    ],
-   "note": "The demo is the real Alpha interface. I loaded a made-up sample project into the real backend on my own machine, recorded one session, and the demo replays it in your browser. You can browse every page and switch between agent and manual mode, but no AI runs and nothing is saved."
+   "note": "The demo is the real Alpha interface. I loaded a made-up sample project into the real backend on my own machine, recorded one session, and the demo replays it in your browser. You can browse every page and switch between agent and manual mode, but no AI runs and nothing is saved.",
+   "page": "en/projects/tongling.html"
   },
   {
    "id": "cslab",
@@ -225,7 +229,8 @@ window.HS_DATA = {
     "assets/img/works/cslab-shot-1.webp",
     "assets/img/works/cslab-shot-2.webp",
     "assets/img/works/cslab-shot-3.webp"
-   ]
+   ],
+   "page": "en/projects/cs-lab.html"
   },
   {
    "id": "research",
@@ -264,7 +269,8 @@ window.HS_DATA = {
    "gallery": [
     "assets/img/works/research-shot-1.webp",
     "assets/img/works/research-shot-2.webp"
-   ]
+   ],
+   "page": "en/projects/paper-reading-room.html"
   },
   {
    "id": "walk",

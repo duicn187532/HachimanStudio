@@ -1,0 +1,53 @@
+<p>People who want to try machine learning often get stuck at the first step: installing Python, sorting out package versions, or using a work computer where nothing can be installed. AutoML Workbench puts the whole process in the browser. Download the zip, unpack it, double-click <code>index.html</code> and start. It works offline, and your data never leaves your computer.</p>
+{{ fig('assets/img/works/automl-shot-1.webp', 'The data page of AutoML Workbench showing a quality report for the Titanic dataset', 'After importing data, the quality report comes first.', 1280, 800) }}
+
+<h2 id="steps">One training run in three steps</h2>
+<ol>
+  <li><strong>Import data.</strong> CSV, Excel, JSON, Parquet and image folders are supported, and sample datasets are included. Missing values, outliers and duplicate rows are listed right after import.</li>
+  <li><strong>Train automatically.</strong> Pick the column to predict, then decide how much time to spend: about 1 minute for Fast, 5 for Balanced, 15 for Best quality.</li>
+  <li><strong>Read the results.</strong> Compare each model's score and training time, predict new data with the one you choose, or export it as a single HTML file for someone else to use.</li>
+</ol>
+<p>If you already know machine learning, the advanced features let you choose models and parameters, design neural networks by drag and drop, or write Python right in the browser.</p>
+
+<h2 id="leakage">When the score looks too good, suspect the data</h2>
+<p>The trap beginners fall into most easily is data leakage: one column already contains the answer. The model looks very accurate, then turns out to be useless on new data.</p>
+<p>Take the well-known Titanic dataset. The goal is to predict who survived, but there is a column called <code>alive</code> that says exactly that. The workbench finds such columns before training, leaves them out by default and explains why. You can still use them, but you have to choose to.</p>
+{{ fig('assets/img/works/automl-shot-2.webp', 'The auto-train page warning that the alive column may leak the answer', 'Hachiman spots that the alive column is almost the answer itself, and leaves it out by default.', 1280, 800) }}
+<p>Scores follow the same attitude. Preprocessing is computed from the training data only, the held-out test data is used once at the very end, and every random step records its seed, so the same settings give the same result.</p>
+
+<h2 id="file">Why a double-click is enough</h2>
+<p>When a web page is opened straight from a folder, the browser blocks many features. I tested each one first and then chose the architecture:</p>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">Browser limit</th><th scope="col">What I did instead</th></tr></thead>
+  <tbody>
+    <tr><td>No ES modules</td><td>Bundle the program into one classic script</td></tr>
+    <tr><td>No fetch for local files</td><td>Split the engines into chunks stored as text, load them with ordinary script tags and verify their hashes</td></tr>
+    <tr><td>No workers from files</td><td>Pack the worker code inside the main program and create it at run time</td></tr>
+    <tr><td>Storage can be cleared</td><td>Autosave in the browser, and export a project archive for a real save</td></tr>
+  </tbody>
+</table></div>
+<p>The cost is that the engine files are about a third larger. In return, there is no server to run and nothing to install.</p>
+
+<h2 id="speed">Measured speed</h2>
+<p>These are training times for gradient-boosted trees in the browser, with 20 features, 200 trees and a single thread:</p>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">Rows</th><th scope="col">XGBoost</th><th scope="col">LightGBM</th><th scope="col">HistGBDT</th></tr></thead>
+  <tbody>
+    <tr><td>10,000</td><td>2.0 s</td><td>1.6 s</td><td>1.5 s</td></tr>
+    <tr><td>100,000</td><td>5.5 s</td><td>6.8 s</td><td>5.0 s</td></tr>
+    <tr><td>500,000</td><td>23 s</td><td>30 s</td><td>21 s</td></tr>
+  </tbody>
+</table></div>
+<p>The first Python model needs about 10 seconds to start its environment. LightGBM trains quickly enough but predicts slowly on large data: 32 seconds for 500,000 rows, against 2.6 for XGBoost. That is why only the Best quality mode uses it.</p>
+
+<h2 id="limits">What it is and isn't good for</h2>
+<ul>
+  <li>Good for learning, teaching, testing an idea quickly, or data you would rather not upload.</li>
+  <li>Keep to about 500,000 rows and 20 columns. Beyond that, the app warns you.</li>
+  <li>Tested on desktop Chrome and Edge. Firefox and Safari have not been verified yet.</li>
+  <li>Text embeddings, speech and reinforcement learning are not supported yet.</li>
+</ul>
+
+<h2 id="learned">What this project taught me</h2>
+<p>To bring machine learning to people without a Python setup, I first had to find out what a browser can do. So every important choice was measured, then written down as a decision record. For example, I had planned to process data with DuckDB. It turned out to be unnecessary below 500,000 rows, so I used something simpler and recorded why.</p>
+<p>The code, the decision records and the full model compatibility tests are on <a href="https://github.com/duicn187532/AutoML" target="_blank" rel="noopener">GitHub</a>.</p>

@@ -1,0 +1,37 @@
+<p>In financial services, the hard part of a requirements document is often not the writing. Behind one sentence such as "customers want to apply on their phones" there are regulations, old systems, the conclusions of three meetings and several documents in different versions. When IT asks what a requirement is based on, you go back through the files one by one.</p>
+<p>I write this kind of document at work, so I built TongLing. It puts finding material, sorting requirements, writing the PRD and checking the hand-off into one flow, and keeps the source at every step.</p>
+{{ fig('assets/img/works/tongling-shot.webp', 'The TongLing review screen listing the items that need a decision', 'Reviewing proposals: only the items that need your judgement are listed. The project shown is made up.', 1280, 800) }}
+
+<h2 id="flow">From one sentence to a PRD</h2>
+<ol>
+  <li><strong>Requirement and evidence.</strong> Type one sentence and import the related documents. The system finds the relevant passages and marks where they came from.</li>
+  <li><strong>Review the proposals.</strong> The AI sorts the material into separate proposals, and you accept or reject each one. If you want a change, just write down your idea and the AI turns it into a proper requirement.</li>
+  <li><strong>PRD.</strong> Accepted requirements become a draft that you can keep editing, then check for gaps.</li>
+  <li><strong>Versions and IT hand-off.</strong> Once a version is final, the system builds the hand-off pack. It has to pass the version and review checks first.</li>
+</ol>
+<p>An agent can move the flow forward by itself and stops where a person has to decide. You can switch back to the manual flow at any time.</p>
+
+<h2 id="rules">AI only suggests</h2>
+<p>Rules in finance can't be guessed. Everything the AI produces is therefore marked as a suggestion awaiting review, and nothing enters the PRD until a person accepts it. Candidate requirements and technical designs carry the original passage, one click away. When no source can be found, the system asks for a document or your own input. It does not write something that merely sounds reasonable.</p>
+<p>Progress on the home page follows the same idea. It counts five milestones that can be verified: a starting requirement, evidence, confirmed requirements, a PRD draft and a final business version. How far the AI has run is shown separately, so the two are never mixed up.</p>
+
+<h2 id="local">Data stays on your own machine</h2>
+<p>TongLing runs on one Windows host. The database, uploaded documents, models and keys all stay there. The AI model can be a local one through Ollama, or an outside service set up by the administrator. With nothing connected, an offline rule-based mode lets you walk through the whole flow, though it can't replace real language analysis.</p>
+<p>Colleagues can connect to the same host with a pairing code. Each of them sees only their own projects and has no access to the admin settings.</p>
+<p>If your company already has a document system, it can be connected through a fixed interface. By default a lookup sends only keywords, without the project name or the full requirement. If that service goes down, the built-in knowledge base still works.</p>
+
+<h2 id="dashboard">An overview for PMs</h2>
+<p>With several projects running at once, the home page sorts them by how much attention they need. It tells you where each one is stuck and suggests the next step, next to your own to-dos and dates.</p>
+
+<h2 id="limits">Current limits</h2>
+<ul>
+  <li>This is an Alpha, meant for trials on a single host by one person or a small team.</li>
+  <li>There is no company single sign-on, and a reviewer's name is not yet a verified identity.</li>
+  <li>For image files, only the name and size are recorded. Text inside the image is not read.</li>
+  <li>Formal financial rules, system design and sign-off still have to be checked by the PM, SA and QA.</li>
+</ul>
+
+<h2 id="learned">What this project taught me</h2>
+<p>Going from prototype to a real release, I settled on three rules. Data and models stay local. The agent may carry on, but must stop where a person has to decide. AI suggests, and people choose. Every feature decision goes back to these three.</p>
+<h2 id="try">Try it</h2>
+<p>The <a href="{{ r }}demos/tongling/" target="_blank" rel="noopener">demo</a> uses the real interface and replays data I recorded while working through a made-up project. You can visit every page and switch between the agent and manual flows, but no AI runs and nothing is saved. To install it on your own computer, follow the steps on <a href="https://github.com/duicn187532/tongling-alpha" target="_blank" rel="noopener">GitHub</a>.</p>

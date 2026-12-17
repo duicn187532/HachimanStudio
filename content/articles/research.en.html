@@ -1,0 +1,51 @@
+<p>In my part-time master's programme I study long-term memory for LLM agents: when a conversation is cut off, or memories go out of date or interfere with each other, how can an agent still remember the right thing? The papers I have read are collected on this site, one page each, all read with the same method. The site is written in Traditional Chinese.</p>
+{{ fig('assets/img/works/research-shot-1.webp', 'The bookshelf on the home page, listing papers and reading progress', 'The bookshelf lists the main point of each paper and how far you have read.', 1280, 800) }}
+
+<h2 id="levels">One passage, three depths</h2>
+<p>You can change the depth of explanation in every section:</p>
+<ul>
+  <li><strong>Five-year-old</strong>: what is going on, with an everyday example.</li>
+  <li><strong>Undergraduate</strong>: the steps of the method, and why it was designed that way.</li>
+  <li><strong>Graduate student</strong>: assumptions, formulas and the details of the experiments.</li>
+</ul>
+<p>I suggest starting with the simplest version to see what question the section answers, then going deeper. Formulas are taken apart symbol by symbol, with the meaning of each one.</p>
+
+<h2 id="five">Five questions for every paper</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">Aspect</th><th scope="col">Question to answer</th></tr></thead>
+  <tbody>
+    <tr><td>Problem</td><td>Where did earlier approaches fall short?</td></tr>
+    <tr><td>Method</td><td>What does the paper propose, and which step matters most?</td></tr>
+    <tr><td>Benchmark</td><td>What data is it compared on, and is the comparison fair?</td></tr>
+    <tr><td>Contribution</td><td>What is really new?</td></tr>
+    <tr><td>Gap</td><td>What is still unanswered?</td></tr>
+  </tbody>
+</table></div>
+<p>Each question links to the matching section. There is also a research workbench page that puts the methods and evaluations of different papers side by side.</p>
+
+<h2 id="evidence">What the authors say and what I infer</h2>
+<p>When summarising a paper, it is easy to write your own reading as if it were the authors' conclusion. The site keeps the two apart: which statements and numbers are in the paper, which ones I derived, and what the paper simply does not provide. Every paper notes which version of the PDF I checked, and which pages.</p>
+<p>Some exercises use sample numbers, such as sliders that let you feel the difference between relative improvement and percentage points. Those numbers are made up and labelled as such, so please don't cite them.</p>
+{{ fig('assets/img/works/research-shot-2.webp', 'Inside a paper page: a table of claims, evidence from the paper and the limits of inference', 'Next to each claim: the evidence in the paper, and how far you can take it.', 1280, 800) }}
+
+<h2 id="review">Remembering it afterwards</h2>
+<p>After a section you can mark it as understood, partly understood or needs review, and the site schedules the next review: the next day for needs review, 3 days for partly understood, 7 days for understood, then 21 and 60 days.</p>
+<p>Each paper ends with a quiz across its sections. A wrong answer only tells you which section to read again, and the answers and reasons appear when the round is over. The questions are also checked so that the right answer isn't always the longest one.</p>
+
+<h2 id="papers">Papers so far</h2>
+<ul>
+  <li>FadeMem: biologically inspired forgetting</li>
+  <li>Zep: a temporal knowledge graph as agent memory</li>
+  <li>STALE: do agents know when their memories are out of date?</li>
+  <li>Always-On Agents: a survey of memory and state in long-running agents</li>
+  <li>StateMem: can memory systems track a state that keeps changing?</li>
+  <li>Memora: evaluating long-term memory and forgetting in personalised agents</li>
+  <li>CASK: whose memory is this? Scope decides what may be written</li>
+  <li>APEX-MEM: semi-structured memory with temporal reasoning</li>
+  <li>ATMS (de Kleer, 1986): the classic paper on maintaining beliefs under assumptions</li>
+</ul>
+<p>The last one is forty years old. It asks which conclusions still hold when the evidence changes, which is very close to the problem of outdated memory in today's agents.</p>
+
+<h2 id="how">How to use it</h2>
+<p>Open the site, pick a paper from the shelf and start reading. There is no sign-up. Progress, notes and answers stay in your browser. You can download a backup, and export your notes as Markdown.</p>
+<p>The source is on <a href="https://github.com/duicn187532/self-research" target="_blank" rel="noopener">GitHub</a>. If an explanation looks wrong, please email me or leave a message.</p>

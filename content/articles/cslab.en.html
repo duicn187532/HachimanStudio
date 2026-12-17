@@ -1,0 +1,41 @@
+<p>I studied finance at university and only later began teaching myself computer science. Scheduling, paging and deadlock in an operating system are all invisible processes. From text and still pictures alone, it is hard to imagine what is going on.</p>
+<p>CS LAB turns my self-study notes into interactive lessons. Where a mechanism is abstract, there is a simulator you can step through and adjust. The course is written in Traditional Chinese.</p>
+{{ fig('assets/img/works/cslab-shot-2.webp', 'The OS LAB home page listing 29 chapters, 174 quiz questions and learning progress', 'The home page of OS LAB, the main course.', 1280, 800) }}
+
+<h2 id="rhythm">How a chapter works</h2>
+<ol>
+  <li><strong>Guess first.</strong> Before any explanation, write down what you think will happen.</li>
+  <li><strong>Start from everyday life.</strong> Get a picture in mind before the terms.</li>
+  <li><strong>Go back to the real mechanism.</strong> The process, common misunderstandings, code and formulas.</li>
+  <li><strong>Use the simulator.</strong> Move forward step by step, or step back to look again.</li>
+  <li><strong>Take the quiz.</strong> You get two tries per question, and the first wrong answer only gives you a hint.</li>
+  <li><strong>Review your mistakes.</strong> Missed questions go into a notebook, and you can practise them mixed with other chapters.</li>
+</ol>
+<p>Guessing first is deliberate. Where you guess wrong is usually where your understanding was off.</p>
+
+<h2 id="example">An example: CPU scheduling</h2>
+<p>A textbook gives you a table of when each job arrives and how long it runs, then shows the finished chart. In CS LAB you add and remove jobs yourself and choose FCFS, SJF, SRTF, Round Robin or priority scheduling. You see how the jobs queue, which one gets interrupted and how the average waiting time changes.</p>
+<p>Raise the Round Robin time slice from 2 to 10, for example, and it behaves more and more like first come, first served. Adjusting it yourself once is easier to remember than memorising it.</p>
+{{ fig('assets/img/works/cslab-shot-3.webp', 'The CPU scheduling simulator with a choice of algorithms and an adjustable time slice', 'The CPU scheduling lab: predict first, then press play.', 1280, 800) }}
+
+<h2 id="courses">Nine courses</h2>
+<p>Introduction to computer science, operating systems, discrete mathematics, data structures and algorithms, linear algebra, artificial intelligence, computer organisation, assembly language and computer networks. These two are the most complete:</p>
+<div class="pair">
+  <div><h3>OS LAB: operating systems</h3><p>29 chapters, 29 simulators, 174 quiz questions and 37 coding challenges, from how an instruction runs to scheduling, deadlock, memory, file systems and virtualisation.</p></div>
+  <div><h3>NET LAB: computer networks</h3><p>28 chapters, 27 interactive labs, 112 quiz questions and 28 coding challenges, covering routing, TCP, Wi-Fi, HTTP/3 and network troubleshooting.</p></div>
+</div>
+<p>You can solve the coding challenges in C, C++, Python or JavaScript right in the browser, and they are graded on test data as soon as you run them. The large tests make brute-force answers time out, so you need the method from that chapter.</p>
+
+<h2 id="start">Where to start</h2>
+<ul>
+  <li>New to programming: begin with <strong>introduction to computer science</strong>, which uses C++.</li>
+  <li>Preparing for an exam: go straight to the <strong>operating systems</strong> quizzes, and read a chapter when you get something wrong.</li>
+  <li>Stuck on something at work: search for a keyword such as "deadlock" or "TLB" and jump to that section's simulator.</li>
+</ul>
+
+<h2 id="privacy">Progress and privacy</h2>
+<p>There is no sign-up and no backend. Progress, notes and your mistake notebook stay in your browser. You can export a backup and restore it on another computer.</p>
+
+<h2 id="limits">Good to know</h2>
+<p>I put the material together myself from what such courses commonly cover. It is not a translation or adaptation of any textbook. The simulators are simplified on purpose so the principle is easy to see, and they differ from the real Linux kernel. To go deeper, pair them with xv6 or real Linux exercises.</p>
+<p>If you find a mistake, please tell me on <a href="https://github.com/duicn187532/os-lab" target="_blank" rel="noopener">GitHub</a>.</p>

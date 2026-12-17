@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" class="no-js" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetBook: meeting rooms for a department of 60 - HACHIMAN STUDIO</title>
+  <meta name="description" content="MeetBook is a meeting-room booking system used daily by a department of 60. How it avoids double bookings with transactions, how booking in LINE works, how AI assistants book safely, and what came up when the backend moved.">
+  <link rel="canonical" href="https://hachimanstudio.com/en/projects/meetbook.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hachimanstudio.com/projects/meetbook.html">
+  <link rel="alternate" hreflang="en" href="https://hachimanstudio.com/en/projects/meetbook.html">
+  <meta name="theme-color" content="#C86A2D">
+  <link rel="icon" type="image/png" href="../../assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/img/brand/logo-icon.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HACHIMAN STUDIO">
+  <meta property="og:title" content="MeetBook: meeting rooms for a department of 60">
+  <meta property="og:description" content="MeetBook is a meeting-room booking system used daily by a department of 60. How it avoids double bookings with transactions, how booking in LINE works, how AI assistants book safely, and what came up when the backend moved.">
+  <meta property="og:url" content="https://hachimanstudio.com/en/projects/meetbook.html">
+  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/meetbook-shot.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=4ed0dace">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","name":"MeetBook meeting-room booking","url":"https://hachimanstudio.com/en/projects/meetbook.html","description":"MeetBook is a meeting-room booking system used daily by a department of 60. How it avoids double bookings with transactions, how booking in LINE works, how AI assistants book safely, and what came up when the backend moved.","image":"https://hachimanstudio.com/assets/img/works/meetbook-shot.webp","@type":"Article","headline":"MeetBook: meeting rooms for a department of 60","author":{"@type":"Person","name":"Hachiman's Dad","url":"https://hachimanstudio.com/"},"dateModified":"2026-12-17","inLanguage":"en"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><circle cx="6.3" cy="10.3" r="2.1"/><circle cx="10" cy="6.6" r="2.2"/><circle cx="14.2" cy="6.6" r="2.2"/><circle cx="17.8" cy="10.3" r="2.1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="HACHIMAN STUDIO home">
+        <img src="../../assets/img/brand/logo-icon.webp" alt="" width="44" height="44">
+        <span class="brand-text"><strong>HACHIMAN</strong><span>八萬工作室</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#games">Games</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#consult">Consulting</a></li>
+        <li><a href="../works.html">Portfolio</a></li>
+        <li><a href="../growth.html">Growth</a></li>
+        <li><a class="lang-switch" href="../../projects/meetbook.html" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>
+        <li><a class="btn btn-primary btn-sm" href="../#contact">Email me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article>
+      <header class="page-hero article-hero">
+        <div class="wrap">
+          <div>
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="../works.html">Portfolio</a>
+              <span aria-hidden="true">›</span> <span>MeetBook meeting-room booking</span>
+            </nav>
+            <h1><span>MeetBook: meeting rooms for a department of 60</span></h1>
+            <p>Book a room on the web, in LINE or through an AI assistant, all behind one conflict check. This page covers how it avoids double bookings and what has changed since 2025.</p>
+            <div class="article-actions">
+              <a class="btn btn-primary" href="../../demos/meetbook/" target="_blank" rel="noopener">Demo ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/duicn187532/MeetBook" target="_blank" rel="noopener">Source code ↗</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="wrap article-grid">
+        <div class="prose article-body">
+<p>Booking a meeting room sounds simple: whoever signs up first gets it. In practice, most of the trouble comes from things happening at the same time. Two people press the button together, one meeting needs two rooms, or one person books on the web while another books in LINE. MeetBook puts all of these through the same set of rules.</p>
+<figure><img src="../../assets/img/works/meetbook-shot.webp" alt="The LIVE page of MeetBook, showing when each of three rooms is free today" loading="lazy" width="1280" height="800"><figcaption>The LIVE page shows which room is free and when. This is the demo with made-up data.</figcaption></figure>
+
+<h2 id="live">First answer: is anything free right now?</h2>
+<p>When you open a booking system, the first thing you want to know is where there is space. So the home page is always the LIVE page. Each room has a card listing the times you can still book, with a timeline of what is taken. "Book now" fills in the next free slot, so you don't have to look for one.</p>
+<p>The clock updates every 30 seconds and bookings reload every 5 minutes. Updates pause while the page is in the background. When you come back and the data is more than a minute old, it reloads at once. Nobody works on weekends, so the week view, the day view and the date picker all skip them.</p>
+
+<h2 id="conflict">How double bookings are avoided</h2>
+<p>If a program first checks whether a slot is free and then writes the booking, two people pressing the button together may both see a free slot, and both get written. MeetBook checks and writes inside one transaction, and every write carries a condition: it only goes in if nothing else is booked at that time. If any write fails, the whole batch is rolled back and checked again.</p>
+<p>When you book several rooms at once and one of them conflicts, nothing is written. You never end up with half a booking that you have to go back and cancel. On a conflict, the page lists other free rooms and the nearest free times that day.</p>
+<h3>A gap caused by data formats</h3>
+<p>The old version saved times as text when a booking was edited, but as dates when it was created. The two formats could not be compared, so edited bookings slipped past the conflict check. I first made the program understand both formats, then wrote a tool to convert the old data. By default the tool only reports how many records it would change. It writes only after confirmation, and makes a backup first.</p>
+
+<h2 id="line">Booking inside LINE</h2>
+<p>Send the official account its "quick lookup" command and you get today's bookings for each room. Send "quick booking" and you get a template with the current time filled in. Edit it, send it back, and the room is booked.</p>
+<p>The template is deliberately forgiving. Half past two can be written as <code>14:30</code> or <code>1430</code>, with a half-width or full-width colon, and a length can be <code>1hr</code> or <code>1.5小時</code>. In a group chat the bot answers only these commands, so it doesn't interrupt the conversation.</p>
+
+<h2 id="ai">AI can help, but a person confirms</h2>
+<p>Colleagues can paste a link into ChatGPT or Claude and ask it to find a free slot. That page is plain text written for AI to read, with the booking rules and the free times for the next 10 working days. Once the AI finds a slot, it produces a booking link.</p>
+<p>Three design decisions matter here:</p>
+<ul>
+  <li><strong>Opening the link does not book anything.</strong> Link previews in chat apps and security scanners open links automatically, so the booking is written only when someone presses the button on the confirmation page.</li>
+  <li><strong>The edit password never goes into the link.</strong> Links stay in chat logs and browser history, so people type the password themselves on the confirmation page.</li>
+  <li><strong>AI can only look up and book.</strong> Changing or cancelling is done on the website, with the password set at booking time.</li>
+</ul>
+<p>AI assistants that support MCP can also add a connector and do the lookup and booking inside the conversation.</p>
+
+<h2 id="move">Changing the backend without changing the routine</h2>
+<p>The system began on Deno and MongoDB and later moved to Cloudflare Workers and D1. The catch was that the company network could not reach the new address. The old service became a relay that passes every request to the new backend unchanged, so there is only one copy of the data. The page tries the normal address first and switches to the relay only when it can't connect.</p>
+
+<h2 id="admin">Are there enough rooms? Ask the data</h2>
+<p>The admin dashboard shows how much each room is used, the busiest weekday hours, the cancellation rate and the hours booked by each unit. Every new booking also records whether it came from the website, LINE or AI, which shows how people actually prefer to book.</p>
+
+<h2 id="learned">What this project taught me</h2>
+<p>This was the first thing I built that a whole department uses every day. After the features were done, there was still user feedback, old data formats and a backend move to deal with. Because the booking rules live in one place, LINE and AI assistants could later use the same checks.</p>
+<h2 id="try">Try it</h2>
+<p>The real system is for internal use only, so I made a <a href="../../demos/meetbook/" target="_blank" rel="noopener">separate demo</a>. It runs the original frontend with made-up data. Book and cancel as much as you like: nothing is saved, and it never contacts the real system.</p>
+
+        </div>
+        <aside class="article-side">
+          <section class="side-card">
+            <h2>At a glance</h2>
+            <dl>
+              <dt>Status</dt><dd>In daily use by about 60 people</dd>
+              <dt>Since</dt><dd>February 2025</dd>
+              <dt>My role</dt><dd>Product planning, full-stack development, operations</dd>
+              <dt>Built with</dt><dd>React 19, Vite, Tailwind, Cloudflare Workers, D1, LINE Messaging API, MCP</dd>
+              <dt>Last updated</dt><dd><time datetime="2026-12-17">2026-12-17</time></dd>
+            </dl>
+          </section>
+          <nav class="side-card" aria-labelledby="toc-title">
+            <h2 id="toc-title">On this page</h2>
+            <ul><li><a href="#live">First answer: is anything free right now?</a></li><li><a href="#conflict">How double bookings are avoided</a></li><li><a href="#line">Booking inside LINE</a></li><li><a href="#ai">AI can help, but a person confirms</a></li><li><a href="#move">Changing the backend without changing the routine</a></li><li><a href="#admin">Are there enough rooms? Ask the data</a></li><li><a href="#learned">What this project taught me</a></li><li><a href="#try">Try it</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="alt" aria-labelledby="more-title" style="padding-top:56px;padding-bottom:64px">
+      <div class="wrap">
+        <h2 id="more-title" class="stories-title">More works</h2>
+        <ul class="stories">
+          <li><a href="../projects/automl-workbench.html"><img src="../../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="800" height="500"><span><strong>AutoML Workbench</strong><span>Train models in the browser, with no Python and no uploads.</span></span></a></li>
+          <li><a href="../projects/tongling.html"><img src="../../assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="800" height="500"><span><strong>TongLing</strong><span>AI drafts, people decide, and every requirement has a source.</span></span></a></li>
+          <li><a href="../projects/cs-lab.html"><img src="../../assets/img/works/cslab-shot-2.webp" alt="" loading="lazy" width="800" height="500"><span><strong>CS LAB interactive self-study</strong><span>Nine computer-science courses: guess first, then try the simulator.</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="brand" href="../"><img src="../../assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
+        <nav aria-label="Footer"><ul><li><a href="../#games">Games</a></li><li><a href="../#about">About</a></li><li><a href="../#consult">Consulting</a></li><li><a href="../works.html">Portfolio</a></li><li><a href="../growth.html">Growth</a></li><li><a href="../#contact">Contact</a></li><li><a data-contact="github" href="https://github.com/duicn187532" target="_blank" rel="noopener">GitHub</a></li><li><a href="../privacy.html">Privacy</a></li></ul></nav>
+      </div>
+      <div class="copy"><span>© <span data-year>2026</span> HACHIMAN STUDIO · Hachiman's Dad. The Hachiman and Olleh characters and logo belong to Hachiman's Dad.</span><span class="copy-right"><span class="visits" data-visits hidden><strong data-visits-count></strong> views</span><span>Made with 🐾</span></span></div>
+    </div>
+  </footer>
+
+  <dialog class="work-dialog" aria-labelledby="dlg-title">
+    <button class="dlg-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dlg-content"></div>
+  </dialog>
+
+  <script src="../../assets/js/works.en.js?v=a21a78e5"></script>
+  <script src="../../assets/js/site.js?v=27fc290a"></script>
+</body>
+</html>
