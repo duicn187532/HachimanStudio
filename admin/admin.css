@@ -86,6 +86,11 @@ label.check input { width: auto; }
 .item-title { flex: 1; font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* works */
+.rows { display: grid; }
+.row-open { display: grid; grid-template-columns: 96px 150px 1fr; gap: 12px; align-items: baseline; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.row-open:hover { background: var(--panel); }
+.row-date, .row-kind { font-size: 14px; opacity: .8; }
+@media (max-width: 700px) { .row-open { grid-template-columns: auto 1fr; } .row-open strong { grid-column: 1 / -1; } }
 .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
 .work-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; background: var(--panel); }
 .work-card.is-hidden { opacity: .55; }

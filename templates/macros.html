@@ -1,4 +1,54 @@
-{#- 文章裡的圖：{{ fig('assets/img/works/xxx.webp', '替代文字', '圖說', 寬, 高) }} #}
+{#- 文章與遊戲介紹裡的圖：{{ fig('assets/img/works/xxx.webp', '替代文字', '圖說', 寬, 高) }} #}
 {% macro fig(src, alt, caption='', w=1280, h=800) -%}
 <figure><img src="{{ r }}{{ src }}" alt="{{ alt }}" loading="lazy" width="{{ w }}" height="{{ h }}">{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endmacro %}
+
+{#- 遊戲主圖。旁邊有小圖（檔名加 -s，寬 640）時，小版面就用小圖。
+    motion：'auto' 看得到時自己動，'hover' 滑鼠移上去才動，空的就是不會動的圖（assets/js/alive.js） #}
+{% macro cover(g, sizes, attrs='loading="lazy"', alt='', motion='') -%}
+{% if motion %}<span class="art">{% endif %}<img src="{{ r }}{{ g.cover }}"{% if g.cover_s %} srcset="{{ r }}{{ g.cover_s }} 640w, {{ r }}{{ g.cover }} 1280w" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}" width="1280" height="720" style="object-position:{{ g.focus }}"{{ ' ' ~ attrs|safe if attrs else '' }}{% if motion and g.motion %} data-motion="{{ g.motion }}"{{ ' data-motion-auto' if motion == 'auto' else '' }}{% endif %}>{% if motion %}</span>{% endif %}
+{%- endmacro %}
+
+{#- 自己會動的圖旁邊的暫停鈕；alive.js 真的動得起來才顯示 #}
+{% macro motion_toggle(g, ui) -%}
+{% if g.motion %}<button type="button" class="motion-toggle" data-motion-toggle data-pause="{{ ui.motion_pause }}" data-play="{{ ui.motion_play }}" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>{% endif %}
+{%- endmacro %}
+
+{#- 遊戲的狀態、玩法、類型標籤 #}
+{% macro game_tags(g, ui, genre=true) -%}
+<ul class="tags">
+  <li class="tag tag-{{ g.stage }}">{{ g.stage_label }}</li>
+  <li class="tag">{{ g.mode_label }}</li>
+{% if genre %}
+  <li class="tag">{{ g.genre }}</li>
+{% endif %}
+</ul>
+{%- endmacro %}
+
+{#- 一則消息。label 為假時不寫遊戲名稱（遊戲自己的頁面） #}
+{% macro news_row(n, p, ui, label=true) -%}
+<li class="news-row" id="{{ n.id }}" data-game="{{ n.game or 'studio' }}" data-type="{{ n.type }}">
+  <div class="news-meta">
+    <time datetime="{{ n.date }}">{{ n.day }}</time>
+    <span class="tag tag-{{ n.type }}">{{ n.type_label }}</span>
+{% if label %}
+    {% if n.game %}<a class="news-game" href="../games/{{ n.game }}.html">{{ n.game_label }}</a>{% else %}<span class="news-game">{{ n.game_label }}</span>{% endif %}
+
+{% endif %}
+  </div>
+  <div class="news-text">
+    <h3><a href="#{{ n.id }}">{{ n.title }}</a></h3>
+{% if n.text %}
+    <p>{{ n.text }}</p>
+{% endif %}
+{% if n['items'] %}
+    <ul>
+{% for x in n['items'] %}
+      <li>{{ x }}</li>
+{% endfor %}
+    </ul>
+{% endif %}
+{% if caller is defined %}{{ caller() }}{% endif %}
+  </div>
+</li>
 {%- endmacro %}

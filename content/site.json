@@ -3,27 +3,75 @@
     "email": "duicn187532@gmail.com",
     "github": "https://github.com/duicn187532",
     "goatcounter": "duicn187532",
-    "adsense": "ca-pub-2154790721575335"
+    "adsense": "ca-pub-2154790721575335",
+    "discord": "https://discord.gg/ePsvGJyeF8",
+    "threads": "https://www.threads.com/@joe0910",
+    "itch": "https://duicn187532.itch.io/",
+    "line_stickers": "https://line.me/S/sticker/38831870"
+  },
+  "tagline": {
+    "zh": "靈感敏捷，作品有溫度。",
+    "en": "Wild charm. Sharp ideas. Warm craft."
   },
   "pages": {
     "index": {
       "title": {
-        "zh": "HACHIMAN STUDIO 八萬工作室",
-        "en": "HACHIMAN STUDIO"
+        "zh": "HACHIMAN STUDIO 八萬工作室｜獨立遊戲與接案開發",
+        "en": "HACHIMAN STUDIO | Indie games and custom tools"
       },
       "description": {
-        "zh": "HACHIMAN STUDIO 八萬工作室是八萬爸的個人品牌：收錄個人或合作完成的作品（內部系統、AI 工具、互動教材），也提供不收費的概念諮詢。",
-        "en": "HACHIMAN STUDIO is the personal brand of Hachiman's Dad: solo and collaborative work on internal tools, AI tools and interactive learning, plus free concept consulting."
+        "zh": "八萬工作室是台灣的獨立工作室，做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。",
+        "en": "HACHIMAN STUDIO is an independent studio in Taiwan. It makes browser games starring cats, and builds internal tools, AI tools and interactive lessons for people and small teams."
+      }
+    },
+    "games": {
+      "title": {
+        "zh": "遊戲庫｜HACHIMAN STUDIO 八萬工作室",
+        "en": "Game library | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型、平台和遊玩連結。",
+        "en": "Every game from HACHIMAN STUDIO, with its status, mode, genre, platforms and a link to play."
+      }
+    },
+    "news": {
+      "title": {
+        "zh": "最新消息｜HACHIMAN STUDIO 八萬工作室",
+        "en": "News | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "八萬工作室的公告、遊戲上線與更新日誌。",
+        "en": "Notices, launches and update logs from HACHIMAN STUDIO."
+      }
+    },
+    "services": {
+      "title": {
+        "zh": "接案服務｜HACHIMAN STUDIO 八萬工作室",
+        "en": "Services | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "八萬工作室接受委託：網頁遊戲與互動活動、內部系統、AI 工具、需求整理與原型、互動教材。概念諮詢不收費。",
+        "en": "HACHIMAN STUDIO takes commissions: browser games and event pages, internal systems, AI tools, requirements and prototypes, and interactive lessons. Concept consulting is free."
       }
     },
     "works": {
       "title": {
-        "zh": "作品集｜HACHIMAN STUDIO 八萬工作室",
-        "en": "Portfolio | HACHIMAN STUDIO"
+        "zh": "作品案例｜HACHIMAN STUDIO 八萬工作室",
+        "en": "Work | HACHIMAN STUDIO"
       },
       "description": {
-        "zh": "八萬爸（HACHIMAN STUDIO 八萬工作室）的作品集，個人或合作完成：會議室預約系統、AutoML Workbench、彤靈談心、CS LAB 互動教材等。",
-        "en": "Portfolio of Hachiman's Dad (HACHIMAN STUDIO), solo and collaborative: a meeting-room booking system, AutoML Workbench, TongLing, CS LAB interactive lessons and more."
+        "zh": "八萬工作室做過的內部系統、AI 工具與互動教材：會議室預約系統、AutoML Workbench、彤靈談心、CS LAB 等。",
+        "en": "Internal systems, AI tools and interactive lessons by HACHIMAN STUDIO: a meeting-room booking system, AutoML Workbench, TongLing, CS LAB and more."
+      }
+    },
+    "about": {
+      "title": {
+        "zh": "關於｜HACHIMAN STUDIO 八萬工作室",
+        "en": "About | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "八萬工作室的基本資料、兩隻貓八萬與歐雷，以及負責人八萬爸的經歷。",
+        "en": "About HACHIMAN STUDIO: the basics, the two cats Hachiman and Orei, and the person behind the studio."
       }
     },
     "growth": {
@@ -36,9 +84,15 @@
         "en": "From my first crawler in 2023 to today: works and what I learned, newest first."
       }
     },
-    "og_description": {
-      "zh": "八萬爸的個人作品集：把日常的麻煩做成好用的小工具。有想法卻不知道怎麼做，歡迎來信聊聊。",
-      "en": "Hachiman's Dad's portfolio: turning everyday hassles into handy little tools. Have an idea but not sure how to build it? Drop me an email."
+    "contact": {
+      "title": {
+        "zh": "聯絡｜HACHIMAN STUDIO 八萬工作室",
+        "en": "Contact | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "委託與合作請寄信給八萬工作室；遊戲的問題和建議，歡迎到 Discord 或 Threads。",
+        "en": "Email HACHIMAN STUDIO about projects and collaboration, or find us on Discord and Threads for anything about the games."
+      }
     },
     "privacy": {
       "title": {
@@ -46,107 +100,600 @@
         "en": "Privacy policy | HACHIMAN STUDIO"
       },
       "description": {
-        "zh": "八萬工作室網站與遊戲的隱私權政策：存檔、訪客統計、主機紀錄與獎勵廣告。",
-        "en": "Privacy policy for HACHIMAN STUDIO's websites and games: saves, visitor statistics, hosting logs and rewarded ads."
+        "zh": "八萬工作室網站與遊戲的隱私權政策：存檔、匿名遊玩統計、線上房間與語音、廣告、主機紀錄。",
+        "en": "Privacy policy for HACHIMAN STUDIO's website and games: saves, anonymous play statistics, online rooms and voice, ads and hosting logs."
+      }
+    },
+    "notfound": {
+      "title": {
+        "zh": "找不到頁面｜HACHIMAN STUDIO 八萬工作室",
+        "en": "Page not found | HACHIMAN STUDIO"
+      },
+      "description": {
+        "zh": "這個網址沒有內容。",
+        "en": "There is nothing at this address."
+      },
+      "heading": {
+        "zh": "八萬找遍了，這裡什麼都沒有。",
+        "en": "Hachiman looked everywhere. Nothing here."
+      },
+      "text": {
+        "zh": "頁面可能搬家了，或是網址打錯了一個字。",
+        "en": "The page may have moved, or the address may have a typo."
       }
     }
   },
   "hero": {
     "title": {
-      "zh": "想到什麼就<em>先做看看</em>。",
-      "en": "Turning everyday hassles<br>into <em>handy little tools</em>."
+      "zh": "自己做遊戲，<br>也接案做工具。",
+      "en": "Original games,<br>and tools built to order."
     },
     "lead": {
-      "zh": "HACHIMAN STUDIO 八萬工作室是<strong>八萬爸</strong>的個人品牌。這裡收錄我在工作之餘，自己或和夥伴一起完成的作品——會議室搶不到、需求文件寫不完、教材讀不懂——把這些日常的麻煩，做成大家願意打開的小工具。",
-      "en": "HACHIMAN STUDIO is the personal brand of <strong>Hachiman's Dad</strong>. Here is what I have built outside my day job, on my own or with partners: meeting rooms nobody can book, requirement documents that never end, course material nobody understands. I turn everyday hassles like these into small tools people actually want to open."
+      "zh": "八萬工作室是台灣的獨立工作室。做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。",
+      "en": "HACHIMAN STUDIO is an independent studio in Taiwan. It makes browser games starring cats, and builds internal tools, AI tools and interactive lessons for people and small teams."
     },
-    "stats": [
-      {
-        "num": "17",
-        "label": {
-          "zh": "件作品",
-          "en": "works"
-        }
-      },
-      {
-        "num": "9",
-        "label": {
-          "zh": "門互動資工課程",
-          "en": "interactive CS courses"
-        }
-      },
-      {
-        "num": "2023",
-        "label": {
-          "zh": "從一支爬蟲開始",
-          "en": "started with one crawler"
-        }
-      }
-    ],
-    "badge_title": {
-      "zh": "八萬發現了新點子！",
-      "en": "Hachiman spotted a new idea!"
+    "cta_games": {
+      "zh": "看全部遊戲",
+      "en": "See all games"
     },
-    "badge_text": {
-      "zh": "有想法不知道怎麼做？歡迎來信",
-      "en": "Not sure how to build yours? Email me"
+    "cta_services": {
+      "zh": "看接案服務",
+      "en": "See the services"
     }
   },
-  "games": {
+  "games_page": {
     "heading": {
-      "zh": "八萬工作室的遊戲",
-      "en": "Games from HACHIMAN STUDIO"
+      "zh": "遊戲庫",
+      "en": "Game library"
     },
     "intro": {
-      "zh": "貓咪接下人類的工作：顧牧場、開餐館。免費，打開網頁就能玩。",
-      "en": "Cats take on human jobs: running a farm and cooking in a diner. Free to play in your browser."
+      "zh": "八萬工作室的遊戲都在這裡。可以玩的，打開網頁就能玩，不用下載。",
+      "en": "Every game from HACHIMAN STUDIO. The ones you can play run right in your browser, with nothing to download."
+    },
+    "stages": [
+      {
+        "key": "full",
+        "text": {
+          "zh": "內容完整，可以放心從頭玩起。",
+          "en": "Complete, and ready to play from start to finish."
+        }
+      },
+      {
+        "key": "demo",
+        "text": {
+          "zh": "已經開放，現在就能玩；內容還會再增加和調整。",
+          "en": "Open to play now, with more to come and things that may change."
+        }
+      },
+      {
+        "key": "dev",
+        "text": {
+          "zh": "還在開發，目前不能玩。",
+          "en": "Still being made. You can't play it yet."
+        }
+      }
+    ]
+  },
+  "news_page": {
+    "heading": {
+      "zh": "最新消息",
+      "en": "News"
+    },
+    "intro": {
+      "zh": "遊戲的公告、上線和更新，還有工作室的消息。",
+      "en": "Notices, launches and updates for the games, plus news about the studio."
+    }
+  },
+  "home_services": {
+    "heading": {
+      "zh": "接案服務",
+      "en": "Services"
+    },
+    "text": {
+      "zh": "想法還很模糊也沒關係，先寫信說說看。概念諮詢不收費，談好範圍和費用才開始做。",
+      "en": "Your idea can still be vague. Write and tell us about it. Concept consulting is free, and nothing gets built until the scope and the fee are agreed."
+    }
+  },
+  "services": {
+    "heading": {
+      "zh": "接案服務",
+      "en": "Services"
+    },
+    "intro": {
+      "zh": "有想做的東西，或是工作上有個麻煩，不知道能不能用程式解決？寫信說說看。先免費陪你釐清要做什麼，適合的話再談製作。",
+      "en": "Have something you want to make, or a problem at work that code might solve? Write and tell us. We first help you work out what you need, free of charge, and only then talk about building it."
+    },
+    "items": [
+      {
+        "id": "play",
+        "title": {
+          "zh": "網頁遊戲與互動活動",
+          "en": "Browser games and interactive events"
+        },
+        "short": {
+          "zh": "打開連結就能玩的小遊戲、抽獎和測驗",
+          "en": "Small games, prize draws and quizzes that open from a link"
+        },
+        "text": {
+          "zh": "不用下載，手機和電腦打開連結就能玩。活動、課程或品牌想要一個讓人願意動手玩的東西，可以從一個小玩法開始。",
+          "en": "Nothing to download: it opens from a link on a phone or a computer. For an event, a course or a brand, one small idea is enough to start."
+        },
+        "does": {
+          "zh": [
+            "玩法企劃與可以試玩的原型",
+            "手機、電腦都能玩的網頁遊戲",
+            "活動用的抽獎、抽座位、分組和測驗"
+          ],
+          "en": [
+            "Game design and a playable prototype",
+            "Browser games for phones and computers",
+            "Prize draws, seating, grouping and quizzes for events"
+          ]
+        },
+        "examples": [
+          "havalon",
+          "voteright"
+        ]
+      },
+      {
+        "id": "systems",
+        "title": {
+          "zh": "內部系統與流程工具",
+          "en": "Internal systems and workflow tools"
+        },
+        "short": {
+          "zh": "預約、排班、簽核、統計後台",
+          "en": "Bookings, rotas, approvals and dashboards"
+        },
+        "text": {
+          "zh": "預約、排班、簽核、統計後台——Excel 和群組訊息，能不能換成一個好用的網頁？",
+          "en": "Bookings, rotas, approvals, stats dashboards: could those spreadsheets and group chats become one good web page?"
+        },
+        "does": {
+          "zh": [
+            "網頁系統與管理後台",
+            "LINE 官方帳號與 LINE Bot 串接",
+            "Excel、紙本流程搬到網頁"
+          ],
+          "en": [
+            "Web systems and admin dashboards",
+            "LINE Official Account and LINE Bot integration",
+            "Moving spreadsheets and paper steps to the web"
+          ]
+        },
+        "examples": [
+          "meetbook",
+          "digitalmaster"
+        ]
+      },
+      {
+        "id": "ai",
+        "title": {
+          "zh": "AI 工具導入",
+          "en": "Bringing in AI tools"
+        },
+        "short": {
+          "zh": "知識檢索、本機模型、接上現有流程",
+          "en": "Knowledge search, local models, and links to how you work now"
+        },
+        "text": {
+          "zh": "AI 能不能接上你的流程？MCP 連接器、知識檢索、本機模型，以及哪裡該保留人工確認。",
+          "en": "Can AI plug into your workflow? MCP connectors, knowledge search, local models, and where a human should still confirm."
+        },
+        "does": {
+          "zh": [
+            "MCP 連接器，讓 AI 助理接上既有系統",
+            "文件知識檢索（RAG）與來源追溯",
+            "資料不離開電腦的本機模型"
+          ],
+          "en": [
+            "MCP connectors that link AI assistants to existing systems",
+            "Document search (RAG) with traceable sources",
+            "Local models that keep data on your own computer"
+          ]
+        },
+        "examples": [
+          "automl",
+          "tongling"
+        ]
+      },
+      {
+        "id": "prototype",
+        "title": {
+          "zh": "需求整理與原型",
+          "en": "Requirements and prototypes"
+        },
+        "short": {
+          "zh": "把模糊的想法變成看得到、點得動的東西",
+          "en": "Turning a vague idea into something you can click"
+        },
+        "text": {
+          "zh": "把模糊的想法整理成需求、流程圖與可點擊的原型，先看清楚要做什麼、不做什麼。",
+          "en": "Turn a fuzzy idea into requirements, flowcharts and a clickable prototype, so it is clear what to build and what not to."
+        },
+        "does": {
+          "zh": [
+            "需求訪談與需求文件",
+            "流程圖與畫面設計",
+            "可以點擊的原型"
+          ],
+          "en": [
+            "Requirement interviews and documents",
+            "Flowcharts and screen design",
+            "Clickable prototypes"
+          ]
+        },
+        "examples": [
+          "walk"
+        ]
+      },
+      {
+        "id": "learning",
+        "title": {
+          "zh": "互動教材與學習網站",
+          "en": "Interactive lessons and learning sites"
+        },
+        "short": {
+          "zh": "用模擬器和測驗把難懂的內容變好懂",
+          "en": "Simulators and quizzes that make hard topics easier"
+        },
+        "text": {
+          "zh": "難懂的知識，怎麼用模擬器、測驗與遊戲化設計，變成可以「玩」懂的內容？",
+          "en": "How can simulators, quizzes and game design turn hard topics into something you learn by playing?"
+        },
+        "does": {
+          "zh": [
+            "互動模擬器與圖解",
+            "章節測驗與學習進度",
+            "不用伺服器的靜態網站"
+          ],
+          "en": [
+            "Interactive simulators and diagrams",
+            "Chapter quizzes and progress",
+            "Static sites that need no server"
+          ]
+        },
+        "examples": [
+          "cslab",
+          "research"
+        ]
+      }
+    ],
+    "process": {
+      "heading": {
+        "zh": "合作怎麼進行",
+        "en": "How it works"
+      },
+      "intro": {
+        "zh": "不用準備完整的文件，幾句話的描述就夠了。",
+        "en": "No need for a full document; a few sentences are enough."
+      },
+      "steps": [
+        {
+          "title": {
+            "zh": "來信說說想法",
+            "en": "Tell us your idea"
+          },
+          "text": {
+            "zh": "想解決什麼、誰會用、現在怎麼做。",
+            "en": "What you want to solve, who would use it, and how it is done today."
+          }
+        },
+        {
+          "title": {
+            "zh": "一起釐清",
+            "en": "Work out what you need"
+          },
+          "text": {
+            "zh": "回信問幾個問題，整理出需求和範圍，建議可行的做法。到這裡都不收費。",
+            "en": "We reply with a few questions, sort out the requirements and the scope, and suggest what could work. Up to here it is free."
+          }
+        },
+        {
+          "title": {
+            "zh": "談好再動工",
+            "en": "Agree before starting"
+          },
+          "text": {
+            "zh": "範圍、時程和費用先寫清楚，雙方都同意才開始。",
+            "en": "The scope, the schedule and the fee are written down first. Work starts when both sides agree."
+          }
+        },
+        {
+          "title": {
+            "zh": "先看能操作的版本",
+            "en": "Try a working version"
+          },
+          "text": {
+            "zh": "先做出可以操作的版本給你試，照回饋調整後再交付。",
+            "en": "You try a working version first. We adjust it to your feedback, then hand it over."
+          }
+        }
+      ]
+    },
+    "scope": {
+      "heading": {
+        "zh": "來信前先知道",
+        "en": "Good to know first"
+      },
+      "items": [
+        {
+          "title": {
+            "zh": "這是一個人的工作室",
+            "en": "This is a one-person studio"
+          },
+          "text": {
+            "zh": "時間和規模有上限，適合小型工具、原型和短期專案。需要全職投入或長期保固的案子無法承接。",
+            "en": "Time and scale are limited. It suits small tools, prototypes and short projects, not work that needs someone full-time or long-term support."
+          }
+        },
+        {
+          "title": {
+            "zh": "用下班時間回信",
+            "en": "Replies come after work hours"
+          },
+          "text": {
+            "zh": "回覆可能需要幾天，請多包涵。",
+            "en": "A reply may take a few days. Thank you for your patience."
+          }
+        },
+        {
+          "title": {
+            "zh": "超出專長會直接說",
+            "en": "If it is beyond us, we say so"
+          },
+          "text": {
+            "zh": "不熟的領域會直接告訴你，盡量提供可以找的方向；也歡迎有相關專長的人一起合作。",
+            "en": "If something is outside what we know, we tell you plainly and point you in a useful direction where we can. People with the right skills are welcome to join in."
+          }
+        }
+      ]
+    },
+    "faq": {
+      "heading": {
+        "zh": "常見問題",
+        "en": "Questions"
+      },
+      "items": [
+        {
+          "q": {
+            "zh": "諮詢要收費嗎？",
+            "en": "Does consulting cost anything?"
+          },
+          "a": {
+            "zh": "不收費。諮詢以分享經驗、幫你釐清方向為主。真的要動手製作時，才會談費用。",
+            "en": "No. Consulting is about sharing experience and helping you find a direction. A fee only comes up when there is something to build."
+          }
+        },
+        {
+          "q": {
+            "zh": "還沒想清楚也可以來信嗎？",
+            "en": "Can I write before I have it figured out?"
+          },
+          "a": {
+            "zh": "可以。把模糊的想法整理成看得懂的需求，本來就是第一步。",
+            "en": "Yes. Turning a vague idea into clear requirements is the first step anyway."
+          }
+        },
+        {
+          "q": {
+            "zh": "作品都是一個人做的嗎？",
+            "en": "Did one person make all of these?"
+          },
+          "a": {
+            "zh": "有些是獨立完成，有些是和同事、朋友合作。每件作品的介紹裡都寫著來源和負責的部分。",
+            "en": "Some alone, some with colleagues and friends. Each piece says where it came from and which part was ours."
+          }
+        }
+      ]
+    }
+  },
+  "featured": {
+    "intro": {
+      "zh": "內部系統、AI 工具和互動教材。示範版裡的資料都是虛構的。",
+      "en": "Internal systems, AI tools and interactive lessons. The data in the demos is made up."
+    }
+  },
+  "works_page": {
+    "heading": {
+      "zh": "作品案例",
+      "en": "Work"
+    },
+    "intro": {
+      "zh": "從 2023 年的第一支爬蟲，到每天有人在用的預約系統。每件作品都寫明來源：自主開發、與夥伴合作、任職單位的內部工具，或是課程專案。",
+      "en": "From a first crawler in 2023 to a booking system people use every day. Each piece says where it came from: a studio project, work with partners, an internal workplace tool, or a course project. Demos and linked sites are in Chinese."
+    },
+    "footnote": {
+      "zh": "※ 封面為自製的示意圖或示範版截圖，畫面中的人名、資料與數字均為虛構。標示「線上示範」的作品是原本介面搭配虛構資料的離線版本，不會連到任何正式環境。",
+      "en": "※ Covers are our own illustrations or screenshots of the demos; all names, data and numbers in them are made up. Works marked \"Online demo\" are offline versions of the original interface with made-up data and never connect to a live system."
+    }
+  },
+  "home_about": {
+    "heading": {
+      "zh": "想到什麼，就先做看看。",
+      "en": "When an idea comes up, we try it."
+    },
+    "text": {
+      "zh": "八萬工作室是一個人和兩隻貓。橘貓八萬看到新東西就撲上去，白貓歐雷要看很久才放心。做東西也是這樣：先做出能動的版本，再慢慢磨到放心。",
+      "en": "HACHIMAN STUDIO is one person and two cats. Hachiman, the orange tabby, pounces on anything new. Orei, the white one, watches for a long time before he trusts it. The work goes the same way: first something that runs, then slow polishing until it feels right."
     }
   },
   "about": {
     "heading": {
-      "zh": "嗨，我是八萬爸。",
-      "en": "Hi, I'm Hachiman's Dad."
+      "zh": "關於八萬工作室",
+      "en": "About HACHIMAN STUDIO"
     },
     "intro": {
-      "zh": "HACHIMAN STUDIO 八萬工作室是我的個人品牌，目前沒有登記營業。概念諮詢不收費；遊戲裡的獎勵廣告收入，用來支付網域、主機和開發費用。工作室只有我一個人：網站上的作品有些是我獨立完成，有些是和同事、朋友合作，每件作品都寫著我負責的部分。",
-      "en": "HACHIMAN STUDIO is my personal brand. It is not a registered business. Concept consulting is free; the income from the opt-in rewarded ads in my games pays for the domain, hosting and development. The studio is just me: some works here I built alone and some with colleagues and friends, and each one says which part was mine."
+      "zh": "八萬工作室是台灣的獨立工作室，做自己的遊戲，也接案做工具。名字來自家裡的橘貓八萬。",
+      "en": "HACHIMAN STUDIO is an independent studio in Taiwan. It makes its own games and builds tools for other people. It is named after Hachiman, the orange cat at home."
     },
-    "background": {
-      "zh": "從銀行臨櫃起步，做過分行企業金融，現在在數位金融部規劃企業金融的數位產品(非技術職)。2023 年開始自學寫程式，2025 年進入資訊工程碩士在職專班，研究 LLM Agent 的記憶。",
-      "en": "I started at a bank counter, moved into branch corporate banking, and now plan digital products for corporate banking in the digital finance department. I began teaching myself to code in 2023, and in 2025 started a part-time master's in computer science, researching memory for LLM agents."
+    "company_heading": {
+      "zh": "工作室資料",
+      "en": "The basics"
     },
-    "values": [
+    "company": [
       {
-        "icon": "shield",
-        "title": {
-          "zh": "懂金融業的限制，也能自己做出來",
-          "en": "I know finance's constraints, and I can build within them"
+        "k": {
+          "zh": "名稱",
+          "en": "Name"
         },
-        "text": {
-          "zh": "熟悉法遵、資安與跨部門流程，主導過 3 項企業金融系統上線；能從法規與業務需求寫到 PRD 與系統分析，也能用 Python、React 親手做出原型。",
-          "en": "I know compliance, security and cross-department processes, and have led 3 corporate banking system launches. I can go from regulations and business needs to PRDs and systems analysis, and build the prototype myself in Python and React."
+        "v": {
+          "zh": "八萬工作室 HACHIMAN STUDIO",
+          "en": "HACHIMAN STUDIO (八萬工作室)"
         }
       },
       {
-        "icon": "star",
-        "title": {
-          "zh": "自學三年，17 件作品",
-          "en": "Three years self-taught, 17 works"
+        "k": {
+          "zh": "成立",
+          "en": "Founded"
         },
-        "text": {
-          "zh": "2023 年從一支爬蟲開始，現在有 3 套內部工具每天在用（合計約 150 人），也在部門裡開 JavaScript 與 Python 課。",
-          "en": "I started with one crawler in 2023. Now 3 internal tools I helped build are used every day by about 150 people in total, and I teach JavaScript and Python classes at work."
+        "v": {
+          "zh": "2026 年 11 月",
+          "en": "November 2026"
         }
       },
       {
-        "icon": "book",
-        "title": {
-          "zh": "邊做產品，邊讀論文",
-          "en": "Building products while reading papers"
+        "k": {
+          "zh": "負責人",
+          "en": "Run by"
+        },
+        "v": {
+          "zh": "八萬爸",
+          "en": "Hachiman's Dad"
+        }
+      },
+      {
+        "k": {
+          "zh": "成員",
+          "en": "Team"
+        },
+        "v": {
+          "zh": "一個人、兩隻貓",
+          "en": "One person and two cats"
+        }
+      },
+      {
+        "k": {
+          "zh": "業務",
+          "en": "What we do"
+        },
+        "v": {
+          "zh": "遊戲開發、內部系統、AI 工具、網站與互動教材",
+          "en": "Games, internal systems, AI tools, websites and interactive lessons"
+        }
+      },
+      {
+        "k": {
+          "zh": "所在地",
+          "en": "Based in"
+        },
+        "v": {
+          "zh": "台灣",
+          "en": "Taiwan"
+        }
+      },
+      {
+        "k": {
+          "zh": "型態",
+          "en": "Status"
+        },
+        "v": {
+          "zh": "個人品牌，目前沒有登記營業",
+          "en": "A personal brand; not a registered business"
+        }
+      }
+    ]
+  },
+  "cats": {
+    "heading": {
+      "zh": "品牌の兩隻貓",
+      "en": "The two cats"
+    },
+    "intro": {
+      "zh": "八萬和歐雷是負責人家裡的貓。牠們的個性剛好是做東西時的兩種狀態，於是成了工作室的名字與吉祥物。",
+      "en": "Hachiman and Orei live with the person who runs the studio. Their personalities match the two moods of making things, so they became its name and mascots."
+    },
+    "cards": [
+      {
+        "tag": {
+          "zh": "行動派・橘色虎斑",
+          "en": "The doer · orange tabby"
+        },
+        "name": {
+          "zh": "八萬 Hachiman",
+          "en": "Hachiman"
         },
         "text": {
-          "zh": "在職攻讀資工碩士，精讀 Agent 記憶相關論文並做成論文精讀室；做產品時也守同一套標準：AI 只給建議、來源要能追溯。",
-          "en": "I am studying for a CS master's while working, and turn the agent-memory papers I read closely into the Paper Reading Room. My products follow the same rule: AI only suggests, and every source must be traceable."
+          "zh": "家裡的橘色虎斑，好奇心旺盛，看到新東西就想撲上去。一想到點子，總是忍不住先動手做出原型再說。",
+          "en": "The orange tabby, endlessly curious, pounces on anything new. When an idea comes up, he is the part that builds a prototype first and thinks later."
+        },
+        "alt": {
+          "zh": "八萬伏低身體準備撲擊",
+          "en": "Hachiman crouching, ready to pounce"
+        }
+      },
+      {
+        "tag": {
+          "zh": "守護派・白色短毛",
+          "en": "The guardian · white short-hair"
+        },
+        "name": {
+          "zh": "歐雷 Orei",
+          "en": "Orei"
+        },
+        "text": {
+          "zh": "家裡的白色短毛貓，冷靜細心，什麼都要長時間適應後才放心。也代表我們的產品會循序導入直到接受。",
+          "en": "The white short-haired cat, calm and careful. He needs a long time to get used to anything before he trusts it. He also stands for how a product should arrive: step by step, until people are comfortable with it."
+        },
+        "alt": {
+          "zh": "白貓歐雷抬頭微笑",
+          "en": "Orei, a white cat, looking up and smiling"
+        }
+      }
+    ]
+  },
+  "founder": {
+    "heading": {
+      "zh": "負責人八萬爸",
+      "en": "Hachiman's Dad, who runs the studio"
+    },
+    "text": {
+      "zh": "嗨，我是八萬爸。從銀行臨櫃起步，做過分行企業金融，現在在數位金融部規劃企業金融的數位產品（非技術職）。2023 年開始自學寫程式，2025 年進入資訊工程碩士在職專班，研究 LLM Agent 的記憶。<br><br>我熟悉法遵、資安與跨部門流程，主導過 3 項企業金融系統上線；能從法規與業務需求寫到 PRD 與系統分析，也能用 Python、React 親手做出原型。",
+      "en": "Hi, I'm Hachiman's Dad. I started at a bank counter, moved into branch corporate banking, and now plan digital products for corporate banking in the digital finance department. I began teaching myself to code in 2023, and in 2025 started a part-time master's in computer science, researching memory for LLM agents.<br><br>I know compliance, security and cross-department processes, and have led 3 corporate banking system launches. I can go from regulations and business needs to PRDs and systems analysis, and build the prototype myself in Python and React."
+    },
+    "experience_title": {
+      "zh": "經歷",
+      "en": "Experience"
+    },
+    "experience": [
+      {
+        "name": {
+          "zh": "金融業・數位金融部",
+          "en": "Financial services · Digital finance department"
+        },
+        "note": {
+          "zh": "2024 – 現在｜企業金融數位產品規劃，主導 3 項系統上線；UAT 自動化（150 個測試模組）；讀書會講師",
+          "en": "2024 – present · Corporate banking digital product planning; led 3 system launches; UAT automation (150 test modules); book club instructor"
+        }
+      },
+      {
+        "name": {
+          "zh": "金融業・分行企業金融",
+          "en": "Financial services · Branch corporate banking"
+        },
+        "note": {
+          "zh": "2022 – 2024｜企業授信報告、KYC 與洗錢防制審查",
+          "en": "2022 – 2024 · Corporate credit reports, KYC and anti-money-laundering reviews"
+        }
+      },
+      {
+        "name": {
+          "zh": "金融業・分行存匯",
+          "en": "Financial services · Branch deposits and remittances"
+        },
+        "note": {
+          "zh": "2021 – 2022｜臨櫃存匯與開戶法遵審核",
+          "en": "2021 – 2022 · Counter service and account-opening compliance checks"
         }
       }
     ],
@@ -176,42 +723,6 @@
         }
       }
     ],
-    "experience_title": {
-      "zh": "經歷",
-      "en": "Experience"
-    },
-    "experience": [
-      {
-        "name": {
-          "zh": "金融業・數位金融部",
-          "en": "Financial services · Digital finance department"
-        },
-        "note": {
-          "zh": "2024 – 現在｜企業金融數位產品規劃，主導 3 項系統上線；UAT 自動化（150 個測試模組）；讀書會講師",
-          "en": "2024 – present · Corporate banking digital product planning; led 3 system launches; UAT automation (150 test modules); book club instructor"
-        }
-      },
-      {
-        "name": {
-          "zh": "金融業・分行存匯",
-          "en": "Financial services · Branch deposits and remittances"
-        },
-        "note": {
-          "zh": "2021 – 2022｜臨櫃存匯與開戶法遵審核",
-          "en": "2021 – 2022 · Counter service and account-opening compliance checks"
-        }
-      },
-      {
-        "name": {
-          "zh": "金融業・分行企業金融",
-          "en": "Financial services · Branch corporate banking"
-        },
-        "note": {
-          "zh": "2022 – 2024｜企業授信報告、KYC 與洗錢防制審查",
-          "en": "2022 – 2024 · Corporate credit reports, KYC and anti-money-laundering reviews"
-        }
-      }
-    ],
     "skills_title": {
       "zh": "技能",
       "en": "Skills"
@@ -224,7 +735,7 @@
         },
         "text": {
           "zh": "RAG（BM25 + FAISS 混合檢索）、GraphRAG、AI Agent（ReAct、Tool／Skill）、Ollama 本機部署、RoBERTa、GCN、CNN",
-          "en": "RAG (hybrid BM25 + FAISS), GraphRAG, AI agents (ReAct, tools and skills), local models with Ollama, RoBERTa, GCN"
+          "en": "RAG (hybrid BM25 + FAISS), GraphRAG, AI agents (ReAct, tools and skills), local models with Ollama, RoBERTa, GCN, CNN"
         }
       },
       {
@@ -271,394 +782,83 @@
         "zh": "我關心的問題是：當對話中斷、記憶過期或互相干擾時，Agent 怎麼還能記得對的事。讀過的論文都整理在<a href=\"https://duicn187532.github.io/self-research/\" rel=\"noopener\" target=\"_blank\">論文精讀室</a>。",
         "en": "The question I care about: when a conversation breaks off, or memories go stale or interfere with each other, how can an agent still remember the right things? The papers I have read are in the <a href=\"https://duicn187532.github.io/self-research/\" rel=\"noopener\" target=\"_blank\">Paper Reading Room</a> (in Chinese)."
       }
-    ],
-    "research_tags": [
-      "FadeMem",
-      "Zep",
-      "STALE",
-      "Memora",
-      "CASK",
-      "APEX-MEM",
-      "Always-On Agents",
-      "StateMem",
-      "ATMS (de Kleer 1986)"
-    ]
-  },
-  "cats": {
-    "heading": {
-      "zh": "品牌の兩隻貓",
-      "en": "Brand from my two cats"
-    },
-    "intro": {
-      "zh": "八萬和歐雷是我家的貓。牠們的個性剛好是我做東西時的兩種狀態，於是就成了這個品牌的名字與吉祥物。",
-      "en": "Hachiman and Olleh are my cats. Their personalities match the two moods I am in when I build things, so they became the brand's name and mascots."
-    },
-    "cards": [
-      {
-        "tag": {
-          "zh": "行動派・橘色虎斑",
-          "en": "The doer · orange tabby"
-        },
-        "name": {
-          "zh": "八萬 Hachiman",
-          "en": "Hachiman"
-        },
-        "text": {
-          "zh": "家裡的橘色虎斑，好奇心旺盛，看到新東西就想撲上去。一想到點子，總是忍不住先動手做出原型再說。",
-          "en": "My orange tabby, endlessly curious, pounces on anything new. When I get an idea, I can't help building a prototype first."
-        },
-        "alt": {
-          "zh": "八萬伏低身體準備撲擊",
-          "en": "Hachiman crouching, ready to pounce"
-        }
-      },
-      {
-        "tag": {
-          "zh": "守護派・白色短毛",
-          "en": "The guardian · white long-hair"
-        },
-        "name": {
-          "zh": "歐雷 Olleh",
-          "en": "Olleh"
-        },
-        "text": {
-          "zh": "家裡的白色短毛貓，冷靜細心，什麼都要長時間適應後才放心。也代表我們的產品會循序導入直到接受。",
-          "en": "My white long-haired cat, calm and careful, sniffs everything before trusting it. She reminds me to check data, privacy and details once more before launch."
-        },
-        "alt": {
-          "zh": "白貓歐雷抬頭微笑",
-          "en": "Olleh, a white cat, looking up and smiling"
-        }
-      }
-    ]
-  },
-  "consult": {
-    "heading": {
-      "zh": "概念諮詢：有想法，卻不知道怎麼做？",
-      "en": "Concept consulting: got an idea but not sure how to build it?"
-    },
-    "intro": {
-      "zh": "手上有個點子，或是工作上有個麻煩，不知道能不能、該怎麼用程式解決？歡迎來信。我會用自己的經驗幫你想想可行的做法。下面是我比較熟悉、能給出具體建議的範圍。",
-      "en": "Have an idea, or a problem at work, and wonder whether code could solve it, and how? Email me. I will use my experience to help you think through what could work. These are the areas I know well enough to give concrete advice."
-    },
-    "services": [
-      {
-        "icon": "calendar",
-        "title": {
-          "zh": "內部系統與流程工具",
-          "en": "Internal systems and workflow tools"
-        },
-        "text": {
-          "zh": "預約、排班、簽核、統計後台——Excel 和群組訊息，能不能換成一個好用的網頁？",
-          "en": "Bookings, rotas, approvals, stats dashboards: could those spreadsheets and group chats become one good web page?"
-        },
-        "tags": [
-          {
-            "zh": "全端開發",
-            "en": "Full-stack"
-          },
-          {
-            "zh": "LINE Bot",
-            "en": "LINE Bot"
-          },
-          {
-            "zh": "管理後台",
-            "en": "Admin dashboards"
-          }
-        ]
-      },
-      {
-        "icon": "ai",
-        "title": {
-          "zh": "AI 工具導入",
-          "en": "Bringing in AI tools"
-        },
-        "text": {
-          "zh": "AI 能不能接上你的流程？MCP 連接器、知識檢索、本機模型，以及哪裡該保留人工確認。",
-          "en": "Can AI plug into your workflow? MCP connectors, knowledge search, local models, and where a human should still confirm."
-        },
-        "tags": [
-          {
-            "zh": "MCP",
-            "en": "MCP"
-          },
-          {
-            "zh": "RAG",
-            "en": "RAG"
-          },
-          {
-            "zh": "Ollama",
-            "en": "Ollama"
-          },
-          {
-            "zh": "AutoML",
-            "en": "AutoML"
-          }
-        ]
-      },
-      {
-        "icon": "document",
-        "title": {
-          "zh": "需求整理與原型",
-          "en": "Requirements and prototypes"
-        },
-        "text": {
-          "zh": "把模糊的想法整理成需求、流程圖與可點擊的原型，先看清楚要做什麼、不做什麼。",
-          "en": "Turn a fuzzy idea into requirements, flowcharts and a clickable prototype, so it is clear what to build and what not to."
-        },
-        "tags": [
-          {
-            "zh": "PRD",
-            "en": "PRD"
-          },
-          {
-            "zh": "Prototype",
-            "en": "Prototype"
-          },
-          {
-            "zh": "UX",
-            "en": "UX"
-          }
-        ]
-      },
-      {
-        "icon": "cap",
-        "title": {
-          "zh": "互動教材與學習網站",
-          "en": "Interactive lessons and learning sites"
-        },
-        "text": {
-          "zh": "難懂的知識，怎麼用模擬器、測驗與遊戲化設計，變成可以「玩」懂的內容？",
-          "en": "How can simulators, quizzes and game design turn hard topics into something you learn by playing?"
-        },
-        "tags": [
-          {
-            "zh": "模擬器",
-            "en": "Simulators"
-          },
-          {
-            "zh": "測驗",
-            "en": "Quizzes"
-          },
-          {
-            "zh": "靜態網站",
-            "en": "Static sites"
-          }
-        ]
-      }
-    ],
-    "scope": [
-      {
-        "title": {
-          "zh": "以不收費、業餘為主",
-          "en": "Free, and a hobby"
-        },
-        "text": {
-          "zh": "概念諮詢是我的個人興趣，以分享經驗、幫你釐清方向為主，不收費。我會在下班時間回信，可能需要幾天。",
-          "en": "Concept consulting is a personal interest: I share experience and help you find a direction, free of charge. I reply after work hours, so it may take a few days."
-        }
-      },
-      {
-        "title": {
-          "zh": "超出範圍，歡迎一起合作",
-          "en": "Beyond my scope? Let's team up"
-        },
-        "text": {
-          "zh": "諮詢會限制在上面我熟悉的技術範疇；超過的部分我會直接說明，也很歡迎有相關專長的人來一起合作。",
-          "en": "Consulting stays within the technical areas above. If something goes beyond them I will say so plainly, and people with the right skills are very welcome to collaborate."
-        }
-      },
-      {
-        "title": {
-          "zh": "想談商業合作也可以",
-          "en": "Paid work is possible too"
-        },
-        "text": {
-          "zh": "但請留意這是個人，不是公司：時間與規模都有一定上限，比較適合小型工具或原型，無法承接需要全職投入或長期保固的專案。",
-          "en": "But this is one person, not a company: time and scale are limited. It suits small tools or prototypes, not projects that need full-time work or long-term support."
-        }
-      }
-    ]
-  },
-  "featured": {
-    "heading": {
-      "zh": "精選作品",
-      "en": "Selected works"
-    },
-    "intro": {
-      "zh": "點開卡片看詳細內容；部分作品提供可以實際操作的線上示範（資料皆為虛構）。",
-      "en": "Open a card for details. Some works have a demo you can try, with made-up data. Demos and linked sites are in Chinese."
-    }
-  },
-  "process": {
-    "heading": {
-      "zh": "諮詢怎麼進行",
-      "en": "How consulting works"
-    },
-    "intro": {
-      "zh": "不用準備完整的文件，幾句話的描述就夠了。",
-      "en": "No need for a full document; a few sentences are enough."
-    },
-    "steps": [
-      {
-        "title": {
-          "zh": "來信說說想法",
-          "en": "Tell me your idea"
-        },
-        "text": {
-          "zh": "想解決什麼、誰會用、現在怎麼做。三五句話就可以。",
-          "en": "What you want to solve, who would use it, how it is done today. A few sentences will do."
-        }
-      },
-      {
-        "title": {
-          "zh": "一起釐清",
-          "en": "Clarify together"
-        },
-        "text": {
-          "zh": "我會回信問幾個問題，幫你把想法整理成比較清楚的需求與範圍。",
-          "en": "I reply with a few questions to help shape the idea into clearer requirements and scope."
-        }
-      },
-      {
-        "title": {
-          "zh": "給你方向",
-          "en": "Get a direction"
-        },
-        "text": {
-          "zh": "建議可行的做法、適合的工具或技術，以及可以先試的最小版本。",
-          "en": "Suggested approaches, suitable tools or technology, and the smallest version worth trying first."
-        }
-      },
-      {
-        "title": {
-          "zh": "需要的話再合作",
-          "en": "Build together if needed"
-        },
-        "text": {
-          "zh": "剛好是我做得來又有興趣的，可以一起做原型；超出範圍就找夥伴一起來。",
-          "en": "If it is something I can do and enjoy, we can build a prototype together; if it is beyond me, we bring in partners."
-        }
-      }
-    ]
-  },
-  "journey": {
-    "heading": {
-      "zh": "我的歷程",
-      "en": "My journey"
-    },
-    "items": [
-      {
-        "year": "2023",
-        "title": {
-          "zh": "從一支爬蟲開始",
-          "en": "It started with a crawler"
-        },
-        "text": {
-          "zh": "用 Python 抓股價、Flask 發 API、MongoDB 做會員系統，一步步把網站做起來。",
-          "en": "Scraping stock prices with Python, serving an API with Flask, a MongoDB member system: building a website step by step."
-        }
-      },
-      {
-        "year": "2025",
-        "title": {
-          "zh": "走進辦公室的小工具",
-          "en": "Small tools for the office"
-        },
-        "text": {
-          "zh": "派對抽座位、MBTI 分組、數位達人激勵平台，以及第一版會議室預約系統。",
-          "en": "Party seat draws, MBTI grouping, a learning-rewards platform and the first meeting-room booking system."
-        }
-      },
-      {
-        "year": "2026",
-        "title": {
-          "zh": "AI 工具與互動教材",
-          "en": "AI tools and interactive lessons"
-        },
-        "text": {
-          "zh": "MeetBook 加入 LINE 與 AI 助理入口並遷移到 Cloudflare；AutoML Workbench、彤靈談心、CS LAB 陸續推出。",
-          "en": "MeetBook added LINE and AI-assistant access and moved to Cloudflare; AutoML Workbench, TongLing and CS LAB followed."
-        }
-      },
-      {
-        "year": "Now",
-        "title": {
-          "zh": "HACHIMAN STUDIO 成立",
-          "en": "HACHIMAN STUDIO founded"
-        },
-        "text": {
-          "zh": "以家裡的兩隻貓八萬與歐雷為品牌，整理過去的作品，也開始提供概念諮詢。",
-          "en": "Named after my two cats, Hachiman and Olleh, gathering past work and starting concept consulting."
-        }
-      }
     ]
   },
   "contact": {
     "heading": {
-      "zh": "有想法，卻不知道該怎麼做？",
-      "en": "Got an idea but not sure how to build it?"
-    },
-    "text": {
-      "zh": "不管是一個還沒成形的點子、一個想解決的麻煩，或是好奇 AI 能不能幫上忙，都歡迎來信聊聊。這是我的業餘時間，回覆可能需要幾天，請多包涵。",
-      "en": "A half-formed idea, a hassle you want gone, or curiosity about whether AI could help: all welcome. Write in English or Chinese. This is my spare time, so replies may take a few days."
-    }
-  },
-  "faq": [
-    {
-      "q": {
-        "zh": "概念諮詢要收費嗎？",
-        "en": "Does concept consulting cost anything?"
-      },
-      "a": {
-        "zh": "不收費。這是我的個人興趣，以分享經驗、幫你釐清方向為主，不會提供正式的報價或合約。",
-        "en": "No. It is a personal interest: sharing experience and helping you find a direction. There are no formal quotes or contracts."
-      }
-    },
-    {
-      "q": {
-        "zh": "可以請你直接幫我做嗎？",
-        "en": "Can you just build it for me?"
-      },
-      "a": {
-        "zh": "看情況。小型工具或原型、又剛好在我熟悉的範疇內，可以討論一起做。想談正式的商業合作也可以，但這是個人，時間與規模有一定上限，無法像公司一樣承接大型或需要長期保固的專案。",
-        "en": "It depends. For a small tool or prototype within the areas I know, we can talk about building it together. Formal paid work is possible too, but I am one person with limited time and scale, so I cannot take on large projects or long-term support the way a company can."
-      }
-    },
-    {
-      "q": {
-        "zh": "超出你熟悉的範圍怎麼辦？",
-        "en": "What if it is outside what you know?"
-      },
-      "a": {
-        "zh": "我會直接告訴你，盡量提供可以找的方向；也很歡迎有相關專長的人來一起合作。",
-        "en": "I will tell you plainly and point you in a useful direction where I can. People with the right skills are very welcome to collaborate."
-      }
-    },
-    {
-      "q": {
-        "zh": "作品都是你一個人做的嗎？",
-        "en": "Did you build all of these alone?"
-      },
-      "a": {
-        "zh": "有些是我獨立完成，有些是和同事、朋友合作。每件作品的介紹裡都寫著「我的角色」，就是我負責的部分。",
-        "en": "Some alone, some with colleagues and friends. Each work's details include \"My role\", the part I was responsible for."
-      }
-    }
-  ],
-  "works_page": {
-    "heading": {
-      "zh": "作品集",
-      "en": "Portfolio"
+      "zh": "聯絡工作室",
+      "en": "Get in touch"
     },
     "intro": {
-      "zh": "從 2023 年的第一支爬蟲，到每天有人在用的預約系統。有些是我獨立完成，有些是和同事、朋友合作；點開卡片可以看到每件作品的重點、技術、連結，以及「我的角色」。",
-      "en": "From my first crawler in 2023 to a booking system people use every day. Some I built alone, some with colleagues and friends. Open a card for highlights, tech, links and \"My role\". Demos and linked sites are in Chinese."
+      "zh": "委託與合作請寄信，遊戲的問題和建議請到 Discord。",
+      "en": "Email us about projects. For anything about the games, come to Discord."
     },
-    "footnote": {
-      "zh": "※ 封面為我繪製的示意圖或示範版截圖，畫面中的人名、資料與數字均為虛構。標示「線上示範」的作品是原本介面搭配虛構資料的離線版本，不會連到任何正式環境。",
-      "en": "※ Covers are my own illustrations or screenshots of the demos; all names, data and numbers in them are made up. Works marked \"Demo\" are offline versions of the original interface with made-up data and never connect to a live system."
-    }
+    "project": {
+      "title": {
+        "zh": "想委託或合作",
+        "en": "Projects and collaboration"
+      },
+      "text": {
+        "zh": "還沒成形的點子、想解決的麻煩，或是想知道 AI 能不能幫上忙，都可以寫信來。回信用的是下班時間，可能需要幾天。",
+        "en": "A half-formed idea, a hassle you want gone, or a question about whether AI could help: write in English or Chinese. Replies come after work hours and may take a few days."
+      }
+    },
+    "players": {
+      "title": {
+        "zh": "遊戲的問題和建議",
+        "en": "Bugs and ideas for the games"
+      },
+      "text": {
+        "zh": "遇到問題、想許願，或只是想分享今天遊戲裡發生的事，都歡迎來聊。不用 Discord 的話，在 Threads 留言或寄信也可以。",
+        "en": "Found a bug, have a wish, or just want to share what happened in your game today? Come and talk. If you don't use Discord, Threads or email works too."
+      }
+    },
+    "tips_heading": {
+      "zh": "來信可以寫這些",
+      "en": "What helps us answer"
+    },
+    "tips": [
+      {
+        "title": {
+          "zh": "想解決什麼",
+          "en": "What you want to solve"
+        },
+        "text": {
+          "zh": "現在怎麼做、哪裡最麻煩，三五句話就夠。",
+          "en": "How it is done now and what is most annoying about it. A few sentences will do."
+        }
+      },
+      {
+        "title": {
+          "zh": "誰會用",
+          "en": "Who will use it"
+        },
+        "text": {
+          "zh": "大概幾個人，用手機還是電腦。",
+          "en": "Roughly how many people, and on phones or computers."
+        }
+      },
+      {
+        "title": {
+          "zh": "什麼時候要",
+          "en": "When you need it"
+        },
+        "text": {
+          "zh": "有期限就寫上，沒有也沒關係。",
+          "en": "Add a deadline if there is one. It is fine if there isn't."
+        }
+      },
+      {
+        "title": {
+          "zh": "回報遊戲問題的話",
+          "en": "If you are reporting a bug"
+        },
+        "text": {
+          "zh": "寫上遊戲名稱、手機或電腦的型號和瀏覽器，有截圖更好。",
+          "en": "Tell us the game, your phone or computer, and your browser. A screenshot helps a lot."
+        }
+      }
+    ]
   },
   "growth_page": {
     "heading": {
@@ -666,8 +866,8 @@
       "en": "Growth timeline"
     },
     "intro": {
-      "zh": "最新的作品在最上面，往下滑會一路回到起點。每件作品旁邊寫著它讓我學到的事（不論是個人還是合作完成）；點開卡片可以看詳細內容與試用連結。",
-      "en": "The newest work is at the top; scroll down to go all the way back to the start. Next to each work is what it taught me, whether I built it alone or with others. Open a card for details and links."
+      "zh": "最新的在最上面，往下看會一路回到起點。每件作品旁邊寫著它讓我學到的事（不論是個人還是合作完成）。",
+      "en": "The newest is at the top; read down to go all the way back to the start. Next to each piece is what it taught me, whether I built it alone or with others."
     },
     "end_text": {
       "zh": "一切從一支爬蟲開始。",
@@ -677,12 +877,12 @@
       {
         "year": "2026",
         "title": {
-          "zh": "AI 工具與產品化",
-          "en": "AI tools, made into products"
+          "zh": "AI 工具與自己的遊戲",
+          "en": "AI tools, and games of my own"
         },
         "text": {
-          "zh": "把 AI 接進真實流程，同時把作品做成別人也能用的產品：本機優先、可追溯、可維運。",
-          "en": "Connecting AI to real workflows while turning my work into products other people can use: local-first, traceable and maintainable."
+          "zh": "把 AI 接進真實流程，把作品做成別人也能用的產品。年底成立工作室，開始做自己的遊戲。",
+          "en": "Connecting AI to real workflows and turning my work into products other people can use. At the end of the year I founded the studio and started making games of my own."
         }
       },
       {
@@ -717,19 +917,12 @@
         },
         "text": {
           "zh": "以家裡的兩隻貓八萬與歐雷為品牌，整理三年來個人與合作的作品，也開始提供概念諮詢。",
-          "en": "Named after my two cats, Hachiman and Olleh. I gathered three years of solo and collaborative work and started offering concept consultations."
+          "en": "Named after my two cats, Hachiman and Orei. I gathered three years of solo and collaborative work and started offering concept consultations."
         }
       }
     ]
   },
   "categories": [
-    {
-      "key": "game",
-      "label": {
-        "zh": "遊戲",
-        "en": "Games"
-      }
-    },
     {
       "key": "product",
       "label": {
@@ -772,14 +965,6 @@
       "label": {
         "zh": "上線中",
         "en": "Live"
-      },
-      "live": true
-    },
-    {
-      "key": "試玩版",
-      "label": {
-        "zh": "試玩版",
-        "en": "Playable demo"
       },
       "live": true
     },

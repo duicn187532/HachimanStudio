@@ -3,74 +3,19 @@
 window.HS_DATA = {
  "site": {
   "email": "duicn187532@gmail.com",
-  "github": "https://github.com/duicn187532",
   "goatcounter": "duicn187532"
- },
- "categories": {
-  "all": "All",
-  "game": "Games",
-  "product": "Products",
-  "ai": "AI & data",
-  "edu": "Interactive learning",
-  "fun": "Events & fun",
-  "early": "Early work"
  },
  "works": [
   {
-   "id": "hachiman-farm",
-   "date": "2026-11",
-   "year": "2026",
-   "category": "game",
-   "access": "live",
-   "featured": false,
-   "status": "Playable demo",
-   "live": true,
-   "title": "Round Cat Tales: Hachiman Farm",
-   "summary": "A cozy pixel game: while their owner commutes to the city, orange tabby Hachiman and white cat Olleh run the farm and a little diner. The whole town knows; only the owner hasn't noticed.",
-   "role": "Concept and production",
-   "growth": "My first full game in Godot: time and days, farming, raising hens, running a diner, and touch controls for phones.",
-   "highlights": [
-    "Farm work the cat way: dig with paws, grow vegetables, look after the hens.",
-    "A little diner next to the farm: prep, cook and serve the animal guests.",
-    "The demo covers the first 14 days of spring, playable on the web and on Windows."
-   ],
-   "stack": [
-    "Godot 4.7",
-    "GDScript",
-    "Pixel art"
-   ],
-   "cover": "assets/img/works/farm-key.webp",
-   "links": [
-    {
-     "label": "Play on itch.io",
-     "href": "https://duicn187532.itch.io/hachiman-farm"
-    },
-    {
-     "label": "Full-screen web version",
-     "href": "https://hachiman-farm-godot.duicn187532.workers.dev/"
-    }
-   ],
-   "gallery": [
-    "assets/img/works/farm-key.webp",
-    "assets/img/works/farm-shot-1.webp",
-    "assets/img/works/farm-shot-2.webp",
-    "assets/img/works/farm-shot-3.webp"
-   ],
-   "page": "en/games/hachiman-farm.html"
-  },
-  {
    "id": "meetbook",
-   "date": "2025-02",
    "year": "2025 – 2026",
-   "category": "product",
-   "access": "demo",
-   "featured": true,
+   "category": "Products",
+   "access": "Online demo",
    "status": "In production",
-   "live": true,
+   "origin": "Internal workplace tool",
    "title": "MeetBook meeting-room booking",
    "summary": "A meeting-room booking service 60 people in a department use daily. The web app, a LINE official account and an AI assistant (MCP) share one conflict check.",
    "role": "Product planning, full-stack development, operations",
-   "growth": "The first thing I built that a whole department uses every day: real user feedback, data migration and operations, then the same booking rules extended to LINE and an AI assistant.",
    "highlights": [
     "Book several rooms at once; if any room conflicts, nothing is written, so there are no half-made bookings.",
     "The LINE account handles quick lookups and bookings; AI assistants can find free slots and create booking links through an /ai text page or an MCP connector.",
@@ -102,17 +47,14 @@ window.HS_DATA = {
   },
   {
    "id": "automl",
-   "date": "2025-08",
    "year": "2025 – 2026",
-   "category": "ai",
-   "access": "live",
-   "featured": true,
+   "category": "AI & data",
+   "access": "Ready to use",
    "status": "Open source",
-   "live": false,
+   "origin": "Studio project",
    "title": "AutoML Workbench",
    "summary": "An ML / DL workbench in the browser: no backend, works offline, and your data never leaves your computer. Unzip it and double-click index.html.",
    "role": "Design and development",
-   "growth": "Bringing a machine-learning workflow into the browser with WebAssembly, Web Workers and offline packaging, so people without a Python setup can train models.",
    "highlights": [
     "Six modules: data, auto-training, model library, experiments, network design and Live Script.",
     "k-fold OOF bagging, TPE + successive halving, Caruana ensemble selection.",
@@ -146,17 +88,14 @@ window.HS_DATA = {
   },
   {
    "id": "tongling",
-   "date": "2026-10",
    "year": "2026",
-   "category": "ai",
-   "access": "demo",
-   "featured": true,
+   "category": "AI & data",
+   "access": "Online demo",
    "status": "Alpha",
-   "live": false,
+   "origin": "Studio project",
    "title": "TongLing",
    "summary": "A local-first workspace for turning financial-services requirements into PRDs: knowledge search, source tracing, agent help, human decisions and IT hand-off checks in one flow.",
    "role": "Product design, prototyping, development",
-   "growth": "From prototype to a real release: a local-first architecture, agent workflows, and the rule that AI only suggests while people decide.",
    "highlights": [
     "PM project overview, sorted by what needs attention, shows where each requirement is stuck.",
     "Agent mode runs search, analysis and the PRD draft on its own and only stops when a person needs to decide; you can switch back to the manual flow at any time.",
@@ -192,17 +131,14 @@ window.HS_DATA = {
   },
   {
    "id": "cslab",
-   "date": "2026-10",
    "year": "2026",
-   "category": "edu",
-   "access": "live",
-   "featured": true,
+   "category": "Interactive learning",
+   "access": "Ready to use",
    "status": "Open source",
-   "live": false,
+   "origin": "Studio project",
    "title": "CS LAB interactive self-study",
    "summary": "A hub for nine interactive computer-science courses. The main course, OS LAB, has 29 chapters, 29 dedicated simulators and 174 quiz questions.",
    "role": "Course design and development",
-   "growth": "Turning my computer-science self-study notes into interactive lessons, where simulators make abstract mechanisms something you can play with and predict.",
    "highlights": [
     "Each lesson goes: predict, everyday analogy, real mechanism, simulator, quiz, review of mistakes.",
     "Hands-on CPU scheduling, paging and TLB, the banker's algorithm, disk scheduling and more.",
@@ -234,17 +170,14 @@ window.HS_DATA = {
   },
   {
    "id": "research",
-   "date": "2026-10",
    "year": "2026",
-   "category": "edu",
-   "access": "live",
-   "featured": true,
+   "category": "Interactive learning",
+   "access": "Ready to use",
    "status": "Open source",
-   "live": false,
+   "origin": "Studio project",
    "title": "Paper Reading Room",
    "summary": "A static site for close reading of papers. Each passage is explained at three depths (for a five-year-old, an undergraduate and a graduate student), and formulas are taken apart symbol by symbol.",
    "role": "Design and development",
-   "growth": "Building a method for reading papers: layered explanations, formulas broken down symbol by symbol, and a clear line between derivation and the authors' conclusions.",
    "highlights": [
     "Five-way navigation: Problem, Method, Benchmark, Contribution, Gap.",
     "Each section has self-checks, a notes field and reading progress, plus game-like quests.",
@@ -274,17 +207,14 @@ window.HS_DATA = {
   },
   {
    "id": "walk",
-   "date": "2026-10",
    "year": "2026",
-   "category": "product",
-   "access": "demo",
-   "featured": true,
+   "category": "Products",
+   "access": "Online demo",
    "status": "MVP",
-   "live": false,
+   "origin": "Course project",
    "title": "Walk",
    "summary": "An MVP that matches dog owners with dog walkers both ways, rebuilt from a single static mockup into a working full-stack app.",
    "role": "Course project: product design, full-stack development",
-   "growth": "Rebuilt a single-file mockup into a fully working full-stack MVP, and recorded architecture decisions in ADRs for the first time.",
    "highlights": [
     "One account can switch between owner and walker.",
     "AI explains recommendations and reads photos; without AI it falls back to rule-based templates.",
@@ -316,17 +246,14 @@ window.HS_DATA = {
   },
   {
    "id": "garmin",
-   "date": "2026-07",
    "year": "2026",
-   "category": "ai",
-   "access": "none",
-   "featured": false,
+   "category": "AI & data",
+   "access": "Overview only",
    "status": "MVP",
-   "live": false,
+   "origin": "Studio project",
    "title": "Garmin Insight",
    "summary": "Search, health trends, training load and grounded AI analysis for my own Garmin data. A web PWA and an iOS app share one API.",
    "role": "Full-stack development",
-   "growth": "My first web + iOS monorepo, and practice making AI answer only from real data.",
    "highlights": [
     "Data is normalised into my own database first, and AI answers cite only real numbers.",
     "Keeps the official API connector behind a clear service boundary; demo mode runs fully offline.",
@@ -353,56 +280,15 @@ window.HS_DATA = {
    ]
   },
   {
-   "id": "avalon",
-   "date": "2026-10",
-   "year": "2026",
-   "category": "fun",
-   "access": "demo",
-   "featured": false,
-   "status": "Private project",
-   "live": false,
-   "title": "Avalon for phones",
-   "summary": "The Avalon board game played together on phones, with extra roles, voice chat, transcripts and an exportable AI game review.",
-   "role": "Design and development",
-   "growth": "Real-time multiplayer, WebRTC voice and AI game reviews: turning a friends' game night into a complete online product.",
-   "highlights": [
-    "Start a game at a get-together with nothing but phones.",
-    "Voice is transcribed, and after the game AI helps review what happened."
-   ],
-   "stack": [
-    "React",
-    "Next.js (vinext)",
-    "Cloudflare Workers",
-    "D1",
-    "WebRTC voice"
-   ],
-   "cover": "assets/img/works/avalon-phone-1.webp",
-   "links": [
-    {
-     "label": "Demo",
-     "href": "demos/avalon/"
-    }
-   ],
-   "note": "The source code is private. The demo uses the original interface and game logic with the backend simulated in your browser. It only opens a solo test room (you plus bots), with no networking, sign-in or voice.",
-   "gallery": [
-    "assets/img/works/avalon-phone-1.webp",
-    "assets/img/works/avalon-phone-2.webp",
-    "assets/img/works/avalon-shot.webp"
-   ]
-  },
-  {
    "id": "digitalmaster",
-   "date": "2025-03",
    "year": "2025 – 2026",
-   "category": "product",
-   "access": "demo",
-   "featured": false,
+   "category": "Products",
+   "access": "Online demo",
    "status": "Internal project",
-   "live": false,
+   "origin": "Internal workplace tool",
    "title": "Digital Master",
    "summary": "A digital-learning rewards platform used by 70 people: attending, taking courses, joining in and sharing cases earn stars that level you up and unlock badges.",
    "role": "Frontend and backend development",
-   "growth": "Using game design to encourage internal digital learning: levels, badges and an admin back office.",
    "highlights": [
     "Levels, badges and rewards, with a member site and an admin back office."
    ],
@@ -432,17 +318,14 @@ window.HS_DATA = {
   },
   {
    "id": "seatdraw",
-   "date": "2025-04",
    "year": "2025",
-   "category": "fun",
-   "access": "none",
-   "featured": false,
+   "category": "Events & fun",
+   "access": "Overview only",
    "status": "Open source",
-   "live": false,
+   "origin": "Studio project",
    "title": "SeatDraw party seating",
    "summary": "A seat-drawing tool for events and year-end parties. The server makes sure no seat is assigned twice.",
    "role": "Development",
-   "growth": "My first Go backend, practising how a server can guarantee that no seat is drawn twice.",
    "highlights": [
     "Enter the number of seats and start drawing; taken seats update live."
    ],
@@ -467,17 +350,14 @@ window.HS_DATA = {
   },
   {
    "id": "classhat",
-   "date": "2025-08",
    "year": "2025",
-   "category": "fun",
-   "access": "none",
-   "featured": false,
+   "category": "Events & fun",
+   "access": "Overview only",
    "status": "Open source",
-   "live": false,
+   "origin": "Internal workplace tool",
    "title": "ClassHat MBTI groups",
    "summary": "An MBTI quiz with radar-chart results for internal events, plus an admin page that helps form groups.",
    "role": "Development",
-   "growth": "A small, fast tool for an internal event: from questionnaire to radar chart, live in one weekend.",
    "highlights": [
     "Results are shown as a radar chart, and the admin page collects them into groups."
    ],
@@ -502,17 +382,14 @@ window.HS_DATA = {
   },
   {
    "id": "news",
-   "date": "2025-08",
    "year": "2025",
-   "category": "ai",
-   "access": "none",
-   "featured": false,
+   "category": "AI & data",
+   "access": "Overview only",
    "status": "Open source",
-   "live": false,
+   "origin": "Studio project",
    "title": "News timeline",
    "summary": "Newsletter stories organised into a searchable timeline, for a quick look back at industry and company news.",
    "role": "Data preparation and development",
-   "growth": "Turning scattered newsletters into data, then into a timeline you can browse.",
    "highlights": [
     "Documents converted to JSON and browsable by date and keyword, with sentiment scores for headlines and body text."
    ],
@@ -532,17 +409,14 @@ window.HS_DATA = {
   },
   {
    "id": "sentiment",
-   "date": "2025-01",
    "year": "2025",
-   "category": "ai",
-   "access": "none",
-   "featured": false,
+   "category": "AI & data",
+   "access": "Overview only",
    "status": "Internal project",
-   "live": false,
+   "origin": "Internal workplace tool",
    "title": "Public-opinion dashboard",
    "summary": "A public-opinion analysis tool used by 20 people and built in three phases: standalone keyword sentiment analysis, then trending keywords and a report request form, then an opinion database that collects stories from major news outlets automatically.",
    "role": "Team project: I did the full-stack engineering",
-   "growth": "One product in three phases: from a standalone search tool, to a request form, to a database that collects news automatically.",
    "highlights": [
     "Phase 1 (January 2025): a standalone version where users search by keyword, connected to an on-premise RoBERTa sentiment model and the GPT API.",
     "Phase 2 (June 2025): trending keywords and a form for requesting opinion reports.",
@@ -561,17 +435,14 @@ window.HS_DATA = {
   },
   {
    "id": "lottery",
-   "date": "2025-03",
    "year": "2025",
-   "category": "fun",
-   "access": "none",
-   "featured": false,
+   "category": "Events & fun",
+   "access": "Overview only",
    "status": "Private project",
-   "live": false,
+   "origin": "Made with partners",
    "title": "Fair prize draw",
    "summary": "A prize-draw tool for a fun fair: enter the prizes in the back office, then draw on the front page. There are two versions, frontend-only and full-stack, sharing one interface.",
    "role": "Built the frontend-only version (a colleague built the full-stack version; both share one UI)",
-   "growth": "A colleague and I each built a version on one shared UI, which showed me why separating the interface from the data layer pays off.",
    "highlights": [
     "Enter prizes in the back office and draw on the front page, so the booth needs no paper lots.",
     "Two versions: the frontend-only one works as soon as you open it, with no server; the full-stack one, built by a colleague, runs with a server. Both share one UI."
@@ -587,17 +458,14 @@ window.HS_DATA = {
   },
   {
    "id": "voteright",
-   "date": "2023-12",
    "year": "2023 – 2024",
-   "category": "fun",
-   "access": "demo",
-   "featured": false,
+   "category": "Events & fun",
+   "access": "Online demo",
    "status": "Open source",
-   "live": false,
+   "origin": "Made with partners",
    "title": "VoteRight: 2024 policy match",
    "summary": "A policy-matching quiz for Taiwan's 2024 presidential election: 10 issues, each with the three candidates' policies in random order, and a pie chart at the end showing whose policies you lean towards.",
    "role": "With a partner: Flask backend, MongoDB question bank, result chart and interface",
-   "growth": "My first time splitting work with a partner and collaborating in Git; it went live before the election within two weeks, used by strangers.",
    "highlights": [
     "Options never show the candidate and are shuffled each question, to reduce bias.",
     "Answers were saved to MongoDB, and the result is a pie chart plus the full policy comparison."
@@ -628,17 +496,14 @@ window.HS_DATA = {
   },
   {
    "id": "crawler",
-   "date": "2023-08",
    "year": "2023",
-   "category": "early",
-   "access": "none",
-   "featured": false,
+   "category": "Early work",
+   "access": "Overview only",
    "status": "Early work",
-   "live": false,
+   "origin": "Studio project",
    "title": "Stock crawler × Flask site",
    "summary": "Starting from a crawler: scraping stock prices, serving them through a Flask API, laying them out with AJAX, then adding MongoDB members and a staff back office.",
    "role": "Self-study project",
-   "growth": "Starting from zero: my first crawler, my first Flask site, my first database.",
    "highlights": [
     "A full record of development from scratch, and where my programming started."
    ],
@@ -664,28 +529,6 @@ window.HS_DATA = {
     "assets/img/works/crawler-shot-1.webp",
     "assets/img/works/crawler-shot-2.webp"
    ]
-  }
- ],
- "eras": {
-  "2026": {
-   "title": "AI tools, made into products",
-   "text": "Connecting AI to real workflows while turning my work into products other people can use: local-first, traceable and maintainable."
-  },
-  "2025": {
-   "title": "Into the office",
-   "text": "Solving my colleagues' everyday problems: bookings, events and learning rewards. For the first time, people used something I built every day."
-  },
-  "2023": {
-   "title": "Teaching myself from zero",
-   "text": "A crawler and a Flask site: where programming started. At the end of the year I first split work with a partner and shipped a policy quiz before the election."
-  }
- },
- "milestones": [
-  {
-   "date": "2026-11",
-   "title": "HACHIMAN STUDIO founded",
-   "text": "Named after my two cats, Hachiman and Olleh. I gathered three years of solo and collaborative work and started offering concept consultations.",
-   "icon": "brand"
   }
  ]
 };

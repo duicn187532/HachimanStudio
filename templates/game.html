@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{#- 一款遊戲的介紹頁。資料在 content/games.json，介紹內文在 content/games/<id>.<語言>.html，
+    公告與更新日誌從 content/news.json 自動帶進來，不要寫在內文裡。 #}
+{% from "macros.html" import cover, game_tags, motion_toggle, news_row with context %}
+{% block main %}
+    <article>
+      <header class="game-hero" style="--tone:{{ game.tone.bg }};--on-tone:{{ game.tone.ink }}">
+        <div class="wrap">
+          <div class="game-hero-text">
+            <nav class="crumbs" aria-label="{{ ui.crumbs_aria }}"><a href="./">{{ ui.nav_games }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ game.short }}</span></nav>
+            <h1>{% for part in game.title.split('：' if lang == 'zh' else ': ') %}<span>{{ part }}{{ '' if loop.last else ('：' if lang == 'zh' else ':') }}</span>{{ ' ' if lang == 'en' and not loop.last else '' }}{% endfor %}</h1>
+            <p class="lead">{{ game.tagline }}</p>
+            {{ game_tags(game, ui) }}
+            <div class="actions">
+{% for x in game.play %}
+              <a class="btn {{ 'btn-tone' if loop.first else 'btn-tone-line' }}" href="{{ x.href }}" target="_blank" rel="noopener">{{ x.label }}<span class="sr">{{ ui.new_tab }}</span></a>
+{% else %}
+              <span class="btn btn-off">{{ ui.not_yet }}</span>
+{% endfor %}
+            </div>
+          </div>
+          <div class="game-art">{{ cover(game, '(max-width: 860px) 100vw, 680px', 'fetchpriority="high"', game.cover_alt, 'auto') }}{{ motion_toggle(game, ui) }}</div>
+        </div>
+      </header>
+
+{% if game.shots %}
+      <section class="shots-sec" aria-label="{{ ui.shots }}">
+        <div class="wrap">
+          <ul class="shots">
+{% for s in game.shots %}
+            <li><a href="{{ r }}{{ s.src }}" target="_blank" rel="noopener"><img src="{{ r }}{{ s.src }}" alt="{{ s.alt }}" loading="lazy" width="1280" height="720"></a></li>
+{% endfor %}
+          </ul>
+        </div>
+      </section>
+{% endif %}
+
+      <div class="wrap article-grid">
+        <div class="prose">
+{{ body }}
+        </div>
+        <aside class="side">
+          <section>
+            <h2>{{ ui.facts }}</h2>
+            <dl class="facts">
+{% for k, v in game.facts %}
+              <div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+{% endfor %}
+            </dl>
+{% if game.links %}
+            <ul class="side-links">
+{% for x in game.links %}
+              <li><a href="{{ local(x.href) }}"{% if '://' in x.href %} target="_blank" rel="noopener"{% endif %}>{{ x.label }}</a></li>
+{% endfor %}
+            </ul>
+{% endif %}
+          </section>
+          <nav aria-labelledby="toc-title">
+            <h2 id="toc-title">{{ ui.toc }}</h2>
+            <ul>
+{% for id, label in toc %}
+              <li><a href="#{{ id }}">{{ label }}</a></li>
+{% endfor %}
+              <li><a href="#log">{{ ui.log_title }}</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+
+      <section class="band" id="log" aria-labelledby="log-title">
+        <div class="wrap">
+          <header class="head"><h2 id="log-title">{{ ui.log_title }}</h2><a class="more" href="../news/?game={{ game.id }}">{{ ui.see_all_news }}</a></header>
+{% if game.news %}
+          <ol class="news-list">
+{% for n in game.news[:6] %}
+{{ news_row(n, p, ui, label=false) }}
+{% endfor %}
+          </ol>
+{% if game.news|length > 6 %}
+          <details class="older">
+            <summary>{{ ui.log_older }}</summary>
+            <ol class="news-list">
+{% for n in game.news[6:] %}
+{{ news_row(n, p, ui, label=false) }}
+{% endfor %}
+            </ol>
+          </details>
+{% endif %}
+{% else %}
+          <p>{{ ui.log_none }}</p>
+{% endif %}
+        </div>
+      </section>
+    </article>
+
+    <section aria-labelledby="other-title">
+      <div class="wrap">
+        <header class="head"><h2 id="other-title">{{ ui.other_games }}</h2><a class="more" href="./">{{ ui.see_all_games }}</a></header>
+        <ul class="others">
+{% set at = (games|map(attribute='id')|list).index(game.id) %}
+{% for k in range(1, [5, games|length]|min) %}
+{% set g = games[(at + k) % games|length] %}
+          <li><a href="{{ g.id }}.html">{{ cover(g, '(max-width: 860px) 50vw, 240px', motion='hover') }}<strong>{{ g.short }}</strong><span>{{ g.stage_label }}{{ ui.sep }}{{ g.mode_label }}</span></a></li>
+{% endfor %}
+        </ul>
+      </div>
+    </section>
+{% endblock %}
+{% block after %}
+{% if game.shots %}
+  <dialog class="shot-dialog" aria-label="{{ ui.shots }}">
+    <figure><img src="{{ r }}{{ game.shots[0].src }}" alt="{{ game.shots[0].alt }}" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>
+    <div class="shot-bar">
+      <button type="button" class="btn btn-sm btn-invert" data-step="-1">{{ ui.prev }}</button>
+      <button type="button" class="btn btn-sm btn-invert" data-step="1">{{ ui.next }}</button>
+      <button type="button" class="btn btn-sm btn-invert" data-close>{{ ui.close_aria }}</button>
+    </div>
+  </dialog>
+{% endif %}
+{% endblock %}

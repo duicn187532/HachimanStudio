@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block main %}
+    <header class="page-head page-head-art">
+      <div class="wrap">
+        <div>
+          <h1>{{ t(c.about.heading) }}</h1>
+          <p>{{ t(c.about.intro) }}</p>
+        </div>
+        <img src="{{ r }}assets/img/brand/hero-two-cats.webp" alt="{{ ui.duo_alt }}" width="746" height="346" fetchpriority="high">
+      </div>
+    </header>
+
+    <section class="band" id="company" aria-labelledby="company-title">
+      <div class="wrap split">
+        <h2 id="company-title">{{ t(c.about.company_heading) }}</h2>
+        <dl class="company">
+{% for x in c.about.company %}
+          <div><dt>{{ t(x.k) }}</dt><dd>{{ t(x.v) }}</dd></div>
+{% endfor %}
+{% if settings.email %}
+          <div><dt>{{ ui.nav_contact }}</dt><dd><a href="contact.html">{{ settings.email }}</a></dd></div>
+{% endif %}
+        </dl>
+      </div>
+    </section>
+
+    <section id="cats" aria-labelledby="cats-title">
+      <div class="wrap">
+        <h2 id="cats-title">{{ t(c.cats.heading) }}</h2>
+        <p>{{ t(c.cats.intro) }}</p>
+        <div class="cats">
+{% for cat, img, w, h in [(c.cats.cards[0], 'hachiman-pounce', 273, 159), (c.cats.cards[1], 'orei-portrait', 155, 139)] %}
+          <div class="cat">
+            <img src="{{ r }}assets/img/brand/{{ img }}.webp" alt="{{ t(cat.alt) }}" loading="lazy" width="{{ w }}" height="{{ h }}">
+            <div><h3>{{ t(cat.name) }}</h3><p class="cat-tag">{{ t(cat.tag) }}</p><p>{{ t(cat.text) }}</p></div>
+          </div>
+{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="founder" aria-labelledby="founder-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="founder-title">{{ t(c.founder.heading) }}</h2>
+          <p>{{ t(c.founder.text) }}</p>
+          <p><a class="more" href="growth.html">{{ ui.see_growth }}</a></p>
+        </div>
+        <div class="cv">
+          <h3>{{ t(c.founder.experience_title) }}</h3>
+          <dl>
+{% for x in c.founder.experience %}
+            <div><dt>{{ t(x.name) }}</dt><dd>{{ t(x.note) }}</dd></div>
+{% endfor %}
+          </dl>
+          <h3>{{ t(c.founder.education_title) }}</h3>
+          <dl>
+{% for x in c.founder.education %}
+            <div><dt>{{ t(x.name) }}</dt><dd>{{ t(x.note) }}</dd></div>
+{% endfor %}
+          </dl>
+          <h3>{{ t(c.founder.skills_title) }}</h3>
+          <dl>
+{% for x in c.founder.skills %}
+            <div><dt>{{ t(x.label) }}</dt><dd>{{ t(x.text) }}</dd></div>
+{% endfor %}
+          </dl>
+          <h3>{{ t(c.founder.research_title) }}</h3>
+{% for x in c.founder.research %}
+          <p>{{ t(x) }}</p>
+{% endfor %}
+        </div>
+      </div>
+    </section>
+
+{% include "_contact.html" %}
+{% endblock %}

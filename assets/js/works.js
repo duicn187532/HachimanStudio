@@ -3,74 +3,19 @@
 window.HS_DATA = {
  "site": {
   "email": "duicn187532@gmail.com",
-  "github": "https://github.com/duicn187532",
   "goatcounter": "duicn187532"
- },
- "categories": {
-  "all": "全部",
-  "game": "遊戲",
-  "product": "產品服務",
-  "ai": "AI 與資料",
-  "edu": "互動教材",
-  "fun": "活動與娛樂",
-  "early": "早期作品"
  },
  "works": [
   {
-   "id": "hachiman-farm",
-   "date": "2026-11",
-   "year": "2026",
-   "category": "game",
-   "access": "live",
-   "featured": false,
-   "status": "試玩版",
-   "live": true,
-   "title": "圓喵物語：八萬牧場",
-   "summary": "主人每天進城上班，橘貓八萬和白貓歐雷就接手牧場和小餐館。全鎮都知道，只有主人沒發現。像素風的慢生活遊戲。",
-   "role": "企劃與製作",
-   "growth": "第一次用 Godot 做完整的遊戲：時間與換日、耕作、養雞、餐館經營，還有手機觸控操作。",
-   "highlights": [
-    "用貓的方式做農活：用爪子刨土、種菜、照顧雞。",
-    "牧場旁的小餐館：備料、出餐，招待上門的動物客人。",
-    "試玩版收錄春天的前 14 天，網頁和 Windows 都能玩。"
-   ],
-   "stack": [
-    "Godot 4.7",
-    "GDScript",
-    "像素美術"
-   ],
-   "cover": "assets/img/works/farm-key.webp",
-   "links": [
-    {
-     "label": "在 itch.io 試玩",
-     "href": "https://duicn187532.itch.io/hachiman-farm"
-    },
-    {
-     "label": "網頁全螢幕版",
-     "href": "https://hachiman-farm-godot.duicn187532.workers.dev/"
-    }
-   ],
-   "gallery": [
-    "assets/img/works/farm-key.webp",
-    "assets/img/works/farm-shot-1.webp",
-    "assets/img/works/farm-shot-2.webp",
-    "assets/img/works/farm-shot-3.webp"
-   ],
-   "page": "games/hachiman-farm.html"
-  },
-  {
    "id": "meetbook",
-   "date": "2025-02",
    "year": "2025 – 2026",
-   "category": "product",
-   "access": "demo",
-   "featured": true,
+   "category": "產品服務",
+   "access": "線上示範",
    "status": "營運中",
-   "live": true,
+   "origin": "任職單位內部工具",
    "title": "MeetBook 會議室預約系統",
    "summary": "部門 60 人每天在用的會議室預約服務：網頁、LINE 官方帳號、AI 助理（MCP）三個入口共用同一套衝突檢查。",
    "role": "產品規劃、全端開發、維運",
-   "growth": "第一次把作品交給整個部門每天使用：學會處理真實使用者的回饋、資料遷移與維運，並把同一套預約規則延伸到 LINE 與 AI 助理。",
    "highlights": [
     "一次預約多間會議室，任一間衝突即整筆不寫入，避免半套預約。",
     "LINE 官方帳號可快速查詢／預約；AI 助理可透過 /ai 文字頁或 MCP 連接器查空檔並產生預約連結。",
@@ -102,17 +47,14 @@ window.HS_DATA = {
   },
   {
    "id": "automl",
-   "date": "2025-08",
    "year": "2025 – 2026",
-   "category": "ai",
-   "access": "live",
-   "featured": true,
+   "category": "AI 與資料",
+   "access": "可直接使用",
    "status": "開源",
-   "live": false,
+   "origin": "自主開發",
    "title": "AutoML Workbench",
    "summary": "瀏覽器裡的 ML / DL 工作台：無後端、可離線，資料不離開電腦；解壓縮後雙擊 index.html 就能用。",
    "role": "設計與開發",
-   "growth": "把機器學習流程搬進瀏覽器：WebAssembly、Web Worker 與離線打包，讓沒有環境的人也能訓練模型。",
    "highlights": [
     "六大模組：資料、自動訓練、模型庫、實驗管理、網路設計、Live Script。",
     "k-fold OOF bagging、TPE + successive halving、Caruana ensemble selection。",
@@ -146,17 +88,14 @@ window.HS_DATA = {
   },
   {
    "id": "tongling",
-   "date": "2026-10",
    "year": "2026",
-   "category": "ai",
-   "access": "demo",
-   "featured": true,
+   "category": "AI 與資料",
+   "access": "線上示範",
    "status": "Alpha",
-   "live": false,
+   "origin": "自主開發",
    "title": "彤靈談心 TongLing",
    "summary": "本機優先的金融需求整理與 PRD 工作台：知識檢索、來源追溯、Agent 輔助、人工決策與 IT 交付檢查串成一條流程。",
    "role": "產品設計、原型、開發",
-   "growth": "從原型到正式版：本機優先的架構、Agent 工作流程與「AI 只給建議、人來決策」的產品原則。",
    "highlights": [
     "PM 專案總覽：依待處理程度排序，一眼看到每個需求卡在哪一步。",
     "Agent 模式自動跑完檢索、分析與 PRD 草稿，只在需要人決策時跳出來；也可隨時切回手動流程。",
@@ -192,17 +131,14 @@ window.HS_DATA = {
   },
   {
    "id": "cslab",
-   "date": "2026-10",
    "year": "2026",
-   "category": "edu",
-   "access": "live",
-   "featured": true,
+   "category": "互動教材",
+   "access": "可直接使用",
    "status": "開源",
-   "live": false,
+   "origin": "自主開發",
    "title": "CS LAB 資工互動自學",
    "summary": "九門資工課的互動教材入口，主課程 OS LAB 有 29 章、29 個專屬模擬器與 174 題測驗。",
    "role": "教材設計與開發",
-   "growth": "把自學資工的筆記做成互動教材：用模擬器把抽象機制變成可以操作、可以預測的東西。",
    "highlights": [
     "「先預測 → 生活類比 → 真實機制 → 模擬器 → 測驗 → 錯題複習」的學習節奏。",
     "CPU 排程、分頁與 TLB、銀行家演算法、磁碟排程等都能動手操作。",
@@ -234,17 +170,14 @@ window.HS_DATA = {
   },
   {
    "id": "research",
-   "date": "2026-10",
    "year": "2026",
-   "category": "edu",
-   "access": "live",
-   "featured": true,
+   "category": "互動教材",
+   "access": "可直接使用",
    "status": "開源",
-   "live": false,
+   "origin": "自主開發",
    "title": "論文精讀室",
    "summary": "幫助精讀論文的靜態網站：同一段內容提供五歲／大學生／研究生三種解釋深度，公式逐符號拆解。",
    "role": "設計與開發",
-   "growth": "建立讀論文的方法：分層解釋、逐符號拆公式，並清楚標示哪些是推導、哪些是作者結論。",
    "highlights": [
     "Problem／Method／Benchmark／Contribution／Gap 五維導航。",
     "每節附自我檢測、筆記欄與閱讀進度，搭配遊戲化任務。",
@@ -274,17 +207,14 @@ window.HS_DATA = {
   },
   {
    "id": "walk",
-   "date": "2026-10",
    "year": "2026",
-   "category": "product",
-   "access": "demo",
-   "featured": true,
+   "category": "產品服務",
+   "access": "線上示範",
    "status": "MVP",
-   "live": false,
+   "origin": "課程專案",
    "title": "Walk 我可遛",
    "summary": "飼主與遛狗者的雙向媒合平台 MVP，從單檔靜態 mockup 重構成可完整操作的全端應用。",
    "role": "課程專案：產品設計、全端開發",
-   "growth": "把單檔 mockup 重構成可完整操作的全端 MVP，第一次用 ADR 記錄架構決策。",
    "highlights": [
     "角色可兼任：同一帳號能切換「飼主／遛狗者」。",
     "AI 推薦理由與照片判讀；沒有 AI 時自動改用規則模板。",
@@ -316,17 +246,14 @@ window.HS_DATA = {
   },
   {
    "id": "garmin",
-   "date": "2026-07",
    "year": "2026",
-   "category": "ai",
-   "access": "none",
-   "featured": false,
+   "category": "AI 與資料",
+   "access": "僅介紹",
    "status": "MVP",
-   "live": false,
+   "origin": "自主開發",
    "title": "Garmin Insight",
    "summary": "個人 Garmin 資料的搜尋、健康趨勢、訓練負荷與有根據的 AI 分析，Web PWA 與 iOS App 共用 API。",
    "role": "全端開發",
-   "growth": "第一次做 Web＋iOS 的 monorepo，練習讓 AI 回答只根據實際數據。",
    "highlights": [
     "資料先正規化存到自己的資料庫，AI 回答只引用實際數據。",
     "保留官方 API connector 的服務邊界，示範模式可完全離線。",
@@ -353,56 +280,15 @@ window.HS_DATA = {
    ]
   },
   {
-   "id": "avalon",
-   "date": "2026-10",
-   "year": "2026",
-   "category": "fun",
-   "access": "demo",
-   "featured": false,
-   "status": "私人專案",
-   "live": false,
-   "title": "阿瓦隆 · 手機多人連線",
-   "summary": "手機多人連線的阿瓦隆桌遊：擴充角色、語音通話、逐字稿與 AI 復盤匯出。",
-   "role": "設計與開發",
-   "growth": "即時多人連線、WebRTC 語音與 AI 復盤：把朋友聚會的需求做成完整的線上產品。",
-   "highlights": [
-    "朋友聚會時只要手機就能開局。",
-    "語音轉逐字稿，遊戲結束後由 AI 協助復盤。"
-   ],
-   "stack": [
-    "React",
-    "Next.js（vinext）",
-    "Cloudflare Workers",
-    "D1",
-    "WebRTC 語音"
-   ],
-   "cover": "assets/img/works/avalon-phone-1.webp",
-   "links": [
-    {
-     "label": "線上示範",
-     "href": "demos/avalon/"
-    }
-   ],
-   "note": "原始碼為私人專案，不公開。「線上示範」使用原本的介面與遊戲邏輯，後端改在瀏覽器內模擬，只能開「單人測試房」（你＋機器人），沒有連線、登入與語音。",
-   "gallery": [
-    "assets/img/works/avalon-phone-1.webp",
-    "assets/img/works/avalon-phone-2.webp",
-    "assets/img/works/avalon-shot.webp"
-   ]
-  },
-  {
    "id": "digitalmaster",
-   "date": "2025-03",
    "year": "2025 – 2026",
-   "category": "product",
-   "access": "demo",
-   "featured": false,
+   "category": "產品服務",
+   "access": "線上示範",
    "status": "內部專案",
-   "live": false,
+   "origin": "任職單位內部工具",
    "title": "數位達人",
    "summary": "70 人使用的數位學習激勵平台：出席、課程、互動、案例等任務累積星數，升級並解鎖徽章。",
    "role": "前後端開發",
-   "growth": "用遊戲化設計推動內部數位學習：等級、徽章與後台管理。",
    "highlights": [
     "等級、徽章與兌換機制，前台＋後台管理。"
    ],
@@ -432,17 +318,14 @@ window.HS_DATA = {
   },
   {
    "id": "seatdraw",
-   "date": "2025-04",
    "year": "2025",
-   "category": "fun",
-   "access": "none",
-   "featured": false,
+   "category": "活動與娛樂",
+   "access": "僅介紹",
    "status": "開源",
-   "live": false,
+   "origin": "自主開發",
    "title": "SeatDraw 派對抽座位",
    "summary": "活動與尾牙用的抽座位小工具，伺服器端確保座位不重複分配。",
    "role": "開發",
-   "growth": "第一次用 Go 寫後端，練習用伺服器保證抽籤結果不重複。",
    "highlights": [
     "輸入座位數即可開抽，已分配狀態即時更新。"
    ],
@@ -467,17 +350,14 @@ window.HS_DATA = {
   },
   {
    "id": "classhat",
-   "date": "2025-08",
    "year": "2025",
-   "category": "fun",
-   "access": "none",
-   "featured": false,
+   "category": "活動與娛樂",
+   "access": "僅介紹",
    "status": "開源",
-   "live": false,
+   "origin": "任職單位內部工具",
    "title": "ClassHat MBTI 分組",
    "summary": "內部活動用的 MBTI 測驗與雷達圖結果，搭配管理頁協助分組。",
    "role": "開發",
-   "growth": "小而快的內部活動工具：從問卷到雷達圖，一個週末上線。",
    "highlights": [
     "測驗結果以雷達圖呈現，管理端彙整分組。"
    ],
@@ -502,17 +382,14 @@ window.HS_DATA = {
   },
   {
    "id": "news",
-   "date": "2025-08",
    "year": "2025",
-   "category": "ai",
-   "access": "none",
-   "featured": false,
+   "category": "AI 與資料",
+   "access": "僅介紹",
    "status": "開源",
-   "live": false,
+   "origin": "自主開發",
    "title": "新聞時間軸",
    "summary": "把電子報新聞整理成可搜尋的時間軸，快速回顧產業與公司動態。",
    "role": "資料整理與開發",
-   "growth": "把散落的電子報整理成資料，再做成可以瀏覽的時間軸。",
    "highlights": [
     "文件轉 JSON，依日期與關鍵字瀏覽，並標出標題與內文的情緒分數。"
    ],
@@ -532,17 +409,14 @@ window.HS_DATA = {
   },
   {
    "id": "sentiment",
-   "date": "2025-01",
    "year": "2025",
-   "category": "ai",
-   "access": "none",
-   "featured": false,
+   "category": "AI 與資料",
+   "access": "僅介紹",
    "status": "內部專案",
-   "live": false,
+   "origin": "任職單位內部工具",
    "title": "輿情分析儀表板",
    "summary": "20 人使用、分三個階段打造的輿情分析工具：從單機版的關鍵字情緒分析，到熱搜關鍵字與報告申請表單，再到自動蒐集各大新聞的輿情資料庫。",
    "role": "團隊合作：負責全端工程",
-   "growth": "同一個產品做了三個階段：從單機搜尋，到申請表單，再到自動蒐集新聞的資料庫。",
    "highlights": [
     "第一階段（2025 年 1 月）：單機版，使用者輸入關鍵字搜尋，串接地端 RoBERTa 情感模型與 GPT API 做分析。",
     "第二階段（2025 年 6 月）：加入熱搜關鍵字與輿情報告申請表單。",
@@ -561,17 +435,14 @@ window.HS_DATA = {
   },
   {
    "id": "lottery",
-   "date": "2025-03",
    "year": "2025",
-   "category": "fun",
-   "access": "none",
-   "featured": false,
+   "category": "活動與娛樂",
+   "access": "僅介紹",
    "status": "私人專案",
-   "live": false,
+   "origin": "與夥伴合作",
    "title": "園遊會抽獎",
    "summary": "園遊會用的抽獎工具：在後台輸入獎品後，就可以在前台抽獎。有純前端與前後端兩個版本，共用同一套介面。",
    "role": "純前端版本的開發（前後端版本由同事開發，兩版共用同一套 UI）",
-   "growth": "和同事各做一個版本、共用同一套 UI：第一次體會到介面與資料層分開的好處。",
    "highlights": [
     "後台輸入獎品，前台直接抽獎，攤位現場不用另外準備籤筒。",
     "雙版本：純前端版打開就能用、不需要伺服器；前後端版由同事開發，搭配伺服器運作。兩版共用同一套 UI。"
@@ -587,17 +458,14 @@ window.HS_DATA = {
   },
   {
    "id": "voteright",
-   "date": "2023-12",
    "year": "2023 – 2024",
-   "category": "fun",
-   "access": "demo",
-   "featured": false,
+   "category": "活動與娛樂",
+   "access": "線上示範",
    "status": "開源",
-   "live": false,
+   "origin": "與夥伴合作",
    "title": "VoteRight 2024 政見的選擇",
    "summary": "2024 總統大選的政見配對測驗：10 個議題、三位候選人的政見隨機排序，選完後用圓餅圖看看你支持的政見偏向誰。",
    "role": "與夥伴合作：Flask 後端、MongoDB 題庫、結果圖表與介面",
-   "growth": "第一次和夥伴分工、用 Git 協作，兩週內在選前上線，給陌生人使用。",
    "highlights": [
     "政見選項不顯示候選人、每題隨機排序，降低先入為主的影響。",
     "作答結果存進 MongoDB，最後以圓餅圖與完整政見對照呈現。"
@@ -628,17 +496,14 @@ window.HS_DATA = {
   },
   {
    "id": "crawler",
-   "date": "2023-08",
    "year": "2023",
-   "category": "early",
-   "access": "none",
-   "featured": false,
+   "category": "早期作品",
+   "access": "僅介紹",
    "status": "早期作品",
-   "live": false,
+   "origin": "自主開發",
    "title": "股價爬蟲 × Flask 網站",
    "summary": "從爬蟲出發：抓取股價、用 Flask 發 API、前端 AJAX 排版，再加上 MongoDB 會員與員工後台。",
    "role": "自學專案",
-   "growth": "從零開始：第一支爬蟲、第一個 Flask 網站、第一次接資料庫。",
    "highlights": [
     "完整記錄從 0 開始的開發歷程，是我寫程式的起點。"
    ],
@@ -664,28 +529,6 @@ window.HS_DATA = {
     "assets/img/works/crawler-shot-1.webp",
     "assets/img/works/crawler-shot-2.webp"
    ]
-  }
- ],
- "eras": {
-  "2026": {
-   "title": "AI 工具與產品化",
-   "text": "把 AI 接進真實流程，同時把作品做成別人也能用的產品：本機優先、可追溯、可維運。"
-  },
-  "2025": {
-   "title": "走進辦公室",
-   "text": "開始替同事解決每天的麻煩：預約、活動、學習激勵，第一次有人每天在用我做的東西。"
-  },
-  "2023": {
-   "title": "從零開始自學",
-   "text": "一支爬蟲、一個 Flask 網站——寫程式的起點；年底第一次和夥伴分工，做出選前上線的政見測驗。"
-  }
- },
- "milestones": [
-  {
-   "date": "2026-11",
-   "title": "HACHIMAN STUDIO 成立",
-   "text": "以家裡的兩隻貓八萬與歐雷為品牌，整理三年來個人與合作的作品，也開始提供概念諮詢。",
-   "icon": "brand"
   }
  ]
 };

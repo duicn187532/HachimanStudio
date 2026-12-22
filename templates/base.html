@@ -3,59 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block head_extra %}{% endblock %}
   <title>{{ t(meta.title) }}</title>
   <meta name="description" content="{{ attr(meta.description) }}">
-  <link rel="canonical" href="{{ base }}{{ 'en/' if lang == 'en' else '' }}{{ path }}">
-  {%- if both_langs %}
+{% if path != '404.html' %}
+  <link rel="canonical" href="{{ url }}">
+{% if both_langs %}
   <link rel="alternate" hreflang="zh-Hant" href="{{ base }}{{ path }}">
   <link rel="alternate" hreflang="en" href="{{ base }}en/{{ path }}">
-  {%- endif %}
-  <meta name="theme-color" content="#C86A2D">
-  <link rel="icon" type="image/png" href="{{ r }}assets/img/brand/favicon.png">
-  <link rel="apple-touch-icon" href="{{ r }}assets/img/brand/logo-icon.webp">
-  <meta property="og:type" content="{{ 'article' if article else 'website' }}">
+  <link rel="alternate" hreflang="x-default" href="{{ base }}{{ path }}">
+{% endif %}
+{% endif %}
+  <meta name="theme-color" content="#F6E7D6">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ r }}assets/img/brand/icon-32.png">
+  <link rel="apple-touch-icon" href="{{ r }}assets/img/brand/icon-180.png">
+  <meta property="og:type" content="{{ og.type }}">
   <meta property="og:site_name" content="{{ ui.studio }}">
-  <meta property="og:title" content="{{ attr(article.title) if article else ui.studio }}">
-  <meta property="og:description" content="{{ attr(meta.description) if article else attr(site.pages.og_description) }}">
-  <meta property="og:url" content="{{ base }}{{ 'en/' if lang == 'en' else '' }}{{ path }}">
-  <meta property="og:image" content="{{ base }}{{ article.og_image if article else 'assets/img/og-image.jpg' }}">
+  <meta property="og:title" content="{{ og.title }}">
+  <meta property="og:description" content="{{ og.description }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ base }}{{ og.image }}">
+  <meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'zh_TW' }}">
   <meta name="twitter:card" content="summary_large_image">
-  {%- if adsense %}
+{% if adsense %}
   <meta name="google-adsense-account" content="{{ adsense }}">
-  {%- endif %}
+{% endif %}
   <link rel="preload" href="{{ r }}assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-  <script type="application/ld+json">
-  {{ ld_json }}
-  </script>
+  <script type="application/ld+json">{{ ld_json }}</script>
 </head>
 <body>
   <a class="skip" href="#main">{{ ui.skip }}</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><circle cx="6.3" cy="10.3" r="2.1"/><circle cx="10" cy="6.6" r="2.2"/><circle cx="14.2" cy="6.6" r="2.2"/><circle cx="17.8" cy="10.3" r="2.1"/></symbol>
-  </svg>
-
   <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="{{ p or './' }}" aria-label="{{ ui.home_aria }}">
-        <img src="{{ r }}assets/img/brand/logo-icon.webp" alt="" width="44" height="44">
-        <span class="brand-text"><strong>HACHIMAN</strong><span>八萬工作室</span></span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="{{ ui.menu_aria }}">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <div class="wrap bar">
+      <a class="brand" href="{{ p or './' }}"><img src="{{ r }}assets/img/brand/lockup.webp" alt="{{ ui.home_aria }}" width="141" height="48"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>{{ ui.menu_aria }}</span>
       </button>
-      <ul class="nav-links" id="nav-links">
-        {%- if games %}
-        <li><a href="{{ home }}#games">{{ ui.nav_games }}</a></li>
-        {%- endif %}
-        <li><a href="{{ home }}#about">{{ ui.nav_about }}</a></li>
-        <li><a href="{{ home }}#consult">{{ ui.nav_consult }}</a></li>
-        <li><a href="{{ p }}works.html">{{ ui.nav_works }}</a></li>
-        <li><a href="{{ p }}growth.html">{{ ui.nav_growth }}</a></li>
-        {% if lang == 'en' %}<li><a class="lang-switch" href="{{ r }}{{ path if both_langs else '' }}" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>{% else %}<li><a class="lang-switch" href="{{ r }}en/{{ path if both_langs else '' }}" lang="en" hreflang="en">EN</a></li>{% endif %}
-        <li><a class="btn btn-primary btn-sm" href="{{ home }}#contact">{{ ui.nav_cta }}</a></li>
-      </ul>
+      <nav class="nav" id="nav" aria-label="{{ ui.nav_aria }}">
+        <ul>
+{% for key, href in [('games', 'games/'), ('news', 'news/'), ('services', 'services.html'), ('works', 'works.html'), ('about', 'about.html')] %}
+          <li><a href="{{ p }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ ui['nav_' ~ key] }}</a></li>
+{% endfor %}
+          <li><a class="lang" href="{{ r }}{{ '' if lang == 'en' else 'en/' }}{{ path if both_langs and path != '404.html' else '' }}" lang="{{ 'zh-Hant' if lang == 'en' else 'en' }}" hreflang="{{ 'zh-Hant' if lang == 'en' else 'en' }}">{{ '中文' if lang == 'en' else 'EN' }}</a></li>
+          <li><a class="btn btn-line btn-sm" href="{{ p }}contact.html"{% if section == 'contact' %} aria-current="page"{% endif %}>{{ ui.nav_contact }}</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -65,20 +60,52 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <a class="brand" href="{{ p or './' }}"><img src="{{ r }}assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
-        <nav aria-label="{{ ui.footer_aria }}"><ul>{% if games %}<li><a href="{{ home }}#games">{{ ui.nav_games }}</a></li>{% endif %}<li><a href="{{ home }}#about">{{ ui.nav_about }}</a></li><li><a href="{{ home }}#consult">{{ ui.nav_consult }}</a></li><li><a href="{{ p }}works.html">{{ ui.nav_works }}</a></li><li><a href="{{ p }}growth.html">{{ ui.nav_growth }}</a></li><li><a href="{{ home }}#contact">{{ ui.nav_contact }}</a></li><li><a data-contact="github" href="{{ site.settings.github }}" target="_blank" rel="noopener">GitHub</a></li><li><a href="{{ p }}privacy.html">{{ ui.nav_privacy }}</a></li></ul></nav>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="{{ p or './' }}"><img src="{{ r }}assets/img/brand/lockup-reverse.webp" alt="{{ ui.home_aria }}" width="165" height="56" loading="lazy"></a>
+          <p>{{ t(c.tagline) }}</p>
+        </div>
+        <nav class="footer-cols" aria-label="{{ ui.footer_aria }}">
+          <div>
+            <h2><a href="{{ p }}games/">{{ ui.nav_games }}</a></h2>
+            <ul>
+{% for g in games %}
+              <li><a href="{{ p }}{{ g.path }}">{{ g.short }}</a></li>
+{% endfor %}
+            </ul>
+          </div>
+          <div>
+            <h2>{{ ui.footer_studio }}</h2>
+            <ul>
+              <li><a href="{{ p }}news/">{{ ui.nav_news }}</a></li>
+              <li><a href="{{ p }}services.html">{{ ui.nav_services }}</a></li>
+              <li><a href="{{ p }}works.html">{{ ui.nav_works }}</a></li>
+              <li><a href="{{ p }}about.html">{{ ui.nav_about }}</a></li>
+              <li><a href="{{ p }}growth.html">{{ ui.nav_growth }}</a></li>
+              <li><a href="{{ p }}contact.html">{{ ui.nav_contact }}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{{ ui.footer_follow }}</h2>
+            <ul>
+{% for key, label in [('discord', 'Discord'), ('threads', 'Threads'), ('itch', 'itch.io'), ('line_stickers', ui.line_stickers), ('github', 'GitHub')] if settings[key] %}
+              <li><a href="{{ settings[key] }}" target="_blank" rel="noopener">{{ label }}</a></li>
+{% endfor %}
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div class="copy"><span>{{ ui.copyright|safe }}</span><span class="copy-right"><span class="visits" data-visits hidden>{{ ui.visits|safe }}</span><span>Made with 🐾</span></span></div>
+      <div class="footer-end">
+        <span>{{ ui.copyright|safe }}</span>
+        <span class="footer-small"><a href="{{ p }}privacy.html">{{ ui.nav_privacy }}</a><span data-visits hidden>{{ ui.visits|safe }}</span></span>
+      </div>
     </div>
   </footer>
-
-  <dialog class="work-dialog" aria-labelledby="dlg-title">
-    <button class="dlg-close" type="button" aria-label="{{ ui.close_aria }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="dlg-content"></div>
-  </dialog>
-
+{% block after %}{% endblock %}
   <script src="{{ asset(data_js) }}"></script>
   <script src="{{ asset('assets/js/site.js') }}"></script>
+{% if 'data-motion=' in self.main() %}
+  <script src="{{ asset('assets/js/alive.js') }}"></script>
+{% endif %}
 </body>
 </html>

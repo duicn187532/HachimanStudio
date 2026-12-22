@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "macros.html" import cover, game_tags with context %}
+{% block main %}
+    <header class="page-head">
+      <div class="wrap">
+        <h1>{{ t(c.games_page.heading) }}</h1>
+        <p>{{ t(c.games_page.intro) }}</p>
+        <dl class="legend">
+{% for s in c.games_page.stages %}
+          <div><dt><span class="tag tag-{{ s.key }}">{{ ui.stage[s.key] }}</span></dt><dd>{{ t(s.text) }}</dd></div>
+{% endfor %}
+        </dl>
+      </div>
+    </header>
+    <section class="tight">
+      <div class="wrap" data-filterable>
+        <div class="filters js-only" role="group" aria-label="{{ ui.filter_aria }}">
+          <fieldset>
+            <legend>{{ ui.f_stage }}</legend>
+            <button type="button" class="chip" data-key="stage" data-value="" aria-pressed="true">{{ ui.all }} <small>{{ games|length }}</small></button>
+{% for k in ['full', 'demo', 'dev'] if stage_counts[k] %}
+            <button type="button" class="chip" data-key="stage" data-value="{{ k }}" aria-pressed="false">{{ ui.stage[k] }} <small>{{ stage_counts[k] }}</small></button>
+{% endfor %}
+          </fieldset>
+          <fieldset>
+            <legend>{{ ui.f_mode }}</legend>
+            <button type="button" class="chip" data-key="mode" data-value="" aria-pressed="true">{{ ui.all }}</button>
+{% for k in ['single', 'online'] if mode_counts[k] %}
+            <button type="button" class="chip" data-key="mode" data-value="{{ k }}" aria-pressed="false">{{ ui.mode[k] }} <small>{{ mode_counts[k] }}</small></button>
+{% endfor %}
+          </fieldset>
+        </div>
+        <ul class="library">
+{% for g in games %}
+          <li class="lib" data-stage="{{ g.stage }}" data-mode="{{ g.mode }}">
+            <a class="lib-art" href="../{{ g.path }}" tabindex="-1" aria-hidden="true">{{ cover(g, '(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 400px', '' if loop.index <= 2 else 'loading="lazy"', motion='hover') }}</a>
+            <div class="lib-text">
+              {{ game_tags(g, ui, false) }}
+              <h2><a href="../{{ g.path }}">{{ g.title }}</a></h2>
+              <p>{{ g.tagline }}</p>
+              <dl class="mini">
+                <div><dt>{{ ui.f_genre }}</dt><dd>{{ g.genre }}</dd></div>
+                <div><dt>{{ ui.f_platforms }}</dt><dd>{{ g.platforms }}</dd></div>
+                <div><dt>{{ ui.f_price }}</dt><dd>{{ g.price }}</dd></div>
+{% if g.updated %}
+                <div><dt>{{ ui.f_updated }}</dt><dd><time datetime="{{ g.updated }}">{{ g.updated_day }}</time></dd></div>
+{% endif %}
+              </dl>
+              <div class="actions">
+{% if g.play %}
+                <a class="btn btn-ink" href="{{ g.play[0].href }}" target="_blank" rel="noopener">{{ ui.play }}<span class="sr">{{ ui.sep }}{{ g.short }}{{ ui.new_tab }}</span></a>
+{% else %}
+                <span class="btn btn-off">{{ ui.not_yet }}</span>
+{% endif %}
+                <a class="btn btn-line" href="../{{ g.path }}">{{ ui.intro }}<span class="sr">{{ ui.sep }}{{ g.short }}</span></a>
+              </div>
+            </div>
+          </li>
+{% endfor %}
+        </ul>
+        <p class="empty" data-empty hidden>{{ ui.games_empty }}</p>
+      </div>
+    </section>
+{% endblock %}

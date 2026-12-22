@@ -11,7 +11,7 @@ on:
       - "tools/build_site.py"
       - "assets/css/**"
       - "assets/js/site.js"
-      - "404.html"
+      - "assets/img/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -37,9 +37,8 @@ jobs:
       - name: Commit generated pages
         id: commit
         run: |
-          git add -A index.html works.html growth.html privacy.html 404.html en assets/js/works.js assets/js/works.en.js
-          # 作品與遊戲的獨立頁面、網站地圖
-          git add -A projects games sitemap.xml
+          # 所有頁面（首頁、遊戲、消息、作品…，中英文）、網站地圖、作品資料
+          git add -A -- '*.html' sitemap.xml assets/js/works.js assets/js/works.en.js
           # ads.txt 只有在 settings.adsense 填了發布商 ID 時才存在
           git add -A ads.txt 2>/dev/null || true
           if git diff --cached --quiet; then

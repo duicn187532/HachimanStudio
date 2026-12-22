@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{#- GitHub Pages 會在任何深度的網址顯示這頁，所以裡面的連結都從網站根目錄開始（build_site.py 把 r、p 設成 "/"）。 #}
+{% block head_extra %}
+  <meta name="robots" content="noindex">
+{% endblock %}
+{% block main %}
+    <section class="lost">
+      <div class="wrap">
+        <img src="{{ r }}assets/img/brand/hachiman-alert.webp" alt="" width="158" height="161">
+        <h1>{{ t(meta.heading) }}</h1>
+        <p>{{ t(meta.text) }}</p>
+        <p lang="en">{{ meta.text.en }}</p>
+        <div class="actions"><a class="btn btn-primary" href="{{ p }}games/">{{ ui.see_all_games }}</a><a class="btn btn-line" href="{{ p }}">{{ ui.home_btn }}</a><a class="btn btn-line" href="{{ p }}en/" lang="en" hreflang="en">English</a></div>
+      </div>
+    </section>
+{% endblock %}

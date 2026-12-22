@@ -1,0 +1,829 @@
+[
+  {
+    "id": "hachiman-farm",
+    "title": {
+      "zh": "圓喵物語：八萬牧場",
+      "en": "Round Cat Tales: Hachiman Farm"
+    },
+    "short": {
+      "zh": "八萬牧場",
+      "en": "Hachiman Farm"
+    },
+    "stage": "demo",
+    "mode": "single",
+    "genre": {
+      "zh": "牧場與食堂經營",
+      "en": "Farm and diner sim"
+    },
+    "tagline": {
+      "zh": "主人上班去，兩隻貓撐起牧場和食堂。",
+      "en": "Two cats run the ranch and the diner while their owner is at work."
+    },
+    "description": {
+      "zh": "主人每天搭車進城上班，家裡的兩隻貓偷偷把田種了、把菜煮了、把店開了。種田、養雞、開食堂、逛山腳鎮，半夜十二點以前記得回貓墊睡好。",
+      "en": "Every day the owner takes the bus to work in the city, and the two cats at home secretly grow the crops, cook the food and open the diner. Farm, keep hens, serve guests and walk around town, but be back on the cat bed before midnight."
+    },
+    "players": {
+      "zh": "",
+      "en": ""
+    },
+    "platforms": {
+      "zh": "網頁（電腦、手機）",
+      "en": "Web (computer and phone)"
+    },
+    "languages": {
+      "zh": "繁體中文、English",
+      "en": "English, Traditional Chinese"
+    },
+    "price": {
+      "zh": "免費",
+      "en": "Free"
+    },
+    "cover": "assets/img/works/farm-key.webp",
+    "cover_alt": {
+      "zh": "八萬舉著一根大胡蘿蔔，歐雷抱著一籃雞蛋，後面是牧場和食堂",
+      "en": "Hachiman holding up a giant carrot and Orei with a basket of eggs, in front of the ranch and the diner"
+    },
+    "og_image": "assets/img/games/hachiman-farm-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#2f5d3a",
+      "ink": "#ffffff"
+    },
+    "date": "2026-11",
+    "play": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play now"
+        },
+        "href": "https://hachiman-farm-godot.duicn187532.workers.dev/"
+      },
+      {
+        "label": {
+          "zh": "itch.io 頁面",
+          "en": "itch.io page"
+        },
+        "href": "https://duicn187532.itch.io/hachiman-farm"
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "zh": "LINE 貼圖「八萬牧場：幹話老師」",
+          "en": "LINE stickers: Hachiman Farm: Nonsense Masters"
+        },
+        "href": "https://line.me/S/sticker/38831870"
+      }
+    ],
+    "shots": [
+      {
+        "src": "assets/img/games/hachiman-farm-dig.webp",
+        "src_en": "assets/img/games/hachiman-farm-dig-en.webp",
+        "alt": {
+          "zh": "八萬用兩隻前掌刨土，妞妞在旁邊拍手，歐雷看著",
+          "en": "Hachiman digging with his front paws while Niuniu claps and Orei watches"
+        }
+      },
+      {
+        "src": "assets/img/games/hachiman-farm-day1.webp",
+        "alt": {
+          "zh": "第一天的食堂：八萬拿料，歐雷站櫃檯，狐狸客人正在點菜",
+          "en": "The diner on day one: Hachiman fetches ingredients, Orei minds the till and a fox guest orders"
+        }
+      },
+      {
+        "src": "assets/img/games/hachiman-farm-town.webp",
+        "src_en": "assets/img/games/hachiman-farm-town-en.webp",
+        "alt": {
+          "zh": "山腳鎮的收購站和書店，有小朋友跑過來喊「貓咪！」",
+          "en": "The buying station and the bookshop in Foothill Town"
+        }
+      },
+      {
+        "src": "assets/img/games/hachiman-farm-home.webp",
+        "src_en": "assets/img/games/hachiman-farm-home-en.webp",
+        "alt": {
+          "zh": "早上六點，歐雷和八萬站在小屋門口",
+          "en": "Six in the morning: Orei and Hachiman in front of the cottage"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "內容長度",
+          "en": "Length"
+        },
+        "v": {
+          "zh": "春天的前 14 天，約一小時起",
+          "en": "The first 14 days of spring, from about an hour"
+        }
+      },
+      {
+        "k": {
+          "zh": "操作",
+          "en": "Controls"
+        },
+        "v": {
+          "zh": "鍵盤、手把、觸控",
+          "en": "Keyboard, gamepad, touch"
+        }
+      }
+    ],
+    "watch": "https://hachiman-farm-godot.duicn187532.workers.dev/",
+    "featured": true
+  },
+  {
+    "id": "valley",
+    "title": {
+      "zh": "圓喵物語：貓遊谷境",
+      "en": "Round Cat Tales: The Valley"
+    },
+    "short": {
+      "zh": "貓遊谷境",
+      "en": "The Valley"
+    },
+    "stage": "demo",
+    "mode": "single",
+    "genre": {
+      "zh": "3D 動作 RPG",
+      "en": "3D action RPG"
+    },
+    "tagline": {
+      "zh": "谷地的盡頭有一座塔，頂上有人在等。",
+      "en": "At the end of the valley stands a tower, and someone is waiting at the top."
+    },
+    "description": {
+      "zh": "奇幻 3D 動作 RPG。八萬和歐雷在谷地裡打怪、拆魔王、鍛造裝備，一路往谷地盡頭的通天塔上爬。九種武器，打開瀏覽器就能玩。",
+      "en": "A fantasy 3D action RPG. Hachiman and Orei fight monsters, bring down bosses and forge their gear on the way to the tower at the end of the valley. Nine weapons, playable in your browser."
+    },
+    "players": {
+      "zh": "",
+      "en": ""
+    },
+    "platforms": {
+      "zh": "網頁（電腦、手機）",
+      "en": "Web (computer and phone)"
+    },
+    "languages": {
+      "zh": "繁體中文",
+      "en": "Traditional Chinese"
+    },
+    "price": {
+      "zh": "免費",
+      "en": "Free"
+    },
+    "cover": "assets/img/games/valley.webp",
+    "cover_alt": {
+      "zh": "圍藍圍巾的歐雷和圍紅圍巾的八萬拿著劍站在山崖上，後面是天空中的鯨魚和一座高塔",
+      "en": "Orei in a blue scarf and Hachiman in a red one, swords in hand on a cliff, with a whale in the sky and a tall tower behind them"
+    },
+    "og_image": "assets/img/games/valley-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#1f4a7a",
+      "ink": "#ffffff"
+    },
+    "date": "2026-12",
+    "play": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play now"
+        },
+        "href": "https://valley.hachimanstudio.com/"
+      }
+    ],
+    "links": [],
+    "shots": [
+      {
+        "src": "assets/img/games/valley-1.webp",
+        "alt": {
+          "zh": "八萬和歐雷坐在小雲鯨背上，飛過草原，前面是通天塔",
+          "en": "Hachiman and Orei flying over the plains on a small cloud whale, with the tower ahead"
+        }
+      },
+      {
+        "src": "assets/img/games/valley-2.webp",
+        "alt": {
+          "zh": "八萬在營地和史萊姆、野豬戰鬥，旁邊有一個上鎖的寶箱",
+          "en": "Hachiman fighting slimes and boars at a camp beside a locked chest"
+        }
+      },
+      {
+        "src": "assets/img/games/valley-3.webp",
+        "alt": {
+          "zh": "魔王巨角獸王準備出招，地上亮起紅色的圈",
+          "en": "A boss, the Great Horned King, about to strike, with a red circle on the ground"
+        }
+      },
+      {
+        "src": "assets/img/games/valley-4.webp",
+        "alt": {
+          "zh": "星界天頂的夜空，掛著貓形狀的星座",
+          "en": "The night sky of the star region, with constellations shaped like cats"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "操作",
+          "en": "Controls"
+        },
+        "v": {
+          "zh": "鍵盤滑鼠、手把、觸控",
+          "en": "Keyboard and mouse, gamepad, touch"
+        }
+      },
+      {
+        "k": {
+          "zh": "英文名稱",
+          "en": "English name"
+        },
+        "v": {
+          "zh": "暫定",
+          "en": "Working title"
+        }
+      }
+    ],
+    "watch": "https://valley.hachimanstudio.com/"
+  },
+  {
+    "id": "haungeon-quest",
+    "title": {
+      "zh": "圓喵物語：八萬迷城",
+      "en": "Round Cat Tales: Haungeon Quest"
+    },
+    "short": {
+      "zh": "八萬迷城",
+      "en": "Haungeon Quest"
+    },
+    "stage": "demo",
+    "mode": "single",
+    "genre": {
+      "zh": "牌組構築 roguelite",
+      "en": "Deckbuilding roguelite"
+    },
+    "tagline": {
+      "zh": "卡牌會照你的打法，在戰鬥中當場長大。",
+      "en": "Cards grow mid-battle, based on how you play them."
+    },
+    "description": {
+      "zh": "兩隻貓和一隻柴犬共用一副牌，走進會吃書的月影禁書庫。每張牌都有自己的成長條件，達成了就在戰鬥中變成新的樣子。",
+      "en": "Two cats and a Shiba Inu share one deck and walk into a library where something is eating the books. Every card has its own growth goal, and turns into something new in the middle of a fight."
+    },
+    "players": {
+      "zh": "",
+      "en": ""
+    },
+    "platforms": {
+      "zh": "網頁（電腦、手機）、Windows",
+      "en": "Web (computer and phone), Windows"
+    },
+    "languages": {
+      "zh": "繁體中文、English、日本語、한국어",
+      "en": "English, Traditional Chinese, Japanese, Korean"
+    },
+    "price": {
+      "zh": "免費",
+      "en": "Free"
+    },
+    "cover": "assets/img/games/haungeon-quest.webp",
+    "cover_alt": {
+      "zh": "拿著魔法書的歐雷、披著紅披風的八萬、戴著花冠、拿鈴鐺法杖的柴犬妞妞，站在紫色水晶洞窟裡",
+      "en": "Orei with a spell book, Hachiman in a red cape and Niuniu the Shiba with a flower crown and a staff of bells, in a cave of purple crystals"
+    },
+    "og_image": "assets/img/games/haungeon-quest-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#3d2566",
+      "ink": "#ffffff"
+    },
+    "date": "2026-11",
+    "play": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play now"
+        },
+        "href": "https://haungeon-quest-alpha.duicn187532.workers.dev/"
+      },
+      {
+        "label": {
+          "zh": "下載 Windows 版",
+          "en": "Get the Windows version"
+        },
+        "href": "https://duicn187532.itch.io/haungeon-quest"
+      }
+    ],
+    "links": [],
+    "shots": [
+      {
+        "src": "assets/img/games/haungeon-quest-1.webp",
+        "src_en": "assets/img/games/haungeon-quest-1-en.webp",
+        "alt": {
+          "zh": "戰鬥：三個夥伴排成一列，紅線標出敵人要突襲誰，手上有五張牌",
+          "en": "A fight: the three companions in a line, a red arc showing the enemy's target, and a hand of cards"
+        }
+      },
+      {
+        "src": "assets/img/games/haungeon-quest-2.webp",
+        "src_en": "assets/img/games/haungeon-quest-2-en.webp",
+        "alt": {
+          "zh": "劇情用漫畫分格演出",
+          "en": "A card promotes in the middle of a fight"
+        }
+      },
+      {
+        "src": "assets/img/games/haungeon-quest-3.webp",
+        "src_en": "assets/img/games/haungeon-quest-3-en.webp",
+        "alt": {
+          "zh": "十二站的地圖，每一站可以選路線",
+          "en": "The Merchant Cat's shop, with cards for sale"
+        }
+      },
+      {
+        "src": "assets/img/games/haungeon-quest-4.webp",
+        "src_en": "assets/img/games/haungeon-quest-4-en.webp",
+        "alt": {
+          "zh": "小窩：八萬和妞妞在睡覺，歐雷坐在窗台上",
+          "en": "The Cozy Den: Hachiman and Niuniu asleep, Orei on the windowsill"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "內容長度",
+          "en": "Length"
+        },
+        "v": {
+          "zh": "完整的序章和第一章",
+          "en": "The full prologue and Chapter One"
+        }
+      },
+      {
+        "k": {
+          "zh": "操作",
+          "en": "Controls"
+        },
+        "v": {
+          "zh": "滑鼠、鍵盤、觸控",
+          "en": "Mouse, keyboard, touch"
+        }
+      }
+    ],
+    "watch": "https://haungeon-quest-alpha.duicn187532.workers.dev/"
+  },
+  {
+    "id": "space",
+    "title": {
+      "zh": "圓喵方舟：呼嚕號",
+      "en": "Round Cat Ark: Purr"
+    },
+    "short": {
+      "zh": "圓喵方舟：呼嚕號",
+      "en": "Round Cat Ark"
+    },
+    "stage": "demo",
+    "mode": "single",
+    "genre": {
+      "zh": "塔防",
+      "en": "Tower defence"
+    },
+    "tagline": {
+      "zh": "掃地機來吸罐罐了，把貓拖到路上擋住它們。",
+      "en": "Robot vacuums are after the cat food. Drag your cats into their way."
+    },
+    "description": {
+      "zh": "手機直著拿玩的塔防遊戲。貨運站「呼嚕號」的船員全是八萬和歐雷，你把他們拖上地圖，守住罐罐，擋下家電組成的無塵艦隊。",
+      "en": "A tower defence game played with your phone held upright. The whole crew of the cargo station Purr is Hachiman and Orei: drag them onto the map, guard the cat food and hold off a fleet of household appliances."
+    },
+    "players": {
+      "zh": "",
+      "en": ""
+    },
+    "platforms": {
+      "zh": "網頁（手機、電腦）",
+      "en": "Web (phone and computer)"
+    },
+    "languages": {
+      "zh": "繁體中文",
+      "en": "Traditional Chinese"
+    },
+    "price": {
+      "zh": "免費",
+      "en": "Free"
+    },
+    "cover": "assets/img/games/space.webp",
+    "cover_alt": {
+      "zh": "貨艙裡，八萬拿著光刃長刀，歐雷扛著大鎚，貓船員在後面守著罐罐，吸塵器和掃地機正從破洞闖進來",
+      "en": "In the cargo hold Hachiman holds a glowing blade and Orei shoulders a huge hammer. Behind them the crew guards the cat food as vacuum cleaners burst through the wall"
+    },
+    "og_image": "assets/img/games/space-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#1a2350",
+      "ink": "#ffffff"
+    },
+    "date": "2026-12",
+    "play": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play now"
+        },
+        "href": "https://space.hachimanstudio.com/"
+      }
+    ],
+    "links": [],
+    "shots": [
+      {
+        "src": "assets/img/games/space-1.webp",
+        "alt": {
+          "zh": "三個畫面：機庫裡的八萬和歐雷、第四章的關卡列表、六隻貓的隊伍",
+          "en": "Three screens: Hachiman and Orei in the hangar, the stage list of chapter four, and a team of six cats"
+        }
+      },
+      {
+        "src": "assets/img/games/space-2.webp",
+        "alt": {
+          "zh": "三個畫面：船員名冊、呼嚕保全長的船員日誌、轉蛋頁",
+          "en": "Three screens: the crew list, a crew member's diary, and the capsule machine"
+        }
+      },
+      {
+        "src": "assets/img/games/space-3.webp",
+        "alt": {
+          "zh": "三個畫面：出擊前的敵人情報、今日任務、一張作戰收據",
+          "en": "Three screens: enemy details before a stage, the daily tasks, and a battle receipt"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "版本",
+          "en": "Version"
+        },
+        "v": {
+          "zh": "v0.12.1 試玩版",
+          "en": "v0.12.1, demo"
+        }
+      },
+      {
+        "k": {
+          "zh": "內容",
+          "en": "Content"
+        },
+        "v": {
+          "zh": "4 章 20 關，加上無盡挑戰",
+          "en": "4 chapters, 20 stages and an endless mode"
+        }
+      },
+      {
+        "k": {
+          "zh": "操作",
+          "en": "Controls"
+        },
+        "v": {
+          "zh": "觸控、滑鼠",
+          "en": "Touch, mouse"
+        }
+      },
+      {
+        "k": {
+          "zh": "英文名稱",
+          "en": "English name"
+        },
+        "v": {
+          "zh": "暫定",
+          "en": "Working title"
+        }
+      }
+    ],
+    "watch": "https://space.hachimanstudio.com/"
+  },
+  {
+    "id": "havalon",
+    "title": {
+      "zh": "喵瓦隆 HAVALON",
+      "en": "HAVALON"
+    },
+    "short": {
+      "zh": "喵瓦隆",
+      "en": "HAVALON"
+    },
+    "stage": "full",
+    "mode": "online",
+    "genre": {
+      "zh": "陣營推理",
+      "en": "Social deduction"
+    },
+    "tagline": {
+      "zh": "5 到 10 個朋友用手機開一桌，找出誰在幫八萬搶王座。",
+      "en": "Five to ten friends, one phone each. Who is helping Hachiman steal the throne?"
+    },
+    "description": {
+      "zh": "朋友聚會玩的陣營推理遊戲，玩法來自桌遊《阿瓦隆》。5–10 人各用自己的手機，開同一個網址就能同桌，不用註冊，也不用主持人。",
+      "en": "A social deduction game for a group of friends, with rules based on Avalon. Five to ten people join the same table from their own phones, with no sign-up and no moderator."
+    },
+    "players": {
+      "zh": "5–10 人",
+      "en": "5–10 players"
+    },
+    "platforms": {
+      "zh": "網頁（手機、電腦）",
+      "en": "Web (phone and computer)"
+    },
+    "languages": {
+      "zh": "繁體中文",
+      "en": "Traditional Chinese"
+    },
+    "price": {
+      "zh": "免費",
+      "en": "Free"
+    },
+    "cover": "assets/img/games/havalon.webp",
+    "cover_alt": {
+      "zh": "歐雷在王座上睡著了，騎士們在旁邊歡呼，八萬抱著枕頭想著那張王座",
+      "en": "Orei asleep on the throne while his knights cheer, and Hachiman with a pillow, dreaming of that throne"
+    },
+    "og_image": "assets/img/games/havalon-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#241f4d",
+      "ink": "#ffffff"
+    },
+    "date": "2026-10",
+    "play": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play now"
+        },
+        "href": "https://havalon.vercel.app/"
+      }
+    ],
+    "links": [],
+    "shots": [
+      {
+        "src": "assets/img/games/havalon-1.webp",
+        "alt": {
+          "zh": "手機畫面：七個人入座、翻看自己的身分牌、隊長在圓桌上點人組隊",
+          "en": "On phones: seven players seated, a secret role card, and the leader picking a team at the round table"
+        }
+      },
+      {
+        "src": "assets/img/games/havalon-2.webp",
+        "alt": {
+          "zh": "手機畫面：票同時翻開、任務牌出現一張失敗、結局公布所有人的身分",
+          "en": "On phones: the votes turned over together, a fail among the quest cards, and the ending with all roles shown"
+        }
+      },
+      {
+        "src": "assets/img/games/havalon-4.webp",
+        "alt": {
+          "zh": "電腦畫面：刺客猜錯了，歐雷守住王座",
+          "en": "On a computer: the Assassin guessed wrong and Orei keeps the throne"
+        }
+      },
+      {
+        "src": "assets/img/games/havalon-3.webp",
+        "alt": {
+          "zh": "電腦畫面：圓桌上坐著七個人，隊長準備選隊員",
+          "en": "On a computer: seven players around the table, with the leader about to pick a team"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "一局時間",
+          "en": "One game"
+        },
+        "v": {
+          "zh": "約 30 分鐘",
+          "en": "About 30 minutes"
+        }
+      },
+      {
+        "k": {
+          "zh": "帳號",
+          "en": "Account"
+        },
+        "v": {
+          "zh": "不用註冊；想記戰績可以用 Discord 登入",
+          "en": "Not needed. Sign in with Discord if you want to keep records"
+        }
+      }
+    ],
+    "watch": "https://havalon.vercel.app/"
+  },
+  {
+    "id": "guild",
+    "title": {
+      "zh": "圓喵公會：冒險者招募中",
+      "en": "Round Cat Guild: Adventurers Wanted"
+    },
+    "short": {
+      "zh": "圓喵公會",
+      "en": "Round Cat Guild"
+    },
+    "stage": "dev",
+    "mode": "single",
+    "genre": {
+      "zh": "公會經營模擬",
+      "en": "Guild management sim"
+    },
+    "tagline": {
+      "zh": "冒險者自己決定怎麼冒險，你想辦法讓他們留下來。",
+      "en": "Adventurers decide how to adventure. Your job is to make them want to stay."
+    },
+    "description": {
+      "zh": "經營冒險者公會的單機遊戲。會長是橘貓八萬，櫃檯是白貓歐雷。你負責招募、培養、派遣冒險者；進了迷宮之後，他們會自己決定怎麼做。",
+      "en": "A single-player game about running an adventurers' guild. Hachiman is the guild master and Orei minds the desk. You recruit, train and send people out, and once they are in the dungeon they make their own decisions."
+    },
+    "players": {
+      "zh": "",
+      "en": ""
+    },
+    "platforms": {
+      "zh": "網頁（預計，電腦和手機）",
+      "en": "Web (planned, computer and phone)"
+    },
+    "languages": {
+      "zh": "繁體中文",
+      "en": "Traditional Chinese"
+    },
+    "price": {
+      "zh": "未定",
+      "en": "Not decided"
+    },
+    "cover": "assets/img/games/guild.webp",
+    "cover_alt": {
+      "zh": "公會的招募櫃檯：八萬坐在王座上，對著來應徵的冒險者伸出貓掌，歐雷在旁邊寫帳本",
+      "en": "The guild's recruiting desk: Hachiman on his throne holds out a paw to a crowd of hopeful adventurers while Orei writes in the ledger"
+    },
+    "og_image": "assets/img/games/guild-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#5a2f1c",
+      "ink": "#ffffff"
+    },
+    "date": "2026-12",
+    "play": [],
+    "links": [],
+    "shots": [
+      {
+        "src": "assets/img/games/guild-7.webp",
+        "alt": {
+          "zh": "公會大廳：八萬坐在王座上，歐雷在櫃檯後面，幾位冒險者站在紅地毯旁邊",
+          "en": "The guild hall: Hachiman on the throne, Orei behind the desk and a few adventurers around the red carpet"
+        }
+      },
+      {
+        "src": "assets/img/games/guild-1.webp",
+        "alt": {
+          "zh": "第三層熔岩深淵：冒險者和牛頭巨人對峙",
+          "en": "The third floor, a pit of lava: adventurers facing a minotaur"
+        }
+      },
+      {
+        "src": "assets/img/games/guild-2.webp",
+        "alt": {
+          "zh": "第二層幽藍水窟：另一個公會的冒險者在對付骷髏兵",
+          "en": "The second floor, blue water caves: an adventurer from another guild against a skeleton"
+        }
+      },
+      {
+        "src": "assets/img/games/guild-3.webp",
+        "alt": {
+          "zh": "歐雷的招募櫃檯，右邊列出正在找公會的人",
+          "en": "Orei's recruiting desk, with a list of people looking for a guild"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "英文名稱",
+          "en": "English name"
+        },
+        "v": {
+          "zh": "暫定",
+          "en": "Working title"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jianghu",
+    "title": {
+      "zh": "圓喵江湖：貓客驛站",
+      "en": "Round Cat Jianghu: The Cats' Inn"
+    },
+    "short": {
+      "zh": "圓喵江湖",
+      "en": "Round Cat Jianghu"
+    },
+    "stage": "dev",
+    "mode": "single",
+    "genre": {
+      "zh": "武俠動作 RPG",
+      "en": "Wuxia action RPG"
+    },
+    "tagline": {
+      "zh": "一隻貓提劍出門，一隻貓守著燈。燈亮到哪裡，路就通到哪裡。",
+      "en": "One cat takes the sword and sets out. One stays and keeps the lamp lit. Where the light reaches, the road is open."
+    },
+    "description": {
+      "zh": "開發中的 3D 武俠動作 RPG，加上驛站經營。三十年前的一個晚上，山路上的燈全滅了，山裡起了霧。八萬和歐雷輪流出門，把路燈一盞一盞點回來。",
+      "en": "A 3D wuxia action RPG with an inn to run, now in development. One night thirty years ago every lamp on the mountain road went out and the fog came in. Hachiman and Orei take turns going out to light them again."
+    },
+    "players": {
+      "zh": "",
+      "en": ""
+    },
+    "platforms": {
+      "zh": "Windows（預計上 Steam）",
+      "en": "Windows (planned for Steam)"
+    },
+    "languages": {
+      "zh": "繁體中文",
+      "en": "Traditional Chinese"
+    },
+    "price": {
+      "zh": "未定",
+      "en": "Not decided"
+    },
+    "cover": "assets/img/games/jianghu.webp",
+    "cover_alt": {
+      "zh": "月夜的山路上，戴斗笠的八萬提劍走進霧裡，歐雷拿著長槍守在亮著燈籠的驛站門口",
+      "en": "A moonlit mountain road: Hachiman in a straw hat walks into the fog, sword in hand, while Orei guards the lantern-lit inn with his spear"
+    },
+    "og_image": "assets/img/games/jianghu-og.jpg",
+    "focus": "center",
+    "tone": {
+      "bg": "#17343c",
+      "ink": "#ffffff"
+    },
+    "date": "2026-12",
+    "play": [],
+    "links": [],
+    "shots": [
+      {
+        "src": "assets/img/games/jianghu-1.webp",
+        "alt": {
+          "zh": "測試場景的實際畫面：八萬在竹林裡點亮路燈",
+          "en": "A capture from a test area: Hachiman lights a road lamp in the bamboo"
+        }
+      },
+      {
+        "src": "assets/img/games/jianghu-7.webp",
+        "alt": {
+          "zh": "遊戲插畫：下雨的竹林裡，戴斗笠的八萬走過一盞亮著的石燈",
+          "en": "Art from the game: Hachiman in a straw hat walking past a lit stone lantern in a rainy bamboo grove"
+        }
+      },
+      {
+        "src": "assets/img/games/jianghu-5.webp",
+        "alt": {
+          "zh": "遊戲插畫：掛滿燈籠的紙市，擺攤的都是紙人",
+          "en": "A painting from the game: a lantern-lit market where all the sellers are made of paper"
+        }
+      },
+      {
+        "src": "assets/img/games/jianghu-4.webp",
+        "alt": {
+          "zh": "遊戲插畫：坐在斷橋上的狼劍客",
+          "en": "A painting from the game: a wolf swordsman sitting on a broken bridge"
+        }
+      }
+    ],
+    "facts": [
+      {
+        "k": {
+          "zh": "開始製作",
+          "en": "Started"
+        },
+        "v": {
+          "zh": "2026 年 12 月",
+          "en": "December 2026"
+        }
+      },
+      {
+        "k": {
+          "zh": "英文名稱",
+          "en": "English name"
+        },
+        "v": {
+          "zh": "暫定",
+          "en": "Working title"
+        }
+      }
+    ]
+  }
+]

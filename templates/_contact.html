@@ -1,0 +1,22 @@
+    <!-- 聯絡：接案與玩家兩條路 -->
+    <section id="contact" class="ways-sec" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title"{% if section == 'contact' %} class="sr"{% endif %}>{{ t(c.contact.heading) }}</h2>
+        <div class="ways">
+          <div class="way">
+            <h3>{{ t(c.contact.project.title) }}</h3>
+            <p>{{ t(c.contact.project.text) }}</p>
+{% if settings.email %}
+            <a class="btn btn-primary" href="mailto:{{ settings.email }}?subject={{ ui.mail_subject|urlencode }}">{{ ui.email_btn }}</a>
+{% endif %}
+          </div>
+          <div class="way">
+            <h3>{{ t(c.contact.players.title) }}</h3>
+            <p>{{ t(c.contact.players.text) }}</p>
+{% if settings.discord %}
+            <a class="btn btn-line" href="{{ settings.discord }}" target="_blank" rel="noopener">{{ ui.discord_btn }}</a>
+{% endif %}
+          </div>
+        </div>
+      </div>
+    </section>

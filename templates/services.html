@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "macros.html" import cover with context %}
+{% block main %}
+    <header class="page-head">
+      <div class="wrap">
+        <h1>{{ t(c.services.heading) }}</h1>
+        <p>{{ t(c.services.intro) }}</p>
+{% if settings.email %}
+        <div class="actions"><a class="btn btn-primary" href="mailto:{{ settings.email }}?subject={{ ui.mail_subject|urlencode }}">{{ ui.email_btn }}</a></div>
+{% endif %}
+      </div>
+    </header>
+
+    <section class="tight">
+      <div class="wrap offers">
+{% for s in c.services['items'] %}
+        <section class="offer" id="{{ s.id }}" aria-labelledby="{{ s.id }}-title">
+          <div>
+            <h2 id="{{ s.id }}-title">{{ t(s.title) }}</h2>
+            <p>{{ t(s.text) }}</p>
+            <ul class="does">
+{% for x in s.does[lang] or s.does.zh %}
+              <li>{{ x }}</li>
+{% endfor %}
+            </ul>
+          </div>
+          <div>
+            <h3>{{ ui.examples }}</h3>
+            <ul class="proof">
+{% for id in s.examples %}
+{% for g in games if g.id == id %}
+              <li><a href="{{ g.path }}">{{ cover(g, '260px') }}<span><strong>{{ g.short }}</strong>{{ g.tagline }}<small>{{ ui.origin.own }}</small></span></a></li>
+{% endfor %}
+{% for w in works if w.id == id %}
+              <li><a href="{{ w.page or ('works.html#work-' ~ w.id) }}"><img src="{{ r }}{{ w.cover }}" alt="" loading="lazy" width="1280" height="800"><span><strong>{{ w.title }}</strong>{{ w.headline or w.summary }}<small>{{ w.origin_label }}</small></span></a></li>
+{% endfor %}
+{% endfor %}
+            </ul>
+          </div>
+        </section>
+{% endfor %}
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">{{ t(c.services.process.heading) }}</h2>
+        <p>{{ t(c.services.process.intro) }}</p>
+        <ol class="steps">
+{% for s in c.services.process.steps %}
+          <li><h3>{{ t(s.title) }}</h3><p>{{ t(s.text) }}</p></li>
+{% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="scope-title">
+      <div class="wrap split">
+        <h2 id="scope-title">{{ t(c.services.scope.heading) }}</h2>
+        <dl class="ruled-dl">
+{% for s in c.services.scope['items'] %}
+          <div><dt>{{ t(s.title) }}</dt><dd>{{ t(s.text) }}</dd></div>
+{% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <h2 id="faq-title">{{ t(c.services.faq.heading) }}</h2>
+        <div class="faq">
+{% for f in c.services.faq['items'] %}
+          <details><summary>{{ t(f.q) }}</summary><p>{{ t(f.a) }}</p></details>
+{% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

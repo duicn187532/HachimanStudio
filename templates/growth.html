@@ -1,26 +1,39 @@
 {% extends "base.html" %}
 {% block main %}
-    <section class="page-hero">
+    <header class="page-head">
       <div class="wrap">
-        <div>
-          <span class="eyebrow"><svg><use href="#paw"/></svg>Growth</span>
-          <h1>{{ t(c.growth_page.heading) }}</h1>
-          <p>{{ t(c.growth_page.intro) }}</p>
-        </div>
-        <img src="{{ r }}assets/img/brand/hachiman-peek.webp" alt="" width="233" height="121">
+        <nav class="crumbs" aria-label="{{ ui.crumbs_aria }}"><a href="about.html">{{ ui.nav_about }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ ui.nav_growth }}</span></nav>
+        <h1>{{ t(c.growth_page.heading) }}</h1>
+        <p>{{ t(c.growth_page.intro) }}</p>
       </div>
-    </section>
-    <section style="padding-top:56px">
+    </header>
+    <section class="tight">
       <div class="wrap">
-        <div class="tl-wrap">
-          <div class="tl-line" aria-hidden="true"></div>
-          <div class="tl-fill" aria-hidden="true"></div>
-          <ol class="timeline-v" data-timeline aria-label="{{ ui.timeline_aria }}"></ol>
-          <div class="tl-end reveal">
-            <img src="{{ r }}assets/img/brand/cats-hug.webp" alt="{{ ui.hug_alt }}" width="323" height="157">
-            <strong style="color:var(--text);font-size:16px">{{ ui.start }}<span data-timeline-start></span></strong>
-            <span>{{ t(c.growth_page.end_text) }}</span>
-          </div>
+{% for y in timeline %}
+        <section class="year">
+          <header><h2>{{ y.year }}</h2><div><h3>{{ y.title }}</h3><p>{{ y.text }}</p></div></header>
+          <ol class="trail">
+{% for it in y.entries %}
+            <li class="is-{{ it.kind }}">
+              <time datetime="{{ it.date }}">{{ it.month }}</time>
+{% if it.cover %}
+              <a class="trail-art" href="{{ it.href }}" tabindex="-1" aria-hidden="true"><img src="{{ r }}{{ it.cover }}" alt="" loading="lazy" width="1280" height="800"></a>
+{% endif %}
+              <div>
+                <h4>{% if it.href %}<a href="{{ it.href }}">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h4>
+{% if it.label %}
+                <p class="trail-label">{{ it.label }}</p>
+{% endif %}
+                <p>{% if it.learned %}<strong>{{ ui.growth_label }}{{ '：' if lang == 'zh' else ': ' }}</strong>{% endif %}{{ it.text }}</p>
+              </div>
+            </li>
+{% endfor %}
+          </ol>
+        </section>
+{% endfor %}
+        <div class="trail-end">
+          <img src="{{ r }}assets/img/brand/cats-hug.webp" alt="{{ ui.hug_alt }}" loading="lazy" width="323" height="157">
+          <p>{{ t(c.growth_page.end_text) }}</p>
         </div>
       </div>
     </section>

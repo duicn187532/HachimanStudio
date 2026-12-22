@@ -1,13 +1,45 @@
-# HACHIMAN STUDIO 八萬工作室 · 品牌形象網站
+# HACHIMAN STUDIO 八萬工作室 · 官方網站
 
-HACHIMAN STUDIO 八萬工作室是八萬爸的個人品牌（品牌名與吉祥物來自家裡的兩隻貓八萬與歐雷），目前沒有登記營業。概念諮詢不收費；遊戲裡的獎勵廣告收入用來支付網域、主機和開發費用。
+HACHIMAN STUDIO 八萬工作室是八萬爸一個人的工作室：自己做遊戲，也接案做小工具。品牌名與吉祥物來自家裡的兩隻貓八萬與歐雷，目前沒有登記營業。
 
 網址：**https://hachimanstudio.com**（GitHub Pages 自訂網域；舊網址 `duicn187532.github.io/HachimanStudio/` 會自動轉過來）。
 遊戲可以放在子網域（另外的專案，部署在 Cloudflare Workers）。
 
 提供繁體中文與英文（`en/`）兩種語系，導覽列右上角可切換。
 
-內容：首頁（遊戲、關於、靈感來源、概念諮詢與範圍說明、精選作品、諮詢方式、歷程、聯絡與 FAQ）、作品集頁（標示可實際使用／線上示範／僅介紹與是否附原始碼，可篩選）、成長時間線（越往下越早）、隱私權政策，以及 404 頁。
+| 頁面 | 內容 |
+| --- | --- |
+| 首頁 | 遊戲、最新消息、接案服務、作品案例、工作室 |
+| `games/` 遊戲庫 | 每款遊戲的狀態（正式／試玩／試做）、單機或線上、類型，可以篩選；點進去是介紹頁，附公告與更新日誌 |
+| `news/` 最新消息 | 所有遊戲與工作室的公告、上線、更新，可以依遊戲和種類篩選 |
+| `services.html` 接案服務 | 接哪些案子、做過的例子、怎麼進行、常見問題 |
+| `works.html` 作品案例 | 遊戲以外的作品，標示來源與能不能實際使用 |
+| `about.html` 關於、`growth.html` 成長時間線、`contact.html` 聯絡、`privacy.html` 隱私權政策、404 頁 | |
+
+## 遊戲有更新，官網就要更新
+
+遊戲只要**上線、更新、改狀態、上架、換網址、停止服務或要公告**，同一次工作就要更新官網。做法有兩種，選一種：
+
+- **後台**：`admin/` →「消息與更新」→「寫一則」。
+- **指令**（中英文一起寫，寫完自動重建網站）：
+
+  ```bash
+  python3 tools/add_news.py --game hachiman-farm --type update \
+      --title "修好佈告欄" --title-en "Noticeboard fixed" \
+      --item "字條再多也關得掉" --item-en "It closes again, however many notes there are"
+  ```
+
+  從試做變成可以玩的時候，加上 `--type release --stage demo --play 遊戲網址`。
+
+一則消息只寫一次，會同時出現在最新消息頁、首頁和那款遊戲的介紹頁。寫玩家感覺得到的改變，不用寫程式細節。
+
+有沒有漏掉，用這個檢查（會去看每款遊戲現在的線上版本，和官網上次寫的比對）：
+
+```bash
+python3 tools/check_games.py
+```
+
+⚠ **這個儲存庫是公開的。** 還沒公開的遊戲不要寫進來，連 `hidden` 的草稿也不行，檔案和提交紀錄別人都看得到。
 
 純靜態網站：訪客打開的是已經產生好的 HTML、CSS 與一支資料 JS，沒有後端、不需要額外的 API 請求。
 
@@ -15,11 +47,11 @@ HACHIMAN STUDIO 八萬工作室是八萬爸的個人品牌（品牌名與吉祥�
 
 網址：`https://hachimanstudio.com/admin/`（不在導覽列上，也不會被搜尋引擎收錄）。
 
-可以修改首頁每個區塊（主視覺、遊戲區、關於我、兩隻貓、概念諮詢、精選作品、諮詢流程、歷程、聯絡與 FAQ）、作品集頁、成長時間線（年度標題、里程碑）、網站設定（Email、GitHub、GoatCounter、AdSense、搜尋與分享描述），以及新增、修改、排序、隱藏作品與上傳圖片。中文與英文並排編輯，英文留空時英文版會先顯示中文。
+可以寫消息與更新日誌、改遊戲資料（狀態、連結、圖片）、新增與排序作品、改每一頁的文字，以及網站設定（Email、社群連結、GoatCounter、AdSense、搜尋與分享描述）。中文與英文並排編輯，英文留空時英文版會先顯示中文。遊戲介紹頁的內文是 HTML 檔，要在 `content/games/` 改。
 
 運作方式（沒有後端伺服器）：
 
-1. 後台本身也是靜態網頁，用你的 GitHub 權杖直接呼叫 GitHub API，把修改提交到 `main`：只會改 `content/site.json`、`content/works.json` 與新上傳的 `assets/img/works/*.webp`。
+1. 後台本身也是靜態網頁，用你的 GitHub 權杖直接呼叫 GitHub API，把修改提交到 `main`：只會改 `content/` 裡的 `site.json`、`games.json`、`news.json`、`works.json`，以及新上傳的圖片（`assets/img/works/`、`assets/img/games/`）。
 2. 上傳的圖片在瀏覽器裡就縮到 1600px 寬並轉成 WebP，不會把手機原圖放上網站。
 3. `.github/workflows/build.yml` 偵測到提交後執行 `tools/build_site.py` 產生頁面，提交回 `main` 並請 GitHub Pages 重新部署，大約 1–2 分鐘上線。
 4. 還沒發布的修改會自動存成這台電腦的草稿，不小心關掉分頁也不會不見（新上傳的圖片除外）。
@@ -30,19 +62,39 @@ HACHIMAN STUDIO 八萬工作室是八萬爸的個人品牌（品牌名與吉祥�
 
 | 想改什麼 | 改哪裡 |
 | --- | --- |
-| 網站文字、作品、時間線、聯絡方式 | 用後台，或直接改 `content/site.json`、`content/works.json`（每個文字欄位是 `{"zh": …, "en": …}`） |
+| 消息、更新日誌、公告 | 後台、`tools/add_news.py`，或 `content/news.json` |
+| 遊戲的狀態、類型、連結、圖片 | 後台，或 `content/games.json` |
+| 遊戲介紹頁的內文 | `content/games/<代號>.zh.html`、`.en.html` |
+| 頁面文字、接案服務、時間線、聯絡方式 | 後台，或 `content/site.json`（每個文字欄位是 `{"zh": …, "en": …}`） |
+| 作品 | 後台，或 `content/works.json`；獨立頁面的內文在 `content/articles/` |
 | 版面與 HTML 結構 | `templates/*.html`（Jinja2） |
 | 導覽列、按鈕等固定介面文字 | `tools/build_site.py` 的 `UI` |
-| 圖示（關於我的特點、諮詢範圍） | `templates/icons.json` |
-| 首頁遊戲區的卡片 | 作品類別設為「遊戲」（`category: "game"`）就會出現，封面、狀態、介紹、連結都取自作品；第一個連結是主要按鈕。標題與說明在 `content/site.json` 的 `games` |
 | 隱私權政策 | `templates/privacy.html`（中英文直接寫在模板裡，改了記得改「最後更新」日期） |
-| 互動行為（作品卡片、篩選、詳細視窗、時間線） | `assets/js/site.js` |
+| 互動行為（手機選單、篩選、作品詳細視窗） | `assets/js/site.js` |
 | 顏色、字體 | `assets/css/style.css` 最上方的 `:root` |
+| 會動的遊戲主視覺 | `tools/make_motion.py`（哪裡會動）、`assets/js/alive.js`（怎麼動），說明見下面「會動的主視覺」 |
 | 作品封面 | 後台上傳，或放在 `assets/img/works/`；多數是實際畫面截圖（`*-shot*.webp`、手機框 `*-phone-*.webp`），抽獎與輿情用 `python3 tools/gen_covers.py` 產生的示意圖 |
 
-以下檔案由建置產生，**不要直接修改**（會被覆蓋）：`index.html`、`works.html`、`growth.html`、`privacy.html`、`en/*.html`、`assets/js/works.js`、`assets/js/works.en.js`、`ads.txt`。
+以下檔案由建置產生，**不要直接修改**（會被覆蓋）：根目錄、`games/`、`news/`、`projects/`、`en/` 裡所有的 `.html`，以及 `assets/js/works.js`、`assets/js/works.en.js`、`sitemap.xml`、`ads.txt`。
 
-作品欄位：`featured` 會出現在首頁；`hidden` 先不公開；`date`（YYYY-MM）決定在成長時間線的位置；`access` 是可實際使用（live）、線上示範（demo）或僅介紹（none）；連到 github.com 的連結會自動標示「附原始碼」。作品在 `works.json` 裡的順序就是作品集頁的順序。
+遊戲欄位：`stage` 是正式（full）、試玩（demo）或試做（dev，還不能玩）；`mode` 是單機（single）或線上（online）；`play` 是遊玩連結，第一個是主要按鈕；`watch` 是 `tools/check_games.py` 要看的網址；`tone` 是介紹頁頂端的底色和文字顏色；`featured` 是首頁最大的那一格；`shots` 是介紹頁上方的遊戲畫面，`src_en` 可以讓英文頁換成另一張；`og_image` 是分享到社群時的預覽圖。遊戲改代號、隱藏或移除之後，建置會把舊的介紹頁一起刪掉。
+
+作品欄位：`featured` 會出現在首頁；`hidden` 先不公開；`date`（YYYY-MM）決定在成長時間線的位置；`access` 是可實際使用（live）、線上示範（demo）或僅介紹（none）；`origin` 是自主開發（own）、與夥伴合作（partner）、任職單位內部工具（workplace）或課程專案（course），接案頁的例子會標出來；連到 github.com 的連結會自動標示原始碼。作品在 `works.json` 裡的順序就是作品案例頁的順序。
+
+## 會動的主視覺
+
+遊戲主視覺本身沒有重畫。每張圖另外有一張很小的控制圖，記著哪裡會擺動（披風、尾巴、花草）、哪裡的光會明暗、哪裡有霧，由 `assets/js/alive.js` 在瀏覽器裡讓它動起來。角色的臉、手和身體不動。
+
+- 首頁最大的那一格和遊戲介紹頁的主圖會自己動，右下角可以暫停，網站會記住。其他封面在滑鼠移上去時才動。
+- 訪客的系統設了「減少動態效果」、開了省流量模式，或瀏覽器不支援 WebGL，就只看到原本的圖。
+- **換了主視覺，要重做它的控制圖**，不然建置會提醒，那一張先不動：
+
+  ```bash
+  pip install numpy opencv-python Pillow
+  python3 tools/make_motion.py 遊戲代號
+  ```
+
+  新遊戲要先在 `tools/make_motion.py` 寫一個函式，用 1280×720 的座標說明哪裡會動；沒有寫也沒關係，只是不會動。
 
 ## 在自己電腦上修改
 
@@ -52,8 +104,8 @@ python3 tools/build_site.py             # 改完 content/、templates/、CSS 或
 python3 -m http.server 8000             # 預覽：http://localhost:8000（後台：/admin/，可選「不登入，只看看」）
 ```
 
-- 建置會列出沒填英文的欄位（warning），不會中斷。
-- 所有頁面引用 `style.css`、`works.js`、`works.en.js`、`site.js` 時都帶 `?v=<內容雜湊>`，檔案一改，瀏覽器就會重新下載。
+- 建置會列出沒填英文的欄位（warning），不會中斷。內容一定不對的時候（消息指到不存在的遊戲、缺圖、頁面之間的連結斷掉、可以玩卻沒有連結）會停下來，不會動到已經產生的頁面。
+- 所有頁面引用 `style.css`、`works.js`、`works.en.js`、`site.js`、`alive.js` 時都帶 `?v=<內容雜湊>`，檔案一改，瀏覽器就會重新下載。
 - 推到 `main` 後 GitHub Action 也會自動建置一次，忘了在本機建置也沒關係。
 
 ## 部署（GitHub Pages＋自訂網域）
@@ -76,7 +128,7 @@ Settings → Pages → Build and deployment → Source 選「Deploy from a branc
 
 ## 訪客統計（GoatCounter）
 
-使用 [GoatCounter](https://www.goatcounter.com/)：免費、不使用 cookie，不需要隱私同意視窗。統計首頁、作品集、成長時間線、隱私權政策與 404 頁；線上示範（`demos/`）不統計。
+使用 [GoatCounter](https://www.goatcounter.com/)：免費、不使用 cookie，不需要隱私同意視窗。統計網站的每一頁；線上示範（`demos/`）和遊戲不統計。
 
 1. 到 goatcounter.com 註冊，設定一個代碼（例如 `hachiman`，後台網址就是 `https://hachiman.goatcounter.com`）。
 2. 在後台「網站設定」填入代碼（或改 `content/site.json` 的 `settings.goatcounter`）。
@@ -91,7 +143,7 @@ Settings → Pages → Build and deployment → Source 選「Deploy from a branc
 | 示範 | 來源 | 做法 |
 | --- | --- | --- |
 | `demos/meetbook/` | MeetBook 前端（`demos-src/meetbook`） | 複製原本的 React 前端；會議室名稱、照片、部門改為通用的虛構內容；`src/api/meetingApi.ts` 換成瀏覽器內的虛構預約資料，`backend.ts` 改為一律拒絕連線 |
-| `demos/avalon/` | avalon（私人 repo） | 只放建置結果，不放原始碼。以原本的頁面與遊戲邏輯建置，`/api/*` 在瀏覽器內模擬，只能開單人測試房 |
+| `demos/avalon/` | avalon（私人 repo） | HAVALON 改名前的舊示範版，網站上不再連過去，只讓以前分享的連結還能開。只放建置結果，不放原始碼。以原本的頁面與遊戲邏輯建置，`/api/*` 在瀏覽器內模擬，只能開單人測試房 |
 | `demos/digitalmaster/` | DigitalMaster 前端（`demos-src/digitalmaster`） | 複製原本的前端；`src/api/api.ts` 回傳虛構的「示範達人」，問卷改為本機頁面 |
 | `demos/voteright/` | VoteRight（Magenga/VoteRight，公開 repo） | 原本的 Flask 頁面改為靜態版；題庫取自原專案，候選人以 A／B／C 匿名，不載入廣告與 Facebook，作答不送出 |
 | `demos/tongling/` | tongling-alpha 正式版前端（`demos-src/tongling`） | 前端程式碼未改動；`src/demo/` 重播在本機用正式版後端載入虛構範例專案後錄下的回應，不執行 AI、不儲存 |

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{#- 所有公告與更新，依月份排列。資料在 content/news.json；同一則也會出現在那款遊戲的介紹頁。 #}
+{% from "macros.html" import news_row with context %}
+{% block main %}
+    <header class="page-head">
+      <div class="wrap">
+        <h1>{{ t(c.news_page.heading) }}</h1>
+        <p>{{ t(c.news_page.intro) }}</p>
+      </div>
+    </header>
+    <section class="tight">
+      <div class="wrap" data-filterable>
+        <div class="filters js-only" role="group" aria-label="{{ ui.filter_aria }}">
+          <fieldset>
+            <legend>{{ ui.f_game }}</legend>
+            <button type="button" class="chip" data-key="game" data-value="" aria-pressed="true">{{ ui.all }}</button>
+{% for g in games if g.news %}
+            <button type="button" class="chip" data-key="game" data-value="{{ g.id }}" aria-pressed="false">{{ g.short }}</button>
+{% endfor %}
+{% if news|selectattr('game', 'equalto', '')|list %}
+            <button type="button" class="chip" data-key="game" data-value="studio" aria-pressed="false">{{ ui.studio_news }}</button>
+{% endif %}
+          </fieldset>
+          <fieldset>
+            <legend>{{ ui.f_type }}</legend>
+            <button type="button" class="chip" data-key="type" data-value="" aria-pressed="true">{{ ui.all }}</button>
+{% for k in ['notice', 'release', 'update'] if news|selectattr('type', 'equalto', k)|list %}
+            <button type="button" class="chip" data-key="type" data-value="{{ k }}" aria-pressed="false">{{ ui.news_type[k] }}</button>
+{% endfor %}
+          </fieldset>
+        </div>
+{% for month in months %}
+        <section class="month" data-group>
+          <h2>{{ month.label }}</h2>
+          <ol class="news-list">
+{% for n in month['items'] %}
+{% call news_row(n, p, ui) %}
+{% if n.link %}
+    <p class="news-links"><a href="{{ local(n.link.href) }}"{% if '://' in n.link.href %} target="_blank" rel="noopener"{% endif %}>{{ n.link.label }}</a></p>
+{% endif %}
+{% endcall %}
+{% endfor %}
+          </ol>
+        </section>
+{% endfor %}
+        <p class="empty" data-empty hidden>{{ ui.news_empty }}</p>
+      </div>
+    </section>
+{% endblock %}

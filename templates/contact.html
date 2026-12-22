@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+    <header class="page-head">
+      <div class="wrap">
+        <h1>{{ ui.nav_contact }}</h1>
+        <p>{{ t(c.contact.intro) }}</p>
+      </div>
+    </header>
+{% include "_contact.html" %}
+    <section class="band" aria-labelledby="before-title">
+      <div class="wrap split">
+        <h2 id="before-title">{{ t(c.contact.tips_heading) }}</h2>
+        <dl class="ruled-dl">
+{% for x in c.contact.tips %}
+          <div><dt>{{ t(x.title) }}</dt><dd>{{ t(x.text) }}</dd></div>
+{% endfor %}
+        </dl>
+      </div>
+    </section>
+{% endblock %}

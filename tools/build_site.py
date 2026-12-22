@@ -1,50 +1,79 @@
-"""Build the static site from content/*.json and templates/. Run after any edit:
+"""Build the static site from content/ and templates/. Run after any edit:
 
-    pip install jinja2          # once
+    pip install -r tools/requirements.txt     # once
     python3 tools/build_site.py
 
 The admin page (admin/) only edits content/*.json and images; a GitHub Action
 runs this script on every push to main, so edits made there go live without
 running anything locally.
 
-What it writes:
+What it reads:
 
-1. index.html, works.html, growth.html, privacy.html (Chinese) and en/*.html (English), from
-   templates/*.html and content/site.json. Each text field in the JSON is
-   {"zh": ..., "en": ...}; an empty "en" falls back to the Chinese text and is
-   listed as a warning.
-2. assets/js/works.js (Chinese) and assets/js/works.en.js (English): the works,
-   categories, growth timeline and contact settings, from content/works.json and
-   content/site.json. Visitors download only the file for their language and
-   the pages render without any extra request.
-3. Version numbers on CSS / JS: pages load them with ?v=<content hash>, so a
-   browser that cached an old copy fetches the new file as soon as it changes.
-4. ads.txt, only when settings.adsense holds an AdSense publisher ID
-   (ca-pub- and 16 digits). Games on hachimanstudio.com subdomains may show
-   AdSense rewarded ads, and Google reads ads.txt from the root domain.
-   With the field empty the file is removed.
-5. Stand-alone pages (projects/*.html, games/*.html), from content/articles.json
-   (title, lead, facts, cover) and content/articles/<id>.<lang>.html (the text).
-   A page is written only for the languages that have a text file.
-6. sitemap.xml, listing every page above.
+- content/site.json    text of the fixed pages and the site settings
+- content/games.json   one entry per game: status, mode, genre, links, pictures
+- content/news.json    announcements and update logs, one entry per event
+- content/works.json   the portfolio (everything that is not a game)
+- content/articles.json and content/articles/<id>.<lang>.html   stand-alone pages of works
+- content/games/<id>.<lang>.html   the introduction on each game's page
+
+Each text field in the JSON is {"zh": ..., "en": ...}; an empty "en" falls back
+to the Chinese text and is listed as a warning.
+
+What it writes (Chinese at the root, English in en/):
+
+1. The fixed pages in PAGES, and 404.html.
+2. games/<id>.html for every game, with its announcements and update log taken
+   from content/news.json, so an entry is written once and shows up on the news
+   page, the home page and the game's own page.
+3. projects/*.html, from content/articles.json.
+4. assets/js/works.js and works.en.js: the data behind the detail windows on the
+   works page.
+5. sitemap.xml, and ads.txt when settings.adsense holds a publisher ID.
+
+Style sheets and scripts are linked with ?v=<content hash>, so a browser that
+cached an old copy fetches the new file as soon as it changes.
+
+The build stops with an error, and leaves the published pages as they were, when
+the content cannot be right: an unknown game in the news, a missing picture, a
+broken link between pages. Everything else is a warning.
 """
 import hashlib
 import html
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 try:
     from jinja2 import Environment, FileSystemLoader, StrictUndefined
     from markupsafe import Markup
 except ImportError:  # pragma: no cover
-    sys.exit("jinja2 is required: pip install jinja2")
+    sys.exit("jinja2 is required: pip install -r tools/requirements.txt")
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://hachimanstudio.com/"
-PAGES = ["index.html", "works.html", "growth.html", "privacy.html"]
-ASSETS = ["assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js"]
+
+# file, template, menu item it belongs to, key in site.json "pages"
+PAGES = [
+    ("index.html", "index.html", "home", "index"),
+    ("games/index.html", "games.html", "games", "games"),
+    ("news/index.html", "news.html", "news", "news"),
+    ("services.html", "services.html", "services", "services"),
+    ("works.html", "works.html", "works", "works"),
+    ("about.html", "about.html", "about", "about"),
+    ("growth.html", "growth.html", "about", "growth"),
+    ("contact.html", "contact.html", "contact", "contact"),
+    ("privacy.html", "privacy.html", "", "privacy"),
+]
+ASSETS = ["assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js", "assets/js/alive.js"]
+OG_IMAGE = {"zh": "assets/img/og-image.jpg", "en": "assets/img/og-image-en.jpg"}   # share picture of the fixed pages
+
+STAGES = ("full", "demo", "dev")        # 正式／試玩／試做
+MODES = ("single", "online")            # 單機／線上
+ORIGINS = ("own", "partner", "workplace", "course")   # 自主開發／與夥伴合作／任職單位內部工具／課程專案
+NEWS_TYPES = ("notice", "release", "update")   # 公告／上線／更新
 
 # Fixed interface text (navigation, buttons, labels). Page content lives in content/site.json.
 UI = {
@@ -52,87 +81,103 @@ UI = {
         "studio": "HACHIMAN STUDIO 八萬工作室",
         "person": "八萬爸",
         "skip": "跳到主要內容",
-        "home_aria": "HACHIMAN STUDIO 首頁",
-        "menu_aria": "開啟選單",
-        "nav_games": "遊戲", "nav_about": "關於", "nav_consult": "概念諮詢", "nav_works": "作品集", "nav_growth": "成長時間線",
-        "nav_contact": "聯絡", "nav_cta": "來信聊聊", "nav_privacy": "隱私權政策",
-        "game_more": "看介紹",
-        "footer_aria": "頁尾",
-        "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室・八萬爸. 八萬、歐雷角色與標誌為八萬爸所有。",
+        "home_aria": "八萬工作室首頁",
+        "menu_aria": "選單", "nav_aria": "主要選單", "footer_aria": "頁尾",
+        "nav_games": "遊戲", "nav_news": "最新消息", "nav_services": "接案服務", "nav_works": "作品案例",
+        "nav_about": "關於", "nav_contact": "聯絡", "nav_growth": "成長時間線", "nav_privacy": "隱私權政策",
+        "all_games": "遊戲庫",
+        "footer_studio": "工作室", "footer_follow": "追蹤", "line_stickers": "LINE 貼圖",
+        "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室。八萬、歐雷的角色與標誌為八萬爸所有。",
         "visits": "累計瀏覽 <strong data-visits-count></strong> 次",
         "close_aria": "關閉",
-        "see_works": "看作品集", "talk": "有想法？來聊聊",
-        "hero_alt": "工作室吉祥物：橘色虎斑貓八萬與白貓歐雷趴在一起",
+        "crumbs_aria": "目前位置",
+        "stage": {"full": "正式", "demo": "試玩", "dev": "試做"},
+        "mode": {"single": "單機", "online": "線上"},
+        "news_type": {"notice": "公告", "release": "上線", "update": "更新"},
+        "studio_news": "工作室",
+        "f_stage": "狀態", "f_mode": "遊玩方式", "f_genre": "類型", "f_players": "人數", "f_platforms": "平台",
+        "f_languages": "語言", "f_price": "價格", "f_updated": "最近更新", "f_date": "日期", "f_game": "遊戲", "f_type": "種類",
+        "all": "全部", "filter_aria": "篩選",
+        "play": "開始玩", "intro": "看介紹", "not_yet": "還不能玩",
+        "games_empty": "沒有符合的遊戲，換個條件看看。", "news_empty": "這個條件下還沒有消息。",
+        "see_all_games": "看全部遊戲", "see_all_news": "看全部消息", "see_all_works": "看全部作品", "see_services": "看服務內容",
+        "see_about": "認識工作室", "see_growth": "看成長時間線", "home_btn": "回到首頁",
+        "log_title": "公告與更新日誌", "log_none": "還沒有公告。有新消息會寫在這裡。", "log_older": "更早的紀錄",
+        "other_games": "其他遊戲", "toc": "這一頁", "facts": "基本資料", "updated": "最後更新", "more_works": "其他作品",
+        "shots": "遊戲畫面", "prev": "上一張", "next": "下一張",
+        "examples": "做過的例子", "step": "步驟",
+        "role": "負責的部分", "source": "原始碼",
+        "filter_cat": "類別", "filter_avail": "可用性",
+        "access": {"live": "可直接使用", "demo": "線上示範", "none": "僅介紹"},
+        "origin": {"own": "自主開發", "partner": "與夥伴合作", "workplace": "任職單位內部工具", "course": "課程專案"},
+        "works_empty": "這個條件下沒有作品，換個條件看看。",
+        "work_open": "看介紹",
+        "email_btn": "寄信給工作室", "discord_btn": "到 Discord 回報",
+        "mail_subject": "委託或諮詢",
+        "growth_label": "學到的事", "start": "起點",
+        "duo_alt": "橘色虎斑貓八萬趴在前面，白貓歐雷坐在旁邊抬頭看",
         "hug_alt": "八萬與歐雷依偎在一起",
-        "peek_alt": "八萬從桌邊探出頭",
-        "legend_aria": "標示說明",
-        "legend_short": [
-            ("live", "可實際使用", "公開上線，直接打開就能用。"),
-            ("demo", "線上示範", "原本介面＋虛構資料，可操作但不儲存。"),
-            ("none", "僅介紹", "沒有公開入口，只有介紹。"),
-            ("src", "附原始碼", "可在 GitHub 看原始碼。"),
-        ],
-        "legend_long": [
-            ("live", "可實際使用", "公開上線，任何人都能直接打開來用。"),
-            ("demo", "線上示範", "原本的介面搭配虛構資料，可以操作，但不會儲存、也不連正式環境。"),
-            ("none", "僅介紹", "目前沒有公開入口，只有介紹與截圖。"),
-            ("src", "附原始碼", "可以在 GitHub 看到完整原始碼；<span class=\"av av-nosrc\">原始碼未公開</span> 則否。"),
-        ],
-        "see_all": "看全部作品 →", "see_growth": "看完整成長時間線 →", "email_btn": "寄信諮詢",
-        "filter_avail": "可用性", "filter_avail_aria": "依可用性篩選",
-        "filter_cat": "類別", "filter_cat_aria": "依類別篩選",
-        "empty": "這個條件下沒有作品，換個篩選看看。",
-        "timeline_aria": "作品時間線，由新到舊",
-        "start": "起點・",
-        "all": "全部",
-        "stories": "完整介紹", "crumbs_aria": "目前位置", "facts": "基本資料", "updated": "最後更新", "more_pages": "其他作品", "toc": "這一頁",
+        "new_tab": "（另開分頁）", "motion_pause": "暫停動畫", "motion_play": "播放動畫",
+        "sep": "・",
     },
     "en": {
         "studio": "HACHIMAN STUDIO",
         "person": "Hachiman's Dad",
         "skip": "Skip to main content",
         "home_aria": "HACHIMAN STUDIO home",
-        "menu_aria": "Open menu",
-        "nav_games": "Games", "nav_about": "About", "nav_consult": "Consulting", "nav_works": "Portfolio", "nav_growth": "Growth",
-        "nav_contact": "Contact", "nav_cta": "Email me", "nav_privacy": "Privacy",
-        "game_more": "Details",
-        "footer_aria": "Footer",
-        "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO · Hachiman's Dad. The Hachiman and Olleh characters and logo belong to Hachiman's Dad.",
+        "menu_aria": "Menu", "nav_aria": "Main menu", "footer_aria": "Footer",
+        "nav_games": "Games", "nav_news": "News", "nav_services": "Services", "nav_works": "Work",
+        "nav_about": "About", "nav_contact": "Contact", "nav_growth": "Growth timeline", "nav_privacy": "Privacy policy",
+        "all_games": "Game library",
+        "footer_studio": "Studio", "footer_follow": "Follow", "line_stickers": "LINE stickers",
+        "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO. The Hachiman and Orei characters and the logo belong to Hachiman's Dad.",
         "visits": "<strong data-visits-count></strong> views",
         "close_aria": "Close",
-        "see_works": "See my work", "talk": "Got an idea? Let's talk",
-        "hero_alt": "The mascots: Hachiman, an orange tabby, and Olleh, a white cat, lying together",
-        "hug_alt": "Hachiman and Olleh cuddling",
-        "peek_alt": "Hachiman peeking over the edge of a desk",
-        "legend_aria": "Label guide",
-        "legend_short": [
-            ("live", "Live", "Publicly available; just open it."),
-            ("demo", "Demo", "Original interface with made-up data; nothing is saved."),
-            ("none", "Overview only", "No public version, just a description."),
-            ("src", "Source code", "The code is on GitHub."),
-        ],
-        "legend_long": [
-            ("live", "Live", "Publicly available; anyone can open and use it."),
-            ("demo", "Demo", "The original interface with made-up data. You can use it, but nothing is saved and it never touches a live system."),
-            ("none", "Overview only", "No public version yet, just a description and pictures."),
-            ("src", "Source code", "The full code is on GitHub; <span class=\"av av-nosrc\">Private source</span> means it is not public."),
-        ],
-        "see_all": "See all works →", "see_growth": "See the full growth timeline →", "email_btn": "Email me",
-        "filter_avail": "Availability", "filter_avail_aria": "Filter by availability",
-        "filter_cat": "Category", "filter_cat_aria": "Filter by category",
-        "empty": "No works match these filters. Try another combination.",
-        "timeline_aria": "Timeline of works, newest first",
-        "start": "The start · ",
-        "all": "All",
-        "stories": "Full stories", "crumbs_aria": "Breadcrumb", "facts": "At a glance", "updated": "Last updated", "more_pages": "More works", "toc": "On this page",
+        "crumbs_aria": "Breadcrumb",
+        "stage": {"full": "Released", "demo": "Playable demo", "dev": "In development"},
+        "mode": {"single": "Single-player", "online": "Online"},
+        "news_type": {"notice": "Notice", "release": "Launch", "update": "Update"},
+        "studio_news": "Studio",
+        "f_stage": "Status", "f_mode": "Mode", "f_genre": "Genre", "f_players": "Players", "f_platforms": "Platforms",
+        "f_languages": "Languages", "f_price": "Price", "f_updated": "Last update", "f_date": "Date", "f_game": "Game", "f_type": "Type",
+        "all": "All", "filter_aria": "Filter",
+        "play": "Play", "intro": "Read more", "not_yet": "Not playable yet",
+        "games_empty": "No games match. Try another combination.", "news_empty": "No news here yet.",
+        "see_all_games": "See all games", "see_all_news": "See all news", "see_all_works": "See all work", "see_services": "See the services",
+        "see_about": "About the studio", "see_growth": "See the growth timeline", "home_btn": "Back to the home page",
+        "log_title": "Notices and update log", "log_none": "No notices yet. News about this game will appear here.", "log_older": "Older entries",
+        "other_games": "Other games", "toc": "On this page", "facts": "At a glance", "updated": "Last updated", "more_works": "More work",
+        "shots": "Screenshots", "prev": "Previous", "next": "Next",
+        "examples": "Examples", "step": "Step",
+        "role": "My part", "source": "Source code",
+        "filter_cat": "Category", "filter_avail": "Availability",
+        "access": {"live": "Ready to use", "demo": "Online demo", "none": "Overview only"},
+        "origin": {"own": "Studio project", "partner": "Made with partners", "workplace": "Internal workplace tool", "course": "Course project"},
+        "works_empty": "Nothing matches. Try another combination.",
+        "work_open": "Read more",
+        "email_btn": "Email the studio", "discord_btn": "Report it on Discord",
+        "mail_subject": "Project or question",
+        "growth_label": "What I learned", "start": "The start",
+        "duo_alt": "Hachiman, an orange tabby, crouching in front, with Orei, a white cat, sitting beside him and looking up",
+        "hug_alt": "Hachiman and Orei cuddling",
+        "new_tab": " (opens in a new tab)", "motion_pause": "Pause the animation", "motion_play": "Play the animation",
+        "sep": " · ",
     },
 }
 
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 WARNINGS = []
 
 
-def load(name):
-    return json.loads((ROOT / "content" / name).read_text(encoding="utf-8"))
+def fail(msg):
+    sys.exit("error: " + msg)
+
+
+def load(name, default=None):
+    f = ROOT / "content" / name
+    if not f.exists() and default is not None:
+        return default
+    return json.loads(f.read_text(encoding="utf-8"))
 
 
 def pick(value, lang, where=""):
@@ -153,19 +198,96 @@ def strip_tags(s):
 
 
 def asset_versions():
-    return {a: hashlib.sha1((ROOT / a).read_bytes()).hexdigest()[:8] for a in ASSETS}
+    # line endings are normalised, so a Windows checkout and the GitHub Action agree on the hash
+    return {a: hashlib.sha1((ROOT / a).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8] for a in ASSETS}
 
 
-def stamp(text, versions, prefix=""):
-    for a, v in versions.items():
-        text = re.sub(r'(["\'])' + re.escape(prefix + a) + r'(\?v=[0-9a-f]+)?\1', r'\1' + prefix + a + "?v=" + v + r"\1", text)
-    return text
+# ---------------------------------------------------------------- content
+
+def load_games():
+    """content/games.json without the hidden entries, checked."""
+    games = [g for g in load("games.json") if not g.get("hidden")]
+    seen = set()
+    for g in games:
+        gid = g.get("id", "")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", gid) or gid in seen or gid == "index":
+            fail(f"games.json: bad or duplicate id: {gid!r}")
+        seen.add(gid)
+        if g["stage"] not in STAGES:
+            fail(f"games.json: {gid}: stage must be one of {', '.join(STAGES)}")
+        if g["mode"] not in MODES:
+            fail(f"games.json: {gid}: mode must be one of {', '.join(MODES)}")
+        if g["stage"] != "dev" and not g.get("play"):
+            fail(f"games.json: {gid}: a game that can be played needs a link in play")
+        if g["stage"] == "dev" and g.get("play"):
+            fail(f"games.json: {gid}: stage is dev (not playable yet) but there is a play link")
+        for x in ("zh", "en"):
+            if not (ROOT / "content/games" / f"{gid}.{x}.html").exists():
+                WARNINGS.append(f"no introduction: content/games/{gid}.{x}.html (the page shows the description instead)")
+        g["og_image"] = g.get("og_image") or g["cover"]
+    return games
+
+
+def small_of(src):
+    """The 640px version of a cover (same name with -s), when there is one."""
+    p = Path(src)
+    small = p.with_name(p.stem + "-s" + p.suffix).as_posix()
+    return small if (ROOT / small).exists() else ""
+
+
+def load_motion(games):
+    """content/motion.json, made by tools/make_motion.py: {game id: what assets/js/alive.js needs to move its cover}.
+    The map belongs to one exact picture, so a cover that was replaced stays still until its map is made again."""
+    out = {}
+    for g in games:
+        m = load("motion.json", {}).get(g["id"])
+        if not m:
+            continue
+        files = [m["map"]] + ([m["bits"]["src"]] if m.get("bits") else [])
+        lost = [f for f in files if not (ROOT / f).is_file()]
+        if lost:
+            WARNINGS.append(f"motion.json: {g['id']}: no such picture: {', '.join(lost)} (the cover stays still)")
+            continue
+        if hashlib.sha1((ROOT / g["cover"]).read_bytes()).hexdigest()[:12] != m["cover"]:
+            WARNINGS.append(f"motion.json: {g['id']}: the cover has changed, run tools/make_motion.py {g['id']} (the cover stays still until then)")
+            continue
+        stamp = lambda f: f"{f}?v={hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]}"
+        m = {k: v for k, v in m.items() if k != "cover"}
+        m["map"] = stamp(m["map"])
+        if m.get("bits"):
+            m["bits"] = {**m["bits"], "src": stamp(m["bits"]["src"])}
+        out[g["id"]] = json.dumps(m, separators=(",", ":"))
+    return out
+
+
+def load_news(games):
+    """content/news.json, newest first, checked. Entries of hidden games are left out."""
+    hidden = {g["id"] for g in load("games.json") if g.get("hidden")}
+    ids = {g["id"] for g in games}
+    out, seen = [], set()
+    for i, n in enumerate(load("news.json")):
+        where = f"news.json: {n.get('id') or '#' + str(i + 1)}"
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", n.get("id", "")) or n["id"] in seen:
+            fail(f"{where}: bad or duplicate id")
+        seen.add(n["id"])
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.get("date", "")):
+            fail(f"{where}: date must be YYYY-MM-DD")
+        if n.get("type") not in NEWS_TYPES:
+            fail(f"{where}: type must be one of {', '.join(NEWS_TYPES)}")
+        if n.get("game") in hidden:
+            continue
+        if n.get("game") and n["game"] not in ids:
+            fail(f"{where}: there is no game {n['game']!r} in games.json")
+        if not (n.get("title") or {}).get("zh"):
+            fail(f"{where}: no Chinese title")
+        out.append(n)
+    # newest first; entries of the same day keep the order of the file
+    return sorted(out, key=lambda n: n["date"], reverse=True)
 
 
 def load_articles():
     """content/articles.json, each with the languages that have a text file in content/articles/."""
-    f = ROOT / "content" / "articles.json"
-    out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    out = load("articles.json", [])
     for a in out:
         a["langs"] = [x for x in ("zh", "en") if (ROOT / "content/articles" / f"{a['id']}.{x}.html").exists()]
     return out
@@ -176,29 +298,148 @@ def page_of(work_id, articles, lang):
     return next((a["path"] for a in articles if a["work"] == work_id and lang in a["langs"]), "")
 
 
-def data_js(site, works, lang, articles=()):
-    """The works / timeline / settings data the browser needs, localized."""
-    statuses = {s["key"]: s for s in site["statuses"]}
-    out_works = []
+def has_source(w):
+    return any("github.com" in link["href"] for link in w["links"])
+
+
+# ---------------------------------------------------------------- content in one language, ready for the templates
+
+def link_view(link, lang, where):
+    return {"label": pick(link["label"], lang, where + " link"), "href": link["href"]}
+
+
+def news_views(news, games, lang):
+    names = {g["id"]: pick(g["short"], lang, f"game {g['id']} short") for g in games}
+    ui, out = UI[lang], []
+    for n in news:
+        where = f"news {n['id']}"
+        out.append({
+            "id": n["id"], "date": n["date"], "day": n["date"].replace("-", "."), "game": n.get("game") or "",
+            "game_label": names.get(n.get("game"), ui["studio_news"]),
+            "type": n["type"], "type_label": ui["news_type"][n["type"]],
+            "title": pick(n["title"], lang, where + " title"),
+            "text": Markup(pick(n.get("text") or {}, lang, where + " text") or ""),
+            "items": [Markup(x) for x in (pick(n.get("items") or {}, lang, where + " items") or [])],
+            "link": link_view(n["link"], lang, where) if n.get("link") else None,
+            "pinned": bool(n.get("pinned")),
+        })
+    return out
+
+
+def by_month(news_l, lang):
+    """The news views grouped by month, newest first."""
+    out = []
+    for n in news_l:
+        y, m = n["date"][:4], int(n["date"][5:7])
+        label = f"{y} 年 {m} 月" if lang == "zh" else f"{MONTHS[m - 1]} {y}"
+        if not out or out[-1]["label"] != label:
+            out.append({"label": label, "items": []})
+        out[-1]["items"].append(n)
+    return out
+
+
+def wall_spans(n):
+    """Widths on the home page's picture wall, in twelfths: the big card and two beside it, then full rows."""
+    rest = n - 3
+    if rest % 3 == 1 and rest >= 4:
+        head = [3] * 4
+    elif rest % 3 == 2:
+        head = [3] * 8 if rest >= 8 else [6] * 2
+    else:
+        head = []
+    return ([8, 4, 4] + head + [4] * max(rest - len(head), 0))[:n]
+
+
+def game_views(games, news, lang):
+    """The games for the library, the home page and the game pages; each carries its own news."""
+    ui, out = UI[lang], []
+    for g in games:
+        where = f"game {g['id']}"
+        mine = [n for n in news if n["game"] == g["id"]]
+        text = {k: pick(g.get(k) or {}, lang, f"{where} {k}") or "" for k in
+                ("title", "short", "tagline", "description", "genre", "players", "platforms", "languages", "price")}
+        updated = mine[0] if mine else None
+        facts = [(ui["f_stage"], ui["stage"][g["stage"]]), (ui["f_mode"], ui["mode"][g["mode"]] + (f"（{text['players']}）" if text["players"] and lang == "zh" else f" ({text['players']})" if text["players"] else "")),
+                 (ui["f_genre"], text["genre"]), (ui["f_platforms"], text["platforms"]),
+                 (ui["f_languages"], text["languages"]), (ui["f_price"], text["price"])]
+        facts += [(pick(f["k"], lang, where + " facts"), pick(f["v"], lang, where + " facts")) for f in g.get("facts", [])]
+        out.append({
+            **text, "id": g["id"], "path": f"games/{g['id']}.html", "date": g["date"],
+            "stage": g["stage"], "stage_label": ui["stage"][g["stage"]], "mode": g["mode"], "mode_label": ui["mode"][g["mode"]],
+            "featured": bool(g.get("featured")), "cover": g["cover"], "cover_s": small_of(g["cover"]), "og_image": g["og_image"],
+            "cover_alt": pick(g.get("cover_alt") or {}, lang, where + " cover_alt") or text["title"],
+            "focus": g.get("focus", "center"), "tone": g["tone"], "motion": g.get("motion", ""),
+            "shots": [{"src": lang == "en" and s.get("src_en") or s["src"], "alt": pick(s["alt"], lang, where + " shots")} for s in g.get("shots", [])],
+            "play": [link_view(x, lang, where) for x in g.get("play", [])],
+            "links": [link_view(x, lang, where) for x in g.get("links", [])],
+            "facts": [(k, v) for k, v in facts if v],
+            "news": mine, "updated": updated["date"] if updated else "", "updated_day": updated["day"] if updated else "",
+        })
+    return out
+
+
+def work_views(site, works, articles, lang):
+    """The portfolio for the works page and the home page."""
+    ui = UI[lang]
+    cats = {c["key"]: pick(c["label"], lang, f"category {c['key']}") for c in site["categories"]}
+    out = []
     for w in works:
         if w.get("hidden"):
             continue
         where = f"work {w['id']}"
-        st = statuses.get(w["status"], {"label": {"zh": w["status"], "en": w["status"]}, "live": False})
-        # tech names are usually the same in both languages: an empty English list reuses the Chinese one
-        stack = w["stack"].get(lang) or w["stack"]["zh"]
+        out.append({
+            "id": w["id"], "date": w["date"], "year": w["year"], "category": w["category"], "category_label": cats.get(w["category"], ""),
+            "access": w["access"], "access_label": ui["access"].get(w["access"], ""), "origin_label": ui["origin"][w["origin"]], "source": has_source(w), "featured": bool(w.get("featured")),
+            "title": pick(w["title"], lang, where + " title"), "summary": pick(w["summary"], lang, where + " summary"),
+            "headline": next((pick(a["card"], lang) for a in articles if a["work"] == w["id"]), ""),
+            "growth": pick(w["growth"], lang, where + " growth") or "",
+            "cover": w["cover"], "page": page_of(w["id"], articles, lang),
+        })
+    return out
+
+
+def timeline_views(site, works, games, lang):
+    """Works, games and milestones by year, newest first, for the growth page."""
+    g = site["growth_page"]
+    items = [{"kind": "work", "date": w["date"], "title": w["title"], "label": w["category_label"], "text": w["growth"] or w["summary"], "learned": bool(w["growth"]),
+              "cover": w["cover"], "href": w["page"] or f"works.html#work-{w['id']}"} for w in works]
+    items += [{"kind": "game", "date": x["date"], "title": x["title"], "label": UI[lang]["nav_games"], "text": x["tagline"], "learned": False,
+               "cover": x["cover"], "href": x["path"]} for x in games]
+    items += [{"kind": "milestone", "date": m["date"], "title": pick(m["title"], lang, "milestone"), "label": "", "text": pick(m["text"], lang, "milestone"),
+               "learned": False, "cover": "", "href": ""} for m in g["milestones"]]
+    items.sort(key=lambda x: x["date"], reverse=True)
+    eras = {e["year"]: e for e in g["eras"]}
+    years = []
+    for it in items:
+        y = it["date"][:4]
+        if not years or years[-1]["year"] != y:
+            e = eras.get(y, {"title": "", "text": ""})
+            years.append({"year": y, "title": pick(e["title"], lang, f"era {y}"), "text": pick(e["text"], lang, f"era {y}"), "entries": []})
+        it["month"] = it["date"].replace("-", ".")
+        years[-1]["entries"].append(it)
+    return years
+
+
+def data_js(site, works, lang, articles=()):
+    """The data behind the detail windows on the works page, and the settings the script needs."""
+    out_works = []
+    cats = {c["key"]: pick(c["label"], lang) for c in site["categories"]}
+    statuses = {s["key"]: pick(s["label"], lang, f"status {s['key']}") for s in site["statuses"]}
+    for w in works:
+        if w.get("hidden"):
+            continue
+        where = f"work {w['id']}"
         o = {
-            "id": w["id"], "date": w["date"], "year": w["year"], "category": w["category"],
-            "access": w["access"], "featured": bool(w.get("featured")),
-            "status": pick(st["label"], lang, f"status {w['status']}"), "live": bool(st.get("live")),
+            "id": w["id"], "year": w["year"], "category": cats.get(w["category"], ""), "access": UI[lang]["access"].get(w["access"], ""),
+            "status": statuses.get(w["status"], w["status"]), "origin": UI[lang]["origin"][w["origin"]],
             "title": pick(w["title"], lang, where + " title"),
             "summary": pick(w["summary"], lang, where + " summary"),
             "role": pick(w["role"], lang, where + " role"),
-            "growth": pick(w["growth"], lang, where + " growth"),
             "highlights": pick(w["highlights"], lang, where + " highlights"),
-            "stack": stack,
+            # tech names are usually the same in both languages: an empty English list reuses the Chinese one
+            "stack": w["stack"].get(lang) or w["stack"]["zh"],
             "cover": w["cover"],
-            "links": [{"label": pick(l["label"], lang, where + " link"), "href": l["href"]} for l in w["links"]],
+            "links": [link_view(link, lang, where) for link in w["links"]],
         }
         note = pick(w.get("note") or {}, lang, where + " note")
         if note:
@@ -209,141 +450,221 @@ def data_js(site, works, lang, articles=()):
         if page:
             o["page"] = ("en/" if lang == "en" else "") + page
         out_works.append(o)
-    g = site["growth_page"]
-    data = {
-        "site": {k: site["settings"].get(k, "") for k in ("email", "github", "goatcounter")},
-        "categories": {"all": UI[lang]["all"], **{c["key"]: pick(c["label"], lang, f"category {c['key']}") for c in site["categories"]}},
-        "works": out_works,
-        "eras": {e["year"]: {"title": pick(e["title"], lang, f"era {e['year']}"), "text": pick(e["text"], lang, f"era {e['year']}")} for e in g["eras"]},
-        "milestones": [{"date": m["date"], "title": pick(m["title"], lang, "milestone"), "text": pick(m["text"], lang, "milestone"), "icon": "brand"} for m in g["milestones"]],
-    }
-    body = json.dumps(data, ensure_ascii=False, indent=1)
+    data = {"site": {k: site["settings"].get(k, "") for k in ("email", "goatcounter")}, "works": out_works}
     return ("/* 此檔由 tools/build_site.py 從 content/works.json 與 content/site.json 產生，請勿直接修改。\n"
             "   Generated from content/*.json by tools/build_site.py; do not edit. */\n"
-            "window.HS_DATA = " + body + ";\n")
+            "window.HS_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 
 
-def game_cards(site, works, lang, articles=()):
-    """The works in the "game" category, for the games section at the top of the home page."""
-    statuses = {s["key"]: s for s in site["statuses"]}
-    out = []
-    for w in works:
-        if w.get("hidden") or w.get("category") != "game":
-            continue
-        st = statuses.get(w["status"], {"label": {"zh": w["status"], "en": w["status"]}, "live": False})
-        out.append({
-            "id": w["id"], "cover": w["cover"], "live": bool(st.get("live")),
-            "status": pick(st["label"], lang), "title": pick(w["title"], lang), "summary": pick(w["summary"], lang),
-            "links": [{"label": pick(l["label"], lang), "href": l["href"]} for l in w["links"]],
-            "page": page_of(w["id"], articles, lang),
-        })
+# ---------------------------------------------------------------- schema.org
+
+def organization(site, lang):
+    s = site["settings"]
+    return {"@type": "Organization", "@id": BASE + "#studio", "name": "HACHIMAN STUDIO", "alternateName": "八萬工作室", "url": BASE,
+            "logo": BASE + "assets/img/brand/logo-512.png", "foundingDate": "2026-11",
+            "founder": {"@type": "Person", "name": UI[lang]["person"]},
+            "sameAs": [s[k] for k in ("github", "threads", "discord", "itch") if s.get(k)]}
+
+
+def page_ld(site, lang, url, meta):
+    return {"@context": "https://schema.org", "@graph": [
+        organization(site, lang),
+        {"@type": "WebPage", "url": url, "name": strip_tags(pick(meta["title"], lang)), "description": strip_tags(pick(meta["description"], lang)),
+         "inLanguage": "en" if lang == "en" else "zh-Hant", "publisher": {"@id": BASE + "#studio"}}]}
+
+
+def game_ld(site, g, lang, url):
+    d = {"@context": "https://schema.org", "@type": "VideoGame", "name": g["title"], "url": url, "description": strip_tags(g["description"]),
+         "image": BASE + g["og_image"], "genre": g["genre"], "gamePlatform": g["platforms"], "applicationCategory": "Game",
+         "playMode": "https://schema.org/" + ("SinglePlayer" if g["mode"] == "single" else "MultiPlayer"),
+         "author": organization(site, lang)}
+    if g["play"]:
+        d["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "TWD", "url": g["play"][0]["href"]}
+    return d
+
+
+def article_ld(site, art, lang, ui, url):
+    return {"@context": "https://schema.org", "@type": "Article", "headline": strip_tags(pick(art["title"], lang)), "url": url,
+            "description": strip_tags(pick(art["description"], lang)), "image": BASE + art["og_image"], "dateModified": art["updated"],
+            "author": {"@type": "Person", "name": ui["person"]}, "publisher": organization(site, lang), "inLanguage": "en" if lang == "en" else "zh-Hant"}
+
+
+# ---------------------------------------------------------------- pages
+
+def environment():
+    return Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
+                       keep_trailing_newline=True, trim_blocks=True, lstrip_blocks=True)
+
+
+def render_pages(site, works, games, news, articles, versions, adsense):
+    """Render every page. Returns {file: html}; nothing is written yet."""
+    env = environment()
+    by_id = {w["id"]: w for w in works}
+    out = {}
+    for lang in ("zh", "en"):
+        ui = UI[lang]
+        news_l = news_views(news, games, lang)
+        games_l = game_views(games, news_l, lang)
+        works_l = work_views(site, works, articles, lang)
+        arts = [a for a in articles if lang in a["langs"]]
+        stories = [{"id": a["id"], "path": a["path"], "cover": a["cover"], "name": pick(a["name"], lang), "lead": pick(a["card"], lang)} for a in arts]
+        jobs = [(name, template, section, site["pages"][key], None, None) for name, template, section, key in PAGES]
+        jobs += [(g["path"], "game.html", "games", None, g, None) for g in games_l]
+        jobs += [(a["path"], "article.html", "works", None, None, a) for a in arts]
+        if lang == "zh":
+            jobs.append(("404.html", "404.html", "", site["pages"]["notfound"], None, None))
+        for name, template, section, meta, game, art in jobs:
+            # r: back to the site root (assets, demos); p: back to this language's root (other pages)
+            p = "../" * name.count("/")
+            r = p + ("../" if lang == "en" else "")
+            if name == "404.html":  # GitHub Pages shows it at any address, so it links from the root
+                p = r = "/"
+            path = name[:-len("index.html")] if name.endswith("index.html") else name
+            both = art is None or len(art["langs"]) == 2
+            url = BASE + ("en/" if lang == "en" else "") + path
+            if game:
+                meta = {"title": f"{game['title']}{'｜' if lang == 'zh' else ' | '}{ui['studio']}", "description": game["description"]}
+                og = {"title": game["title"], "description": game["description"], "image": game["og_image"], "type": "website"}
+                ld = game_ld(site, game, lang, url)
+            elif art:
+                meta = {"title": f"{pick(art['title'], lang)}{'｜' if lang == 'zh' else ' | '}{ui['studio']}", "description": pick(art["description"], lang)}
+                og = {"title": strip_tags(pick(art["title"], lang)), "description": strip_tags(meta["description"]), "image": art["og_image"], "type": "article"}
+                ld = article_ld(site, art, lang, ui, url)
+            else:
+                og = {"title": strip_tags(pick(meta["title"], lang)), "description": strip_tags(pick(meta["description"], lang)), "image": OG_IMAGE[lang], "type": "website"}
+                ld = page_ld(site, lang, url, meta)
+            ctx = {
+                "lang": lang, "r": r, "p": p, "ui": ui, "site": site, "c": site, "settings": site["settings"], "base": BASE,
+                "path": path, "url": url, "section": section, "both_langs": both, "meta": meta, "og": og,
+                "games": games_l, "spans": wall_spans(len(games_l)), "news": news_l, "works": works_l, "game": game, "article": art,
+                "work": by_id.get(art["work"]) if art else None,
+                # on a stand-alone page the list starts after that page, so each page points to different ones
+                "stories": stories, "adsense": adsense,
+                "data_js": "assets/js/works.en.js" if lang == "en" else "assets/js/works.js",
+                # page content may hold inline HTML (<strong>, <em>, <br>, <a>); it is written by the site owner
+                "t": lambda v, _l=lang: Markup(pick(v, _l) or ""),
+                "attr": lambda v, _l=lang: strip_tags(pick(v, _l)),
+                "asset": lambda a, _r=r: _r + a + "?v=" + versions[a],
+                "local": lambda href, _r=r: href if re.match(r"([a-z]+:|/|#)", href) else _r + href,
+                "ld_json": Markup(json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")),
+                "months": by_month(news_l, lang) if name == "news/index.html" else [],
+                "timeline": timeline_views(site, works_l, games_l, lang) if name == "growth.html" else [],
+                "stage_counts": {k: sum(1 for g in games_l if g["stage"] == k) for k in STAGES},
+                "mode_counts": {k: sum(1 for g in games_l if g["mode"] == k) for k in MODES},
+                "categories": [(c["key"], pick(c["label"], lang), sum(1 for w in works_l if w["category"] == c["key"])) for c in site["categories"]],
+                "body": "", "toc": [],
+            }
+            if game or art:
+                src = ROOT / ("content/games" if game else "content/articles") / f"{game['id'] if game else art['id']}.{lang}.html"
+                if src.exists():
+                    text = '{% from "macros.html" import fig with context %}' + src.read_text(encoding="utf-8")
+                    ctx["body"] = Markup(env.from_string(text).render(**ctx))
+                else:
+                    ctx["body"] = Markup("<p>{}</p>").format(game["description"])
+                ctx["toc"] = [(i, Markup(label)) for i, label in re.findall(r'<h2 id="([\w-]+)">(.*?)</h2>', ctx["body"])]
+            out[("en/" if lang == "en" else "") + name] = env.get_template(template).render(**ctx)
     return out
 
 
-def write_sitemap(articles):
-    """sitemap.xml: the fixed pages in both languages, then the stand-alone pages with their date."""
-    rows = [(("" if n == "index.html" else n), None) for n in PAGES]
+def write_sitemap(games, news, articles):
+    """sitemap.xml: every page in both languages, with a date where one is known."""
+    newest = news[0]["date"] if news else None
+    last = {}
+    for n in news:
+        last.setdefault(n.get("game"), n["date"])
+    rows = [(n[:-len("index.html")] if n.endswith("index.html") else n, newest if s in ("home", "news", "games") else None) for n, _, s, _ in PAGES]
+    rows += [(f"games/{g['id']}.html", last.get(g["id"])) for g in games]
     urls = [(BASE + x + p, d) for x in ("", "en/") for p, d in rows]
     urls += [(BASE + ("en/" if x == "en" else "") + a["path"], a["updated"]) for a in articles for x in a["langs"]]
     body = "".join(f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
-    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
-                                      encoding="utf-8", newline="\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
 
 def write_ads_txt(site):
     """ads.txt for AdSense: written when settings.adsense is a publisher ID, removed when it is not.
     Returns the publisher ID that was written, or ""."""
     pub = (site["settings"].get("adsense") or "").strip()
-    dest = ROOT / "ads.txt"
     if re.fullmatch(r"ca-pub-\d{16}", pub):
-        dest.write_text(f"google.com, {pub[3:]}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8", newline="\n")
+        write("ads.txt", f"google.com, {pub[3:]}, DIRECT, f08c47fec0942fa0\n")
         return pub
     if pub:
         WARNINGS.append(f"settings.adsense is not a publisher ID (ca-pub- and 16 digits), ads.txt not written: {pub}")
-    if dest.exists():
-        dest.unlink()
+    if (ROOT / "ads.txt").exists():
+        (ROOT / "ads.txt").unlink()
     return ""
 
 
-def render_pages(site, works, versions, adsense, articles=()):
-    icons = json.loads((ROOT / "templates" / "icons.json").read_text(encoding="utf-8"))
-    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
-                      undefined=StrictUndefined, keep_trailing_newline=True)
-    meta_key = {"index.html": "index", "works.html": "works", "growth.html": "growth", "privacy.html": "privacy"}
-    by_id = {w["id"]: w for w in works}
-    for lang in ("zh", "en"):
-        ui = UI[lang]
-        games = game_cards(site, works, lang, articles)
-        mine = [a for a in articles if lang in a["langs"]]
-        for name in PAGES + [a["path"] for a in mine]:
-            art = next((a for a in mine if a["path"] == name), None)
-            # r: back to the site root (assets, demos); p: back to this language's root (other pages)
-            p = "../" * name.count("/")
-            r = p + ("../" if lang == "en" else "")
-            ctx = {
-                "lang": lang, "r": r, "p": p, "ui": ui, "site": site, "c": site, "base": BASE,
-                "path": "" if name == "index.html" else name,
-                "home": "" if name == "index.html" else (p or "./"),
-                "both_langs": art is None or len(art["langs"]) == 2,
-                "article": art,
-                "work": by_id.get(art["work"]) if art else None,
-                # on a stand-alone page the list starts after that page, so each page points to different ones
-                "stories": [{"id": a["id"], "path": p + a["path"], "cover": a["cover"], "name": pick(a["name"], lang), "lead": pick(a["card"], lang)}
-                            for a in (mine[mine.index(art) + 1:] + mine[:mine.index(art)] if art else mine)],
-                "meta": {"title": {lang: f"{pick(art['title'], lang)} - {ui['studio']}"}, "description": art["description"]} if art else site["pages"][meta_key[name]],
-                "games": games, "adsense": adsense,
-                "data_js": "assets/js/works.en.js" if lang == "en" else "assets/js/works.js",
-                # page content may hold inline HTML (<strong>, <em>, <br>, <a>); it is written by the site owner
-                "t": lambda v, _l=lang: Markup(pick(v, _l) or ""),
-                "attr": lambda v, _l=lang: strip_tags(pick(v, _l)),
-                "icon": lambda k: Markup(icons.get(k, icons["star"])),
-                "asset": lambda a, _r=r: _r + a + "?v=" + versions[a],
-                "ld_json": Markup(json.dumps({
-                    "@context": "https://schema.org", "@type": "Person", "name": ui["person"], "alternateName": ui["studio"],
-                    "url": BASE, "image": BASE + "assets/img/brand/logo-icon.webp", "sameAs": [site["settings"]["github"]],
-                }, ensure_ascii=False, separators=(",", ":"))),
-            }
-            if art:
-                src = (ROOT / "content/articles" / f"{art['id']}.{lang}.html").read_text(encoding="utf-8")
-                src = '{% from "macros.html" import fig with context %}' + src
-                ctx["body"] = Markup(env.from_string(src).render(**ctx))
-                ctx["toc"] = re.findall(r'<h2 id="([\w-]+)">(.*?)</h2>', ctx["body"])
-                ctx["ld_json"] = Markup(json.dumps(article_ld(art, ctx["work"], lang, ui), ensure_ascii=False, separators=(",", ":")))
-            out = env.get_template("article.html" if art else name).render(**ctx)
-            # in templates every page-level text is checked once for English fallbacks
-            dest = ROOT / ("en/" + name if lang == "en" else name)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(out, encoding="utf-8")
+def write(name, text):
+    dest = ROOT / name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text, encoding="utf-8", newline="\n")
 
 
-def article_ld(art, work, lang, ui):
-    """schema.org data for a stand-alone page: a game is a VideoGame, the others are articles about a work."""
-    url = BASE + ("en/" if lang == "en" else "") + art["path"]
-    me = {"@type": "Person", "name": ui["person"], "url": BASE}
-    d = {"@context": "https://schema.org", "name": strip_tags(pick(art["name"], lang)), "url": url,
-         "description": strip_tags(pick(art["description"], lang)), "image": BASE + art["og_image"]}
-    if work and work.get("category") == "game":
-        d.update({"@type": "VideoGame", "author": me, "applicationCategory": "Game", "operatingSystem": "Web, Windows, Android",
-                  "inLanguage": ["zh-Hant", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}})
-    else:
-        d.update({"@type": "Article", "headline": strip_tags(pick(art["title"], lang)), "author": me, "dateModified": art["updated"],
-                  "inLanguage": "en" if lang == "en" else "zh-Hant"})
-    return d
+# ---------------------------------------------------------------- checks
+
+class Links(HTMLParser):
+    """Collects what a page links to, and the ids it offers."""
+    def __init__(self):
+        super().__init__()
+        self.refs, self.ids, self.noalt = [], set(), []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        for k in ("href", "src"):
+            if a.get(k):
+                self.refs.append(a[k])
+        if tag == "img" and "alt" not in a:
+            self.noalt.append(a.get("src"))
 
 
-def check_site(site):
-    """Walk site.json once in English so missing translations are reported with their place."""
-    def walk(v, path):
-        if isinstance(v, dict) and "zh" in v and "en" in v:
-            pick(v, "en", path)
-        elif isinstance(v, dict):
-            for k, x in v.items():
-                walk(x, f"{path}.{k}" if path else k)
-        elif isinstance(v, list):
-            for i, x in enumerate(v):
-                walk(x, f"{path}[{i}]")
-    walk(site, "")
+def check_pages(pages):
+    """Every link between pages, every picture and every #anchor must exist."""
+    seen = {}
+    for name, text in pages.items():
+        seen[name] = Links()
+        seen[name].feed(text)
+    errors = []
+    for name, found in seen.items():
+        errors += [f"{name}: picture without alt: {x}" for x in found.noalt]
+        for ref in found.refs:
+            if re.match(r"([a-z]+:|//)", ref):
+                continue
+            target, _, anchor = ref.partition("#")
+            target = unquote(target.split("?")[0])
+            full = (Path("/") / Path(name).parent / target).as_posix() if target else "/" + name
+            parts = []
+            for part in full.split("/"):
+                if part == "..":
+                    if parts:
+                        parts.pop()
+                elif part not in ("", "."):
+                    parts.append(part)
+            file = "/".join(parts)
+            if target.endswith("/") or target in (".", "./", "..") or not file:
+                file = (file + "/" if file else "") + "index.html"
+            if file not in pages and not (ROOT / file).is_file():
+                errors.append(f"{name}: broken link: {ref}")
+            elif anchor and file in seen and anchor not in seen[file].ids and not anchor.startswith("work-"):
+                errors.append(f"{name}: no #{anchor} in {file}")
+    return errors
+
+
+def check_examples(site, works, games):
+    """The examples of each service must be works or games that are shown on the site."""
+    known = {w["id"] for w in works if not w.get("hidden")} | {g["id"] for g in games}
+    return [f"site.json: services: {s['id']}: no such work or game: {x}" for s in site["services"]["items"] for x in s["examples"] if x not in known]
+
+
+def check_pictures(games, works, articles):
+    missing = []
+    for where, src in ([(f"game {g['id']}", s) for g in games for s in [g["cover"], g["og_image"]] + [x[k] for x in g.get("shots", []) for k in ("src", "src_en") if x.get(k)]]
+                       + [(f"work {w['id']}", s) for w in works if not w.get("hidden") for s in [w["cover"]] + (w.get("gallery") or [])]
+                       + [(f"article {a['id']}", s) for a in articles for s in (a["cover"], a["og_image"])]):
+        if not (ROOT / src).is_file():
+            missing.append(f"{where}: no such picture: {src}")
+    return missing
 
 
 def main():
@@ -351,25 +672,39 @@ def main():
     ids = [w["id"] for w in works]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
-        sys.exit("duplicate work id: " + ", ".join(sorted(dup)))
+        fail("duplicate work id: " + ", ".join(sorted(dup)))
+    for w in works:
+        if w.get("origin") not in ORIGINS:
+            fail(f"works.json: {w['id']}: origin must be one of {', '.join(ORIGINS)}")
+    games = load_games()
+    motion = load_motion(games)
+    for g in games:
+        g["motion"] = motion.get(g["id"], "")
+    news = load_news(games)
     articles = load_articles()
-    (ROOT / "assets/js/works.js").write_text(data_js(site, works, "zh", articles), encoding="utf-8")
-    (ROOT / "assets/js/works.en.js").write_text(data_js(site, works, "en", articles), encoding="utf-8")
-    check_site(site)
+    errors = check_examples(site, works, games) + check_pictures(games, works, articles)
+    if errors:
+        fail("\n  ".join(["the content does not add up"] + errors))
+    write("assets/js/works.js", data_js(site, works, "zh", articles))
+    write("assets/js/works.en.js", data_js(site, works, "en", articles))
     versions = asset_versions()
     adsense = write_ads_txt(site)
-    render_pages(site, works, versions, adsense, articles)
-    write_sitemap(articles)
-    p = ROOT / "404.html"
-    p.write_text(stamp(p.read_text(encoding="utf-8"), versions), encoding="utf-8")
-    seen = set()
-    for w in WARNINGS:
-        if w not in seen:
-            seen.add(w)
-            print("warning:", w)
+    pages = render_pages(site, works, games, news, articles, versions, adsense)
+    errors = check_pages(pages)
+    if errors:
+        fail("\n  ".join(["the pages were not written"] + errors))
+    for name, text in pages.items():
+        write(name, text)
+    # games/ holds nothing but built pages: the page of a game that was renamed, hidden or removed must not stay online
+    for old in [f for d in ("games", "en/games") for f in (ROOT / d).glob("*.html")]:
+        if old.relative_to(ROOT).as_posix() not in pages:
+            old.unlink()
+            print("removed old page:", old.relative_to(ROOT).as_posix())
+    write_sitemap(games, news, articles)
+    for w in dict.fromkeys(WARNINGS):
+        print("warning:", w)
+    print(f"{len(pages)} pages, {len(games)} games, {len(news)} news entries, {sum(1 for w in works if not w.get('hidden'))} works")
     print("asset versions:", ", ".join(f"{Path(a).name}={v}" for a, v in versions.items()))
-    print("wrote", ", ".join(PAGES), "and en/" + ", en/".join(PAGES) + (", ads.txt" if adsense else "") + ", sitemap.xml")
-    print("stand-alone pages:", ", ".join(f"{a['path']} ({'/'.join(a['langs'])})" for a in articles) or "none")
 
 
 if __name__ == "__main__":

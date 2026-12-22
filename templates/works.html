@@ -1,39 +1,48 @@
 {% extends "base.html" %}
+{#- 作品案例。卡片是伺服器端產生的；有獨立頁面的作品直接連過去，其餘的由 site.js 開啟說明視窗（#work-<id>）。 #}
 {% block main %}
-    <section class="page-hero">
+    <header class="page-head">
       <div class="wrap">
-        <div>
-          <span class="eyebrow"><svg><use href="#paw"/></svg>Portfolio</span>
-          <h1>{{ t(c.works_page.heading) }}</h1>
-          <p>{{ t(c.works_page.intro) }}</p>
+        <h1>{{ t(c.works_page.heading) }}</h1>
+        <p>{{ t(c.works_page.intro) }}</p>
+      </div>
+    </header>
+    <section class="tight">
+      <div class="wrap" data-filterable>
+        <div class="filters js-only" role="group" aria-label="{{ ui.filter_aria }}">
+          <fieldset>
+            <legend>{{ ui.filter_cat }}</legend>
+            <button type="button" class="chip" data-key="category" data-value="" aria-pressed="true">{{ ui.all }} <small>{{ works|length }}</small></button>
+{% for key, label, n in categories if n %}
+            <button type="button" class="chip" data-key="category" data-value="{{ key }}" aria-pressed="false">{{ label }} <small>{{ n }}</small></button>
+{% endfor %}
+          </fieldset>
+          <fieldset>
+            <legend>{{ ui.filter_avail }}</legend>
+            <button type="button" class="chip" data-key="access" data-value="" aria-pressed="true">{{ ui.all }}</button>
+{% for k in ['live', 'demo', 'none'] if works|selectattr('access', 'equalto', k)|list %}
+            <button type="button" class="chip" data-key="access" data-value="{{ k }}" aria-pressed="false">{{ ui.access[k] }} <small>{{ works|selectattr('access', 'equalto', k)|list|length }}</small></button>
+{% endfor %}
+          </fieldset>
         </div>
-        <img src="{{ r }}assets/img/brand/hachiman-pounce.webp" alt="" width="273" height="159">
-      </div>
-    </section>
-    {%- if stories %}
-    <section style="padding:56px 0 0" aria-labelledby="stories-title">
-      <div class="wrap">
-        <h2 id="stories-title" class="stories-title">{{ ui.stories }}</h2>
-        <ul class="stories">
-          {%- for a in stories %}
-          <li><a href="{{ a.path }}"><img src="{{ r }}{{ a.cover }}" alt="" loading="lazy" width="800" height="500"><span><strong>{{ a.name }}</strong><span>{{ a.lead }}</span></span></a></li>
-          {%- endfor %}
+        <ul class="works">
+{% for w in works %}
+          <li id="work-{{ w.id }}" data-category="{{ w.category }}" data-access="{{ w.access }}">
+            <a href="{{ w.page or ('#work-' ~ w.id) }}"{% if not w.page %} data-work="{{ w.id }}"{% endif %}>
+              <img src="{{ r }}{{ w.cover }}" alt="" width="1280" height="800"{% if loop.index > 3 %} loading="lazy"{% endif %}>
+              <h2>{{ w.title }}</h2>
+              <p>{{ w.summary }}</p>
+              <span class="work-meta">{{ w.category_label }}{{ ui.sep }}{{ w.year }}{{ ui.sep }}{{ w.origin_label }}</span>
+              <span class="work-access">{{ w.access_label }}{% if w.source %}{{ ui.sep }}{{ ui.source }}{% endif %}</span>
+            </a>
+          </li>
+{% endfor %}
         </ul>
+        <p class="empty" data-empty hidden>{{ ui.works_empty }}</p>
+        <p class="note">{{ t(c.works_page.footnote) }}</p>
       </div>
     </section>
-    {%- endif %}
-    <section style="padding-top:56px">
-      <div class="wrap">
-        <ul class="legend" aria-label="{{ ui.legend_aria }}">
-          {%- for k, label, text in ui.legend_long %}
-          <li><span class="av av-{{ k }}">{{ label }}</span><br>{{ text|safe }}</li>
-          {%- endfor %}
-        </ul>
-        <div class="filter-row"><span class="label">{{ ui.filter_avail }}</span><div class="filters" data-avail-filters role="group" aria-label="{{ ui.filter_avail_aria }}"></div></div>
-        <div class="filter-row"><span class="label">{{ ui.filter_cat }}</span><div class="filters" data-filters role="group" aria-label="{{ ui.filter_cat_aria }}"></div></div>
-        <ul class="works" data-works="all"></ul>
-        <p class="works-empty" data-works-empty hidden>{{ ui.empty }}</p>
-        <p class="muted" style="margin-top:32px;font-size:14px;color:var(--muted)">{{ t(c.works_page.footnote) }}</p>
-      </div>
-    </section>
+{% endblock %}
+{% block after %}
+  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="{{ ui.close_aria }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div></dialog>
 {% endblock %}

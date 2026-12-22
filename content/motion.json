@@ -1,0 +1,231 @@
+{
+  "guild": {
+    "cover": "512432c46112",
+    "map": "assets/img/motion/guild.webp",
+    "reach": 9.0,
+    "pace": 1.4,
+    "glow": 0.26,
+    "fire": 5.0,
+    "bits": {
+      "src": "assets/img/motion/guild-bits.webp",
+      "n": 16,
+      "from": [
+        0.515,
+        0.3,
+        0.575,
+        0.42
+      ],
+      "way": [
+        0.004,
+        -0.045,
+        0.016,
+        0.006
+      ],
+      "look": [
+        4,
+        8,
+        2.5,
+        4.5
+      ],
+      "show": 0.9,
+      "light": 1
+    }
+  },
+  "hachiman-farm": {
+    "cover": "9d61d219ddea",
+    "map": "assets/img/motion/hachiman-farm.webp",
+    "reach": 9.0,
+    "pace": 1.7,
+    "glow": 0.16,
+    "bits": {
+      "src": "assets/img/motion/hachiman-farm-bits.webp",
+      "n": 20,
+      "from": [
+        0.1,
+        -0.1,
+        1.3,
+        0.6
+      ],
+      "way": [
+        -0.052,
+        0.058,
+        0.02,
+        0.012
+      ],
+      "look": [
+        9,
+        15,
+        11,
+        30
+      ],
+      "show": 1
+    }
+  },
+  "haungeon-quest": {
+    "cover": "9705483104b8",
+    "map": "assets/img/motion/haungeon-quest.webp",
+    "reach": 9.0,
+    "pace": 1.5,
+    "glow": 0.42,
+    "bits": {
+      "src": "assets/img/motion/haungeon-quest-bits.webp",
+      "n": 34,
+      "from": [
+        0,
+        0.35,
+        1,
+        1.05
+      ],
+      "way": [
+        0.004,
+        -0.05,
+        0.012,
+        0.01
+      ],
+      "look": [
+        6,
+        11,
+        5,
+        17
+      ],
+      "show": 0.9,
+      "light": 1
+    }
+  },
+  "havalon": {
+    "cover": "60a1e57425c3",
+    "map": "assets/img/motion/havalon.webp",
+    "reach": 9.0,
+    "pace": 1.35,
+    "glow": 0.3,
+    "fire": 4.5,
+    "bits": {
+      "src": "assets/img/motion/havalon-bits.webp",
+      "n": 30,
+      "from": [
+        0,
+        0.2,
+        1,
+        1.0
+      ],
+      "way": [
+        0.003,
+        -0.026,
+        0.014,
+        0.012
+      ],
+      "look": [
+        8,
+        14,
+        4,
+        13
+      ],
+      "show": 0.75,
+      "light": 1
+    }
+  },
+  "jianghu": {
+    "cover": "ac67546e1979",
+    "map": "assets/img/motion/jianghu.webp",
+    "reach": 9.0,
+    "pace": 1.55,
+    "glow": 0.24,
+    "fog": [
+      150,
+      168,
+      188,
+      0.62
+    ],
+    "bits": {
+      "src": "assets/img/motion/jianghu-bits.webp",
+      "n": 15,
+      "from": [
+        0.35,
+        -0.12,
+        1.25,
+        0.55
+      ],
+      "way": [
+        -0.05,
+        0.052,
+        0.018,
+        0.012
+      ],
+      "look": [
+        9,
+        15,
+        11,
+        40
+      ],
+      "show": 0.95
+    }
+  },
+  "space": {
+    "cover": "955746c25991",
+    "map": "assets/img/motion/space.webp",
+    "reach": 9.0,
+    "pace": 1.5,
+    "glow": 0.34,
+    "bits": {
+      "src": "assets/img/motion/space-bits.webp",
+      "n": 30,
+      "from": [
+        0.42,
+        0.25,
+        1,
+        0.95
+      ],
+      "way": [
+        0.0,
+        -0.034,
+        0.012,
+        0.01
+      ],
+      "look": [
+        6,
+        11,
+        4,
+        12
+      ],
+      "show": 0.85,
+      "light": 1
+    }
+  },
+  "valley": {
+    "cover": "4648273cb9e5",
+    "map": "assets/img/motion/valley.webp",
+    "reach": 10.0,
+    "pace": 2.0,
+    "glow": 0.14,
+    "fire": -3.0,
+    "fog": [
+      232,
+      239,
+      246,
+      0.55
+    ],
+    "bits": {
+      "src": "assets/img/motion/valley-bits.webp",
+      "n": 14,
+      "from": [
+        -0.3,
+        0.1,
+        0.8,
+        0.95
+      ],
+      "way": [
+        0.075,
+        0.012,
+        0.014,
+        0.022
+      ],
+      "look": [
+        9,
+        14,
+        9,
+        24
+      ],
+      "show": 1
+    }
+  }
+}

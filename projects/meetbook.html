@@ -3,76 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MeetBook：部門 60 人的會議室預約 - HACHIMAN STUDIO 八萬工作室</title>
+  <title>MeetBook：部門 60 人的會議室預約｜HACHIMAN STUDIO 八萬工作室</title>
   <meta name="description" content="MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。">
   <link rel="canonical" href="https://hachimanstudio.com/projects/meetbook.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://hachimanstudio.com/projects/meetbook.html">
   <link rel="alternate" hreflang="en" href="https://hachimanstudio.com/en/projects/meetbook.html">
-  <meta name="theme-color" content="#C86A2D">
-  <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
-  <link rel="apple-touch-icon" href="../assets/img/brand/logo-icon.webp">
+  <link rel="alternate" hreflang="x-default" href="https://hachimanstudio.com/projects/meetbook.html">
+  <meta name="theme-color" content="#F6E7D6">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/brand/icon-180.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="HACHIMAN STUDIO 八萬工作室">
   <meta property="og:title" content="MeetBook：部門 60 人的會議室預約">
   <meta property="og:description" content="MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。">
   <meta property="og:url" content="https://hachimanstudio.com/projects/meetbook.html">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/meetbook-shot.webp">
+  <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=8f1bf2bf">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","name":"MeetBook 會議室預約系統","url":"https://hachimanstudio.com/projects/meetbook.html","description":"MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。","image":"https://hachimanstudio.com/assets/img/works/meetbook-shot.webp","@type":"Article","headline":"MeetBook：部門 60 人的會議室預約","author":{"@type":"Person","name":"八萬爸","url":"https://hachimanstudio.com/"},"dateModified":"2026-12-17","inLanguage":"zh-Hant"}
-  </script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3a0dac60">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeetBook：部門 60 人的會議室預約","url":"https://hachimanstudio.com/projects/meetbook.html","description":"MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。","image":"https://hachimanstudio.com/assets/img/works/meetbook-shot.webp","dateModified":"2026-12-17","author":{"@type":"Person","name":"八萬爸"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"zh-Hant"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.3"/><circle cx="6.3" cy="10.3" r="2.1"/><circle cx="10" cy="6.6" r="2.2"/><circle cx="14.2" cy="6.6" r="2.2"/><circle cx="17.8" cy="10.3" r="2.1"/></symbol>
-  </svg>
-
   <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="../" aria-label="HACHIMAN STUDIO 首頁">
-        <img src="../assets/img/brand/logo-icon.webp" alt="" width="44" height="44">
-        <span class="brand-text"><strong>HACHIMAN</strong><span>八萬工作室</span></span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/img/brand/lockup.webp" alt="八萬工作室首頁" width="141" height="48"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>選單</span>
       </button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="../#games">遊戲</a></li>
-        <li><a href="../#about">關於</a></li>
-        <li><a href="../#consult">概念諮詢</a></li>
-        <li><a href="../works.html">作品集</a></li>
-        <li><a href="../growth.html">成長時間線</a></li>
-        <li><a class="lang-switch" href="../en/projects/meetbook.html" lang="en" hreflang="en">EN</a></li>
-        <li><a class="btn btn-primary btn-sm" href="../#contact">來信聊聊</a></li>
-      </ul>
+      <nav class="nav" id="nav" aria-label="主要選單">
+        <ul>
+          <li><a href="../games/">遊戲</a></li>
+          <li><a href="../news/">最新消息</a></li>
+          <li><a href="../services.html">接案服務</a></li>
+          <li><a href="../works.html" aria-current="page">作品案例</a></li>
+          <li><a href="../about.html">關於</a></li>
+          <li><a class="lang" href="../en/projects/meetbook.html" lang="en" hreflang="en">EN</a></li>
+          <li><a class="btn btn-line btn-sm" href="../contact.html">聯絡</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-
     <article>
-      <header class="page-hero article-hero">
+      <header class="page-head">
         <div class="wrap">
-          <div>
-            <nav class="crumbs" aria-label="目前位置"><a href="../works.html">作品集</a>
-              <span aria-hidden="true">›</span> <span>MeetBook 會議室預約系統</span>
-            </nav>
-            <h1><span>MeetBook：</span><span>部門 60 人的會議室預約</span></h1>
-            <p>網頁、LINE、AI 助理三個入口都能訂會議室，背後共用同一套衝突檢查。這一頁寫它怎麼避免重複預約，以及從 2025 年用到現在改了哪些地方。</p>
-            <div class="article-actions">
-              <a class="btn btn-primary" href="../demos/meetbook/" target="_blank" rel="noopener">線上示範 ↗</a>
-              <a class="btn btn-ghost" href="https://github.com/duicn187532/MeetBook" target="_blank" rel="noopener">原始碼 ↗</a>
-            </div>
+          <nav class="crumbs" aria-label="目前位置"><a href="../works.html">作品案例</a><span aria-hidden="true">/</span><span aria-current="page">MeetBook 會議室預約系統</span></nav>
+          <h1><span>MeetBook：</span><span>部門 60 人的會議室預約</span></h1>
+          <p>網頁、LINE、AI 助理三個入口都能訂會議室，背後共用同一套衝突檢查。這一頁寫它怎麼避免重複預約，以及從 2025 年用到現在改了哪些地方。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="../demos/meetbook/" target="_blank" rel="noopener">線上示範<span class="sr">（另開分頁）</span></a>
+            <a class="btn btn-line" href="https://github.com/duicn187532/MeetBook" target="_blank" rel="noopener">原始碼<span class="sr">（另開分頁）</span></a>
           </div>
         </div>
       </header>
       <div class="wrap article-grid">
-        <div class="prose article-body">
+        <div class="prose">
 <p>會議室預約看起來很簡單，誰先填誰就先用。實際用起來，麻煩多半出在「同時」：兩個人同時按下預約、一場會議要同時用兩間，或是有人用網頁訂、有人用 LINE 訂。MeetBook 把這些情況都交給同一套規則處理。</p>
 <figure><img src="../assets/img/works/meetbook-shot.webp" alt="MeetBook 的 LIVE 頁面，列出三間會議室當天可預約的時段" loading="lazy" width="1280" height="800"><figcaption>LIVE 頁：打開就知道今天哪一間、幾點有空。畫面是虛構資料的示範版。</figcaption></figure>
 
@@ -112,53 +103,96 @@
 <p>正式系統只給內部使用，所以另外做了<a href="../demos/meetbook/" target="_blank" rel="noopener">線上示範</a>。它用的是原本的前端，資料換成虛構的，可以隨意預約和取消，不會儲存，也不會連到正式環境。</p>
 
         </div>
-        <aside class="article-side">
-          <section class="side-card">
+        <aside class="side">
+          <section>
             <h2>基本資料</h2>
-            <dl>
-              <dt>狀態</dt><dd>營運中，部門約 60 人使用</dd>
-              <dt>時間</dt><dd>2025 年 2 月起</dd>
-              <dt>我的角色</dt><dd>產品規劃、全端開發、維運</dd>
-              <dt>技術</dt><dd>React 19、Vite、Tailwind、Cloudflare Workers、D1、LINE Messaging API、MCP</dd>
-              <dt>最後更新</dt><dd><time datetime="2026-12-17">2026-12-17</time></dd>
+            <dl class="facts">
+              <div><dt>狀態</dt><dd>營運中，部門約 60 人使用</dd></div>
+              <div><dt>時間</dt><dd>2025 年 2 月起</dd></div>
+              <div><dt>我的角色</dt><dd>產品規劃、全端開發、維運</dd></div>
+              <div><dt>技術</dt><dd>React 19、Vite、Tailwind、Cloudflare Workers、D1、LINE Messaging API、MCP</dd></div>
+              <div><dt>最後更新</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div>
             </dl>
           </section>
-          <nav class="side-card" aria-labelledby="toc-title">
+          <nav aria-labelledby="toc-title">
             <h2 id="toc-title">這一頁</h2>
-            <ul><li><a href="#live">先回答「現在有沒有空」</a></li><li><a href="#conflict">怎麼避免重複預約</a></li><li><a href="#line">在 LINE 裡也能訂</a></li><li><a href="#ai">讓 AI 助理幫忙，但由人確認</a></li><li><a href="#move">搬家：換掉後端，不影響使用</a></li><li><a href="#admin">用資料看會議室夠不夠</a></li><li><a href="#learned">這個專案教我的事</a></li><li><a href="#try">可以試試看</a></li></ul>
+            <ul>
+              <li><a href="#live">先回答「現在有沒有空」</a></li>
+              <li><a href="#conflict">怎麼避免重複預約</a></li>
+              <li><a href="#line">在 LINE 裡也能訂</a></li>
+              <li><a href="#ai">讓 AI 助理幫忙，但由人確認</a></li>
+              <li><a href="#move">搬家：換掉後端，不影響使用</a></li>
+              <li><a href="#admin">用資料看會議室夠不夠</a></li>
+              <li><a href="#learned">這個專案教我的事</a></li>
+              <li><a href="#try">可以試試看</a></li>
+            </ul>
           </nav>
         </aside>
       </div>
     </article>
-    <section class="alt" aria-labelledby="more-title" style="padding-top:56px;padding-bottom:64px">
+    <section class="band" aria-labelledby="more-title">
       <div class="wrap">
-        <h2 id="more-title" class="stories-title">其他作品</h2>
-        <ul class="stories">
-          <li><a href="../projects/automl-workbench.html"><img src="../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="800" height="500"><span><strong>AutoML Workbench</strong><span>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。</span></span></a></li>
-          <li><a href="../projects/tongling.html"><img src="../assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="800" height="500"><span><strong>彤靈談心 TongLing</strong><span>AI 起草、人來決定，每一條需求都查得到出處。</span></span></a></li>
-          <li><a href="../projects/cs-lab.html"><img src="../assets/img/works/cslab-shot-2.webp" alt="" loading="lazy" width="800" height="500"><span><strong>CS LAB 資工互動自學</strong><span>九門資工課，先猜結果、再動手操作模擬器。</span></span></a></li>
+        <header class="head"><h2 id="more-title">其他作品</h2><a class="more" href="../works.html">看全部作品</a></header>
+        <ul class="cases">
+          <li><a href="../projects/automl-workbench.html"><img src="../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。</strong><span>AutoML Workbench</span></a></li>
+          <li><a href="../projects/tongling.html"><img src="../assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI 起草、人來決定，每一條需求都查得到出處。</strong><span>彤靈談心 TongLing</span></a></li>
+          <li><a href="../projects/cs-lab.html"><img src="../assets/img/works/cslab-shot-2.webp" alt="" loading="lazy" width="1280" height="800"><strong>九門資工課，先猜結果、再動手操作模擬器。</strong><span>CS LAB 資工互動自學</span></a></li>
+          <li><a href="../projects/paper-reading-room.html"><img src="../assets/img/works/research-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>同一段論文有三種深度，公式逐個符號拆開。</strong><span>論文精讀室</span></a></li>
         </ul>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <a class="brand" href="../"><img src="../assets/img/brand/logo-icon.webp" alt="" width="44" height="44"><span class="brand-text"><strong>HACHIMAN STUDIO</strong><span>八萬工作室</span></span></a>
-        <nav aria-label="頁尾"><ul><li><a href="../#games">遊戲</a></li><li><a href="../#about">關於</a></li><li><a href="../#consult">概念諮詢</a></li><li><a href="../works.html">作品集</a></li><li><a href="../growth.html">成長時間線</a></li><li><a href="../#contact">聯絡</a></li><li><a data-contact="github" href="https://github.com/duicn187532" target="_blank" rel="noopener">GitHub</a></li><li><a href="../privacy.html">隱私權政策</a></li></ul></nav>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../"><img src="../assets/img/brand/lockup-reverse.webp" alt="八萬工作室首頁" width="165" height="56" loading="lazy"></a>
+          <p>靈感敏捷，作品有溫度。</p>
+        </div>
+        <nav class="footer-cols" aria-label="頁尾">
+          <div>
+            <h2><a href="../games/">遊戲</a></h2>
+            <ul>
+              <li><a href="../games/hachiman-farm.html">八萬牧場</a></li>
+              <li><a href="../games/valley.html">貓遊谷境</a></li>
+              <li><a href="../games/haungeon-quest.html">八萬迷城</a></li>
+              <li><a href="../games/space.html">圓喵方舟：呼嚕號</a></li>
+              <li><a href="../games/havalon.html">喵瓦隆</a></li>
+              <li><a href="../games/guild.html">圓喵公會</a></li>
+              <li><a href="../games/jianghu.html">圓喵江湖</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>工作室</h2>
+            <ul>
+              <li><a href="../news/">最新消息</a></li>
+              <li><a href="../services.html">接案服務</a></li>
+              <li><a href="../works.html">作品案例</a></li>
+              <li><a href="../about.html">關於</a></li>
+              <li><a href="../growth.html">成長時間線</a></li>
+              <li><a href="../contact.html">聯絡</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>追蹤</h2>
+            <ul>
+              <li><a href="https://discord.gg/ePsvGJyeF8" target="_blank" rel="noopener">Discord</a></li>
+              <li><a href="https://www.threads.com/@joe0910" target="_blank" rel="noopener">Threads</a></li>
+              <li><a href="https://duicn187532.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+              <li><a href="https://line.me/S/sticker/38831870" target="_blank" rel="noopener">LINE 貼圖</a></li>
+              <li><a href="https://github.com/duicn187532" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div class="copy"><span>© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室・八萬爸. 八萬、歐雷角色與標誌為八萬爸所有。</span><span class="copy-right"><span class="visits" data-visits hidden>累計瀏覽 <strong data-visits-count></strong> 次</span><span>Made with 🐾</span></span></div>
+      <div class="footer-end">
+        <span>© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室。八萬、歐雷的角色與標誌為八萬爸所有。</span>
+        <span class="footer-small"><a href="../privacy.html">隱私權政策</a><span data-visits hidden>累計瀏覽 <strong data-visits-count></strong> 次</span></span>
+      </div>
     </div>
   </footer>
-
-  <dialog class="work-dialog" aria-labelledby="dlg-title">
-    <button class="dlg-close" type="button" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="dlg-content"></div>
-  </dialog>
-
-  <script src="../assets/js/works.js?v=2a76a552"></script>
-  <script src="../assets/js/site.js?v=a317c387"></script>
+  <script src="../assets/js/works.js?v=bfc60e24"></script>
+  <script src="../assets/js/site.js?v=b2b51d02"></script>
 </body>
 </html>
