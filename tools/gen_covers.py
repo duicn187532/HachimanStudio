@@ -110,7 +110,29 @@ def sentiment():
     return frame("sentiment · fastapi", "".join(b))
 
 
-COVERS = {"lottery": lottery, "sentiment": sentiment}
+def news():
+    # News timeline sketch: every headline, outlet and score is invented.
+    b = [text(90, 116, "新聞時間軸", 22, CHAR, 900), text(220, 116, "示意畫面 · 非實際資料", 12, CHAR_L, 400)]
+    b.append(rect(90, 134, 300, 30, "#FBF5EE", 15, f'stroke="{CREAM_D}"') + text(108, 154, "搜尋標題、關鍵字…", 13, CHAR_L, 400))
+    for i, (lab, on) in enumerate([("全部", True), ("產業", False), ("公司", False)]):
+        x = 400 + i * 66
+        b.append(rect(x, 134, 58, 30, CHAR if on else "#FBF5EE", 15) + text(x + 29, 154, lab, 13, WHITE if on else CHAR, 700, "middle"))
+    b.append(rect(105, 188, 3, 252, CREAM_D, 1))
+    rows = [("08-21", "社區市集本週末登場", "電子報 A", "+0.6", SAGE), ("08-19", "咖啡品牌調整門市營業時間", "電子報 B", "-0.2", GINGER_L),
+            ("08-15", "物流中心啟用自動分揀線", "電子報 C", "+0.4", SAGE), ("08-12", "新款吸塵器開賣", "電子報 A", "0.0", CREAM_D)]
+    for i, (d, title, src, score, col) in enumerate(rows):
+        y = 190 + i * 64
+        b.append(f'<circle cx="106" cy="{y + 24}" r="7" fill="{GINGER}"/>')
+        b.append(rect(128, y, 388, 52, "#FBF5EE", 12) + text(144, y + 22, title, 14, CHAR, 900) + text(144, y + 41, d + " · " + src, 11, CHAR_L, 400))
+        b.append(rect(456, y + 14, 46, 24, col, 12) + text(479, y + 31, score, 12, CHAR, 900, "middle"))
+    b.append(rect(536, 188, 180, 252, CHAR, 12) + text(554, 218, "常見關鍵字", 14, WHITE, 900))
+    for i, (k, w) in enumerate([("市集", 130), ("門市", 100), ("物流", 80), ("新品", 60)]):
+        y = 236 + i * 48
+        b.append(text(554, y + 14, k, 13, WHITE, 700) + rect(554, y + 22, w, 8, GINGER_L, 4))
+    return frame("news · timeline", "".join(b))
+
+
+COVERS = {"lottery": lottery, "sentiment": sentiment, "news": news}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

@@ -20,7 +20,7 @@ window.HS_DATA = {
     "Book several rooms at once; if any room conflicts, nothing is written, so there are no half-made bookings.",
     "The LINE account handles quick lookups and bookings; AI assistants can find free slots and create booking links through an /ai text page or an MCP connector.",
     "Admin dashboard: usage, peak hours, department stats, user list and announcements.",
-    "Migrated smoothly from Deno + MongoDB to Cloudflare Workers + D1, with a relay mode for the company network."
+    "Migrated smoothly from Deno + MongoDB to Cloudflare Workers + D1."
    ],
    "stack": [
     "React 19",
@@ -385,7 +385,7 @@ window.HS_DATA = {
    "year": "2025",
    "category": "AI & data",
    "access": "Overview only",
-   "status": "Open source",
+   "status": "Private project",
    "origin": "Studio project",
    "title": "News timeline",
    "summary": "Newsletter stories organised into a searchable timeline, for a quick look back at industry and company news.",
@@ -398,14 +398,8 @@ window.HS_DATA = {
     "JavaScript",
     "JSON"
    ],
-   "cover": "assets/img/works/news-shot-1.webp",
-   "links": [
-    {
-     "label": "Source code",
-     "href": "https://github.com/duicn187532/newsStorage"
-    }
-   ],
-   "note": "The bank name in the screenshot is replaced with \"示範銀行\" (sample bank)."
+   "cover": "assets/img/works/news.svg",
+   "links": []
   },
   {
    "id": "sentiment",

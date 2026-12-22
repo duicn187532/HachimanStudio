@@ -20,7 +20,7 @@ window.HS_DATA = {
     "一次預約多間會議室，任一間衝突即整筆不寫入，避免半套預約。",
     "LINE 官方帳號可快速查詢／預約；AI 助理可透過 /ai 文字頁或 MCP 連接器查空檔並產生預約連結。",
     "管理後台：使用率、熱門時段、部門統計、使用者名單與公告管理。",
-    "從 Deno + MongoDB 平滑遷移到 Cloudflare Workers + D1，並以中繼模式處理公司網路限制。"
+    "從 Deno + MongoDB 平滑遷移到 Cloudflare Workers + D1。"
    ],
    "stack": [
     "React 19",
@@ -385,7 +385,7 @@ window.HS_DATA = {
    "year": "2025",
    "category": "AI 與資料",
    "access": "僅介紹",
-   "status": "開源",
+   "status": "私人專案",
    "origin": "自主開發",
    "title": "新聞時間軸",
    "summary": "把電子報新聞整理成可搜尋的時間軸，快速回顧產業與公司動態。",
@@ -398,14 +398,8 @@ window.HS_DATA = {
     "JavaScript",
     "JSON"
    ],
-   "cover": "assets/img/works/news-shot-1.webp",
-   "links": [
-    {
-     "label": "原始碼",
-     "href": "https://github.com/duicn187532/newsStorage"
-    }
-   ],
-   "note": "截圖中的銀行名稱已改為「示範銀行」。"
+   "cover": "assets/img/works/news.svg",
+   "links": []
   },
   {
    "id": "sentiment",
