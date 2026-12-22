@@ -71,14 +71,14 @@ const DetailsPage: React.FC = () => {
         </div>
       </div>
 
-      <h2 className="text-xl font-bold mx-6 text-start pt-4">星星明细</h2>
+      <h2 className="text-xl font-bold mx-6 text-start pt-4">星星明細</h2>
 
 
-      {/* 星星明细列表 */}
+      {/* 星星明細列表 */}
       <div className="bg-white rounded-2xl flex flex-col flex-1 shadow-md mx-6 mt-4 mb-20 overflow-hidden">                
         {stars.length === 0 ? (
           <p className="text-center text-gray-500 flex-1 flex items-center justify-center">
-            目前没有星星明细資料
+            目前沒有星星明細資料
           </p>
         ) : (
           <div className="flex-1 min-h-0 px-4 pb-2 overflow-y-auto pt-2">

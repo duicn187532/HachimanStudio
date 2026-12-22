@@ -19,7 +19,7 @@ const getLevelInfo = (score: number): LevelInfo => {
       } else if (score < 75) {
         return { level: "大師", threshold: 15, min: 60, bgColor: "#E6E7FF", fontColor: "#9699B5", badge: masterBadge };
       } else if (score < 9999) {
-        return { level: "達人", threshold: 0, min: 60, bgColor: "#FCF3DE", fontColor: "#E3A302", badge: highestBadge };
+        return { level: "頂尖", threshold: 0, min: 60, bgColor: "#FCF3DE", fontColor: "#E3A302", badge: highestBadge };
     } else {
     return { level: "\b\b\b\b\b\b",threshold: 0, min: 99999, bgColor: "#DADADA", fontColor: "#202224", badge: internBadge};
   }

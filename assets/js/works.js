@@ -276,14 +276,14 @@ window.HS_DATA = {
    ]
   },
   {
-   "id": "digitalmaster",
+   "id": "learning-pass",
    "year": "2025 – 2026",
    "category": "產品服務",
    "access": "線上示範",
    "status": "內部專案",
    "origin": "任職單位內部工具",
-   "title": "數位達人",
-   "summary": "70 人使用的數位學習激勵平台：出席、課程、互動、案例等任務累積星數，升級並解鎖徽章。",
+   "title": "學習通行證",
+   "summary": "數位學習的集點平台：出席、課程、互動、分享等任務累積星數，升級並解鎖徽章。",
    "role": "前後端開發",
    "highlights": [
     "等級、徽章與兌換機制，前台＋後台管理。"
@@ -295,17 +295,17 @@ window.HS_DATA = {
     "MongoDB",
     "Docker"
    ],
-   "cover": "assets/img/works/digitalmaster-phone-1.webp",
+   "cover": "assets/img/works/learning-pass-phone-1.webp",
    "links": [
     {
      "label": "線上示範",
-     "href": "demos/digitalmaster/"
+     "href": "demos/learning-pass/"
     }
    ],
-   "note": "「線上示範」為原本的前端畫面，資料換成虛構的「示範達人」，任意輸入帳號即可登入。",
+   "note": "「線上示範」沿用原本的前端畫面，名稱、課程與資料都是虛構的，任意輸入帳號即可登入。",
    "gallery": [
-    "assets/img/works/digitalmaster-phone-1.webp",
-    "assets/img/works/digitalmaster-phone-2.webp"
+    "assets/img/works/learning-pass-phone-1.webp",
+    "assets/img/works/learning-pass-phone-2.webp"
    ]
   },
   {

@@ -35,7 +35,7 @@ const LoginPage: React.FC = () => {
         
         // ✅ 檢查是否有 master 資料
         if (!response.master) {
-          alert("無此達人資料");
+          alert("查無此帳號");
           setIsLoading(false);
           return;
         }
@@ -83,7 +83,7 @@ const LoginPage: React.FC = () => {
           <img src={badgeIcon || "/placeholder.svg"} alt="Badge" className="w-24 h-24" />
         </div>
         
-        <h4 className="text-3xl font-bold mb-5">數位達人系統</h4>
+        <h4 className="text-3xl font-bold mb-5">學習通行證</h4>
         
         <form onSubmit={handleLogin} className="w-full flex flex-col">
           <div className="w-full">
@@ -105,9 +105,7 @@ const LoginPage: React.FC = () => {
         </form>
       </div>
       
-      {/* Bank Logo */}
       {/* <div className="mt-auto p-5 flex justify-center"> */}
-        {/* <img src={bankLogo || "/placeholder.svg"} alt="示範銀行" className="h-12" /> */}
       {/* </div> */}
     </div>
   );

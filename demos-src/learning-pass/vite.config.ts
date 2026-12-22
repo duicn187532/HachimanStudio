@@ -6,10 +6,10 @@ import path from 'path'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-// 作品集示範版：輸出到網站的 demos/digitalmaster/，Tailwind 改在建置時產生（原本是執行時載入 CDN）
+// 作品集示範版：輸出到網站的 demos/learning-pass/，Tailwind 改在建置時產生（原本是執行時載入 CDN）
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
-  build: { outDir: '../../demos/digitalmaster', emptyOutDir: true },
+  build: { outDir: '../../demos/learning-pass', emptyOutDir: true },
 })

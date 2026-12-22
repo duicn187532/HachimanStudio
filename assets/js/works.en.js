@@ -276,14 +276,14 @@ window.HS_DATA = {
    ]
   },
   {
-   "id": "digitalmaster",
+   "id": "learning-pass",
    "year": "2025 – 2026",
    "category": "Products",
    "access": "Online demo",
    "status": "Internal project",
    "origin": "Internal workplace tool",
-   "title": "Digital Master",
-   "summary": "A digital-learning rewards platform used by 70 people: attending, taking courses, joining in and sharing cases earn stars that level you up and unlock badges.",
+   "title": "Learning Pass",
+   "summary": "A rewards platform for online learning: attending, taking courses, joining in and sharing earn stars that level you up and unlock badges.",
    "role": "Frontend and backend development",
    "highlights": [
     "Levels, badges and rewards, with a member site and an admin back office."
@@ -295,17 +295,17 @@ window.HS_DATA = {
     "MongoDB",
     "Docker"
    ],
-   "cover": "assets/img/works/digitalmaster-phone-1.webp",
+   "cover": "assets/img/works/learning-pass-phone-1.webp",
    "links": [
     {
      "label": "Demo",
-     "href": "demos/digitalmaster/"
+     "href": "demos/learning-pass/"
     }
    ],
-   "note": "The demo is the original frontend with made-up data for a sample learner. Sign in with any ID.",
+   "note": "The demo reuses the original frontend. The name, courses and data are all made up. Sign in with any ID.",
    "gallery": [
-    "assets/img/works/digitalmaster-phone-1.webp",
-    "assets/img/works/digitalmaster-phone-2.webp"
+    "assets/img/works/learning-pass-phone-1.webp",
+    "assets/img/works/learning-pass-phone-2.webp"
    ]
   },
   {

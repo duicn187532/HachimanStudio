@@ -13,7 +13,6 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({
-  // title = "數位達人通行證",
   isIndex =false,
   onLeftClick,
   // onRightClick,
@@ -29,7 +28,7 @@ const Header: React.FC<HeaderProps> = ({
       </button>
 
       {/* 中間標題 */}
-      <h1 className="text-lg pr-5 font-semibold text-black">數位達人通行證</h1>
+      <h1 className="text-lg pr-5 font-semibold text-black">學習通行證</h1>
 
       {/* 右側按鈕
       <button

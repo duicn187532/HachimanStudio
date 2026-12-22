@@ -50,9 +50,9 @@ const MasterCard: React.FC<MasterCardProps> = ({
           {/* 文字 + 分數 */}
           <div className="flex justify-between items-center mb-2">
             <p className="text-xs text-gray-700">
-              {levelInfo.level !== "達人"
+              {levelInfo.level !== "頂尖"
                 ? `獲得${nextGoal}顆星星 晉升下一級`
-                : "你是最高等級數位達人！"}
+                : "你已經是最高等級！"}
             </p>
             <div className="text-base font-bold">
               {totalScore}

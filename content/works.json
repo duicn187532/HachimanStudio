@@ -591,10 +591,10 @@
     "hidden": true
   },
   {
-    "id": "digitalmaster",
+    "id": "learning-pass",
     "title": {
-      "zh": "數位達人",
-      "en": "Digital Master"
+      "zh": "學習通行證",
+      "en": "Learning Pass"
     },
     "date": "2025-03",
     "year": "2025 – 2026",
@@ -602,26 +602,26 @@
     "status": "內部專案",
     "access": "demo",
     "featured": false,
-    "cover": "assets/img/works/digitalmaster-phone-1.webp",
+    "cover": "assets/img/works/learning-pass-phone-1.webp",
     "gallery": [
-      "assets/img/works/digitalmaster-phone-1.webp",
-      "assets/img/works/digitalmaster-phone-2.webp"
+      "assets/img/works/learning-pass-phone-1.webp",
+      "assets/img/works/learning-pass-phone-2.webp"
     ],
     "summary": {
-      "zh": "70 人使用的數位學習激勵平台：出席、課程、互動、案例等任務累積星數，升級並解鎖徽章。",
-      "en": "A digital-learning rewards platform used by 70 people: attending, taking courses, joining in and sharing cases earn stars that level you up and unlock badges."
+      "zh": "數位學習的集點平台：出席、課程、互動、分享等任務累積星數，升級並解鎖徽章。",
+      "en": "A rewards platform for online learning: attending, taking courses, joining in and sharing earn stars that level you up and unlock badges."
     },
     "role": {
       "zh": "前後端開發",
       "en": "Frontend and backend development"
     },
     "growth": {
-      "zh": "用遊戲化設計推動內部數位學習：等級、徽章與後台管理。",
-      "en": "Using game design to encourage internal digital learning: levels, badges and an admin back office."
+      "zh": "用遊戲化設計鼓勵學習：等級、徽章與後台管理。",
+      "en": "Using game design to encourage learning: levels, badges and an admin back office."
     },
     "note": {
-      "zh": "「線上示範」為原本的前端畫面，資料換成虛構的「示範達人」，任意輸入帳號即可登入。",
-      "en": "The demo is the original frontend with made-up data for a sample learner. Sign in with any ID."
+      "zh": "「線上示範」沿用原本的前端畫面，名稱、課程與資料都是虛構的，任意輸入帳號即可登入。",
+      "en": "The demo reuses the original frontend. The name, courses and data are all made up. Sign in with any ID."
     },
     "highlights": {
       "zh": [
@@ -647,7 +647,7 @@
           "zh": "線上示範",
           "en": "Demo"
         },
-        "href": "demos/digitalmaster/"
+        "href": "demos/learning-pass/"
       }
     ],
     "origin": "workplace"
