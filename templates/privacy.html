@@ -16,7 +16,7 @@
     <section class="tight">
       <div class="wrap prose">
         {%- if lang == 'en' %}
-        <p class="updated">Last updated: 22 December 2026</p>
+        <p class="updated">Last updated: 23 December 2026</p>
 
         <h2>What this covers</h2>
         <p>This website (hachimanstudio.com) and HACHIMAN STUDIO's games in the <a href="{{ p }}games/">game library</a>.</p>
@@ -44,6 +44,7 @@
         <h2>HAVALON (online multiplayer)</h2>
         <ul>
           <li>You can play without an account: just pick a name. Your name and the state of the match are kept on the server. A room expires 24 hours after it is opened and is then deleted.</li>
+          <li>To block abuse, the server counts requests against a keyed hash of your network address. The address itself is not stored, and expired records are cleared.</li>
           <li>Each finished match leaves a record of the names at the table, their roles, the votes and who won. It is used for results and statistics. These records currently have no end date.</li>
           <li>To keep your own record you can sign in with Discord. This stores the account ID, display name and picture that Discord provides, not your email or password. A cookie keeps you signed in for up to 90 days.</li>
           <li>Voice chat and transcripts are on by default in a room, and only start once you allow the microphone. Voice calls are not recorded.</li>
@@ -71,7 +72,7 @@
         <h2>Changes</h2>
         <p>If this policy changes, I'll update this page and the date at the top.</p>
         {%- else %}
-        <p class="updated">最後更新：2026 年 12 月 22 日</p>
+        <p class="updated">最後更新：2026 年 12 月 23 日</p>
 
         <h2>適用範圍</h2>
         <p>這個網站（hachimanstudio.com），以及<a href="{{ p }}games/">遊戲庫</a>裡八萬工作室的遊戲。</p>
@@ -99,6 +100,7 @@
         <h2>喵瓦隆（線上多人）</h2>
         <ul>
           <li>不用註冊，取個名字就能玩。名字和這一局的內容會存在伺服器；房間開好 24 小時後失效，之後刪除。</li>
+          <li>為了擋掉濫用，伺服器會把你的網路位址轉成雜湊代碼來計次，不保存原始位址，過期的紀錄會清掉。</li>
           <li>每一局結束會留下對戰紀錄：同桌的名字、角色、投票和勝負，用來算戰績和統計。這些紀錄目前沒有刪除期限。</li>
           <li>想記錄自己的戰績，可以用 Discord 登入。登入後會存 Discord 提供的帳號代號、顯示名稱和頭像，不會拿到你的信箱和密碼。登入狀態用 Cookie 記住，最多 90 天。</li>
           <li>房間的語音和逐字稿預設是開的，你允許使用麥克風才會啟動。語音通話不會錄下來。</li>
