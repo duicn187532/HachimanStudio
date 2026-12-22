@@ -4,7 +4,7 @@ import { Master, CombinedResponse, StarData, ClassData } from "../types/common";
 
 const wait = (ms = 400) => new Promise((r) => setTimeout(r, ms));
 
-const MASTER: Master = { id: "demo", name: "示範學員", branchCode: "00" };
+const MASTER: Master = { id: "demo", name: "示範學員" };
 
 function daysAgo(n: number): Date {
   const d = new Date();

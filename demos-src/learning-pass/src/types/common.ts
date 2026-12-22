@@ -1,21 +1,6 @@
-export interface AddMasterform {
-    id: string,
-    name: string,
-    branchCode: string,
-}
-
-export interface StarForm {
-    masterId: string,
-    score: number,
-    type: string,
-    date: Date,
-    remarks: string,
-}
-
 export interface Master {
     id: string,
-    name: string,
-    branchCode: string
+    name: string
 }
 
 export interface StarData {
