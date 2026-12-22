@@ -36,10 +36,6 @@ window.HS_DATA = {
     {
      "label": "Demo",
      "href": "demos/meetbook/"
-    },
-    {
-     "label": "Source code",
-     "href": "https://github.com/duicn187532/MeetBook"
     }
    ],
    "note": "This is a live production service, so its real site is not linked. The demo is the original frontend code with the backend replaced by made-up data inside your browser; it never contacts the real system.",
@@ -304,10 +300,6 @@ window.HS_DATA = {
     {
      "label": "Demo",
      "href": "demos/digitalmaster/"
-    },
-    {
-     "label": "Source code",
-     "href": "https://github.com/duicn187532/DigitalMaster"
     }
    ],
    "note": "The demo is the original frontend with made-up data for a sample learner. Sign in with any ID.",
@@ -346,38 +338,6 @@ window.HS_DATA = {
    "gallery": [
     "assets/img/works/seatdraw-phone-1.webp",
     "assets/img/works/seatdraw-shot-2.webp"
-   ]
-  },
-  {
-   "id": "classhat",
-   "year": "2025",
-   "category": "Events & fun",
-   "access": "Overview only",
-   "status": "Open source",
-   "origin": "Internal workplace tool",
-   "title": "ClassHat MBTI groups",
-   "summary": "An MBTI quiz with radar-chart results for internal events, plus an admin page that helps form groups.",
-   "role": "Development",
-   "highlights": [
-    "Results are shown as a radar chart, and the admin page collects them into groups."
-   ],
-   "stack": [
-    "HTML",
-    "CSS",
-    "Chart.js",
-    "Python"
-   ],
-   "cover": "assets/img/works/classhat-shot-1.webp",
-   "links": [
-    {
-     "label": "Source code",
-     "href": "https://github.com/duicn187532/ClassHat"
-    }
-   ],
-   "gallery": [
-    "assets/img/works/classhat-shot-1.webp",
-    "assets/img/works/classhat-shot-2.webp",
-    "assets/img/works/classhat-phone-1.webp"
    ]
   },
   {

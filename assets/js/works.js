@@ -36,10 +36,6 @@ window.HS_DATA = {
     {
      "label": "線上示範",
      "href": "demos/meetbook/"
-    },
-    {
-     "label": "原始碼",
-     "href": "https://github.com/duicn187532/MeetBook"
     }
    ],
    "note": "此系統為正式營運服務，不公開正式站入口。「線上示範」是複製原本前端程式碼、把後端換成瀏覽器內虛構資料的離線版本，不會連到正式環境。",
@@ -304,10 +300,6 @@ window.HS_DATA = {
     {
      "label": "線上示範",
      "href": "demos/digitalmaster/"
-    },
-    {
-     "label": "原始碼",
-     "href": "https://github.com/duicn187532/DigitalMaster"
     }
    ],
    "note": "「線上示範」為原本的前端畫面，資料換成虛構的「示範達人」，任意輸入帳號即可登入。",
@@ -346,38 +338,6 @@ window.HS_DATA = {
    "gallery": [
     "assets/img/works/seatdraw-phone-1.webp",
     "assets/img/works/seatdraw-shot-2.webp"
-   ]
-  },
-  {
-   "id": "classhat",
-   "year": "2025",
-   "category": "活動與娛樂",
-   "access": "僅介紹",
-   "status": "開源",
-   "origin": "任職單位內部工具",
-   "title": "ClassHat MBTI 分組",
-   "summary": "內部活動用的 MBTI 測驗與雷達圖結果，搭配管理頁協助分組。",
-   "role": "開發",
-   "highlights": [
-    "測驗結果以雷達圖呈現，管理端彙整分組。"
-   ],
-   "stack": [
-    "HTML",
-    "CSS",
-    "Chart.js",
-    "Python"
-   ],
-   "cover": "assets/img/works/classhat-shot-1.webp",
-   "links": [
-    {
-     "label": "原始碼",
-     "href": "https://github.com/duicn187532/ClassHat"
-    }
-   ],
-   "gallery": [
-    "assets/img/works/classhat-shot-1.webp",
-    "assets/img/works/classhat-shot-2.webp",
-    "assets/img/works/classhat-phone-1.webp"
    ]
   },
   {

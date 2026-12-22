@@ -62,13 +62,6 @@
           "en": "Demo"
         },
         "href": "demos/meetbook/"
-      },
-      {
-        "label": {
-          "zh": "原始碼",
-          "en": "Source code"
-        },
-        "href": "https://github.com/duicn187532/MeetBook"
       }
     ],
     "origin": "workplace"
@@ -655,13 +648,6 @@
           "en": "Demo"
         },
         "href": "demos/digitalmaster/"
-      },
-      {
-        "label": {
-          "zh": "原始碼",
-          "en": "Source code"
-        },
-        "href": "https://github.com/duicn187532/DigitalMaster"
       }
     ],
     "origin": "workplace"
@@ -726,68 +712,6 @@
       }
     ],
     "origin": "own"
-  },
-  {
-    "id": "classhat",
-    "title": {
-      "zh": "ClassHat MBTI 分組",
-      "en": "ClassHat MBTI groups"
-    },
-    "date": "2025-08",
-    "year": "2025",
-    "category": "fun",
-    "status": "開源",
-    "access": "none",
-    "featured": false,
-    "cover": "assets/img/works/classhat-shot-1.webp",
-    "gallery": [
-      "assets/img/works/classhat-shot-1.webp",
-      "assets/img/works/classhat-shot-2.webp",
-      "assets/img/works/classhat-phone-1.webp"
-    ],
-    "summary": {
-      "zh": "內部活動用的 MBTI 測驗與雷達圖結果，搭配管理頁協助分組。",
-      "en": "An MBTI quiz with radar-chart results for internal events, plus an admin page that helps form groups."
-    },
-    "role": {
-      "zh": "開發",
-      "en": "Development"
-    },
-    "growth": {
-      "zh": "小而快的內部活動工具：從問卷到雷達圖，一個週末上線。",
-      "en": "A small, fast tool for an internal event: from questionnaire to radar chart, live in one weekend."
-    },
-    "note": {
-      "zh": "",
-      "en": ""
-    },
-    "highlights": {
-      "zh": [
-        "測驗結果以雷達圖呈現，管理端彙整分組。"
-      ],
-      "en": [
-        "Results are shown as a radar chart, and the admin page collects them into groups."
-      ]
-    },
-    "stack": {
-      "zh": [
-        "HTML",
-        "CSS",
-        "Chart.js",
-        "Python"
-      ],
-      "en": []
-    },
-    "links": [
-      {
-        "label": {
-          "zh": "原始碼",
-          "en": "Source code"
-        },
-        "href": "https://github.com/duicn187532/ClassHat"
-      }
-    ],
-    "origin": "workplace"
   },
   {
     "id": "news",
