@@ -470,12 +470,8 @@ window.HS_DATA = {
    "cover": "assets/img/works/crawler-shot-1.webp",
    "links": [
     {
-     "label": "Crawler",
+     "label": "原始碼",
      "href": "https://github.com/duicn187532/Crawler"
-    },
-    {
-     "label": "websiteResume",
-     "href": "https://github.com/duicn187532/websiteResume"
     }
    ],
    "note": "截圖是在本機重新啟動當年的 Flask 網站，股價為 2023 年存下的資料；背景照片就是八萬和歐雷。",

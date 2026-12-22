@@ -470,12 +470,8 @@ window.HS_DATA = {
    "cover": "assets/img/works/crawler-shot-1.webp",
    "links": [
     {
-     "label": "Crawler",
+     "label": "Source code",
      "href": "https://github.com/duicn187532/Crawler"
-    },
-    {
-     "label": "websiteResume",
-     "href": "https://github.com/duicn187532/websiteResume"
     }
    ],
    "note": "The screenshots come from running the original Flask site again on my machine, with stock prices saved in 2023. The background photos are Hachiman and Olleh.",

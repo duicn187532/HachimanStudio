@@ -998,17 +998,10 @@
     "links": [
       {
         "label": {
-          "zh": "Crawler",
-          "en": "Crawler"
+          "zh": "原始碼",
+          "en": "Source code"
         },
         "href": "https://github.com/duicn187532/Crawler"
-      },
-      {
-        "label": {
-          "zh": "websiteResume",
-          "en": "websiteResume"
-        },
-        "href": "https://github.com/duicn187532/websiteResume"
       }
     ],
     "origin": "own"
