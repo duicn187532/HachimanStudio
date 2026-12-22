@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {#- 所有公告與更新，依月份排列。資料在 content/news.json；同一則也會出現在那款遊戲的介紹頁。 #}
-{% from "macros.html" import news_row with context %}
+{% from "macros.html" import news_row, follow_line with context %}
 {% block main %}
     <header class="page-head">
       <div class="wrap">
@@ -29,6 +29,7 @@
 {% endfor %}
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
 {% for month in months %}
         <section class="month" data-group>
           <h2>{{ month.label }}</h2>
@@ -44,6 +45,7 @@
         </section>
 {% endfor %}
         <p class="empty" data-empty hidden>{{ ui.news_empty }}</p>
+        {{ follow_line(settings, ui) }}
       </div>
     </section>
 {% endblock %}

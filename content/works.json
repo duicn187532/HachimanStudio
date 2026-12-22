@@ -109,7 +109,7 @@
       "en": [
         "Six modules: data, auto-training, model library, experiments, network design and Live Script.",
         "k-fold OOF bagging, TPE + successive halving, Caruana ensemble selection.",
-        "Data-quality report and target-leakage detection: Hachiman finds the problems, Olleh guards the privacy."
+        "Data-quality report and target-leakage detection: Hachiman finds the problems, Orei guards the privacy."
       ]
     },
     "stack": {
@@ -164,11 +164,11 @@
       "en": "Product design, prototyping, development"
     },
     "growth": {
-      "zh": "從原型到正式版：本機優先的架構、Agent 工作流程與「AI 只給建議、人來決策」的產品原則。",
-      "en": "From prototype to a real release: a local-first architecture, agent workflows, and the rule that AI only suggests while people decide."
+      "zh": "從原型做到可以實際操作的 Alpha：本機優先的架構、Agent 工作流程與「AI 只給建議、人來決策」的產品原則。",
+      "en": "From prototype to a working Alpha: a local-first architecture, agent workflows, and the rule that AI only suggests while people decide."
     },
     "note": {
-      "zh": "「線上示範」是正式版（Alpha）介面：在本機用正式版後端載入虛構的範例專案、操作一輪後錄下資料，在瀏覽器內重播。可以瀏覽各頁面與切換 Agent／手動流程，但不會執行 AI 或儲存變更。",
+      "zh": "「線上示範」是實際的 Alpha 介面：在本機用同一版後端載入虛構的範例專案、操作一輪後錄下資料，在瀏覽器內重播。可以瀏覽各頁面與切換 Agent／手動流程，但不會執行 AI 或儲存變更。",
       "en": "The demo is the real Alpha interface. I loaded a made-up sample project into the real backend on my own machine, recorded one session, and the demo replays it in your browser. You can browse every page and switch between agent and manual mode, but no AI runs and nothing is saved."
     },
     "highlights": {
@@ -976,7 +976,7 @@
     },
     "note": {
       "zh": "截圖是在本機重新啟動當年的 Flask 網站，股價為 2023 年存下的資料；背景照片就是八萬和歐雷。",
-      "en": "The screenshots come from running the original Flask site again on my machine, with stock prices saved in 2023. The background photos are Hachiman and Olleh."
+      "en": "The screenshots come from running the original Flask site again on my machine, with stock prices saved in 2023. The background photos are Hachiman and Orei."
     },
     "highlights": {
       "zh": [

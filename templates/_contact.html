@@ -1,3 +1,4 @@
+{% from "macros.html" import mail_alt %}
     <!-- 聯絡：接案與玩家兩條路 -->
     <section id="contact" class="ways-sec" aria-labelledby="contact-title">
       <div class="wrap">
@@ -6,9 +7,13 @@
           <div class="way">
             <h3>{{ t(c.contact.project.title) }}</h3>
             <p>{{ t(c.contact.project.text) }}</p>
+            <div class="actions" style="margin-top:auto;align-items:center">
 {% if settings.email %}
-            <a class="btn btn-primary" href="mailto:{{ settings.email }}?subject={{ ui.mail_subject|urlencode }}">{{ ui.email_btn }}</a>
+              <a class="btn btn-primary" href="mailto:{{ settings.email }}?subject={{ ui.mail_subject|urlencode }}">{{ ui.email_btn }}</a>
 {% endif %}
+              <a class="more" href="{{ p }}services.html">{{ ui.see_services }}</a>
+            </div>
+            {{ mail_alt(settings, ui) }}
           </div>
           <div class="way">
             <h3>{{ t(c.contact.players.title) }}</h3>
@@ -16,6 +21,14 @@
 {% if settings.discord %}
             <a class="btn btn-line" href="{{ settings.discord }}" target="_blank" rel="noopener">{{ ui.discord_btn }}</a>
 {% endif %}
+            <p class="way-links">
+{% if settings.threads %}
+              <a href="{{ settings.threads }}" target="_blank" rel="noopener">Threads<span class="sr">{{ ui.new_tab }}</span></a>
+{% endif %}
+{% if settings.email %}
+              <a href="mailto:{{ settings.email }}">{{ ui.email_btn }}</a>
+{% endif %}
+            </p>
           </div>
         </div>
       </div>

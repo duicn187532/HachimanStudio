@@ -54,7 +54,9 @@ python3 tools/check_games.py
 1. 後台本身也是靜態網頁，用你的 GitHub 權杖直接呼叫 GitHub API，把修改提交到 `main`：只會改 `content/` 裡的 `site.json`、`games.json`、`news.json`、`works.json`，以及新上傳的圖片（`assets/img/works/`、`assets/img/games/`）。
 2. 上傳的圖片在瀏覽器裡就縮到 1600px 寬並轉成 WebP，不會把手機原圖放上網站。
 3. `.github/workflows/build.yml` 偵測到提交後執行 `tools/build_site.py` 產生頁面，提交回 `main` 並請 GitHub Pages 重新部署，大約 1–2 分鐘上線。
-4. 還沒發布的修改會自動存成這台電腦的草稿，不小心關掉分頁也不會不見（新上傳的圖片除外）。
+4. 還沒發布的修改會自動存成這台電腦的草稿，不小心關掉分頁也不會不見（新上傳的圖片除外）。下次打開只套回草稿裡改過的檔案；同一個檔案在那之後也有更新時，確認視窗會寫出是哪一個。
+5. 按「儲存並發布」時，後台先檢查常見的錯：缺圖、網址漏了 `https://`、接案服務的例子指到不存在或已隱藏的作品等，有問題就不讓發布。完整的檢查仍然在建置時（`tools/build_site.py`）。
+6. 後台頁面設了 Content-Security-Policy，只執行本站的程式與樣式，只連本站和 api.github.com。要在後台用別的來源，得一起改 `admin/index.html`。
 
 第一次使用：到 GitHub → Settings → Developer settings → [Fine-grained tokens](https://github.com/settings/personal-access-tokens/new) 產生權杖，Repository access 只選 `HachimanStudio`，Repository permissions 的 **Contents** 設為 Read and write（想在後台看到上線進度，再把 **Actions** 設為 Read-only）。權杖只會送到 api.github.com；沒勾「記住」時關掉分頁就會忘記。
 
@@ -79,7 +81,13 @@ python3 tools/check_games.py
 
 遊戲欄位：`stage` 是正式（full）、試玩（demo）或試做（dev，還不能玩）；`mode` 是單機（single）或線上（online）；`play` 是遊玩連結，第一個是主要按鈕；`watch` 是 `tools/check_games.py` 要看的網址；`tone` 是介紹頁頂端的底色和文字顏色；`featured` 是首頁最大的那一格；`shots` 是介紹頁上方的遊戲畫面，`src_en` 可以讓英文頁換成另一張；`og_image` 是分享到社群時的預覽圖。遊戲改代號、隱藏或移除之後，建置會把舊的介紹頁一起刪掉。
 
-作品欄位：`featured` 會出現在首頁；`hidden` 先不公開；`date`（YYYY-MM）決定在成長時間線的位置；`access` 是可實際使用（live）、線上示範（demo）或僅介紹（none）；`origin` 是自主開發（own）、與夥伴合作（partner）、任職單位內部工具（workplace）或課程專案（course），接案頁的例子會標出來；連到 github.com 的連結會自動標示原始碼。作品在 `works.json` 裡的順序就是作品案例頁的順序。
+`before_play` 是介紹頁「開始玩」下面的一行提醒（中英各一句：手機怎麼拿、要下載多少、App 內建瀏覽器跑不動等），只寫確定的事，沒有就不顯示。後台沒有這一欄，直接改 `content/games.json`（後台存檔不會把它弄掉）。
+
+`games.json` 的每款遊戲和 `site.json` 的每一頁可以填 `updated`（YYYY-MM-DD，內容最後改的日期），用在 `sitemap.xml`；沒填就用相關消息的日期。
+
+沒有獨立頁面的作品，詳細視窗裡的做法與連結也會寫進 `works.html`（搜尋引擎和沒開 JavaScript 的訪客看得到）；任職單位內部工具和校園抽獎除外，只放在視窗裡。
+
+作品欄位：`featured` 會出現在首頁；`hidden` 先不公開（它的獨立頁面也一起下架）；`date`（YYYY-MM）決定在成長時間線的位置；`access` 是可實際使用（live）、線上示範（demo）或僅介紹（none）；`origin` 是自主開發（own）、與夥伴合作（partner）、任職單位內部工具（workplace）或課程專案（course），接案頁的例子會標出來；連到 github.com 的連結會自動標示原始碼。作品在 `works.json` 裡的順序就是作品案例頁的順序。
 
 ## 會動的主視覺
 
@@ -95,6 +103,17 @@ python3 tools/check_games.py
   ```
 
   新遊戲要先在 `tools/make_motion.py` 寫一個函式，用 1280×720 的座標說明哪裡會動；沒有寫也沒關係，只是不會動。
+
+## 圖片的小尺寸副本
+
+列表和小格子用的是縮小過的副本（`<名稱>-s`、`<名稱>-t`），作品文章分享到社群用的是 1200×630 的 `<名稱>-og.jpg`。**換圖或加圖之後跑一次**：
+
+```bash
+pip install Pillow
+python3 tools/make_thumbs.py
+```
+
+`content/thumbs.json` 記著每個副本是用哪一版原圖做的。原圖換過、副本沒重做時，建置改用原圖並提醒。後台新上傳的圖沒有副本也能用，只是載入比較慢。
 
 ## 在自己電腦上修改
 

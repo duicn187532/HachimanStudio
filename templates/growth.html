@@ -17,7 +17,7 @@
             <li class="is-{{ it.kind }}">
               <time datetime="{{ it.date }}">{{ it.month }}</time>
 {% if it.cover %}
-              <a class="trail-art" href="{{ it.href }}" tabindex="-1" aria-hidden="true"><img src="{{ r }}{{ it.cover }}" alt="" loading="lazy" width="1280" height="800"></a>
+              <a class="trail-art" href="{{ it.href }}" tabindex="-1" aria-hidden="true"><img src="{{ r }}{{ thumb(it.cover, '-t') }}" alt="" loading="lazy" width="1280" height="800"></a>
 {% endif %}
               <div>
                 <h4>{% if it.href %}<a href="{{ it.href }}">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h4>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {#- 一款遊戲的介紹頁。資料在 content/games.json，介紹內文在 content/games/<id>.<語言>.html，
     公告與更新日誌從 content/news.json 自動帶進來，不要寫在內文裡。 #}
-{% from "macros.html" import cover, game_tags, motion_toggle, news_row with context %}
+{% from "macros.html" import cover, game_tags, motion_toggle, news_row, follow_line, toc_mobile with context %}
 {% block main %}
     <article>
       <header class="game-hero" style="--tone:{{ game.tone.bg }};--on-tone:{{ game.tone.ink }}">
@@ -16,8 +16,17 @@
               <a class="btn {{ 'btn-tone' if loop.first else 'btn-tone-line' }}" href="{{ x.href }}" target="_blank" rel="noopener">{{ x.label }}<span class="sr">{{ ui.new_tab }}</span></a>
 {% else %}
               <span class="btn btn-off">{{ ui.not_yet }}</span>
+{% if settings.discord %}
+              <a class="btn btn-tone-line" href="{{ settings.discord }}" target="_blank" rel="noopener">{{ ui.wait_news }}<span class="sr">{{ ui.new_tab }}</span></a>
+{% endif %}
 {% endfor %}
             </div>
+{% if game.before_play %}
+            <p class="before-play">{{ game.before_play }}</p>
+{% endif %}
+{% if game.news %}
+            <p class="hero-log"><a href="#log">{{ ui.f_updated }} <time datetime="{{ game.updated }}">{{ game.updated_day }}</time>{{ ui.sep }}{{ game.news[0].title }}</a></p>
+{% endif %}
           </div>
           <div class="game-art">{{ cover(game, '(max-width: 860px) 100vw, 680px', 'fetchpriority="high"', game.cover_alt, 'auto') }}{{ motion_toggle(game, ui) }}</div>
         </div>
@@ -26,9 +35,9 @@
 {% if game.shots %}
       <section class="shots-sec" aria-label="{{ ui.shots }}">
         <div class="wrap">
-          <ul class="shots">
+          <ul class="shots"{% if game.shots|length < 4 %} style="--n:{{ game.shots|length }}"{% endif %}>
 {% for s in game.shots %}
-            <li><a href="{{ r }}{{ s.src }}" target="_blank" rel="noopener"><img src="{{ r }}{{ s.src }}" alt="{{ s.alt }}" loading="lazy" width="1280" height="720"></a></li>
+            <li><a href="{{ r }}{{ s.src }}" target="_blank" rel="noopener"><img src="{{ r }}{{ thumb(s.src) }}" alt="{{ s.alt }}" loading="lazy" width="1280" height="720"></a></li>
 {% endfor %}
           </ul>
         </div>
@@ -36,6 +45,7 @@
 {% endif %}
 
       <div class="wrap article-grid">
+{{ toc_mobile(toc, ui, log=true) }}
         <div class="prose">
 {{ body }}
         </div>
@@ -89,6 +99,7 @@
 {% else %}
           <p>{{ ui.log_none }}</p>
 {% endif %}
+          {{ follow_line(settings, ui) }}
         </div>
       </section>
     </article>
@@ -97,9 +108,11 @@
       <div class="wrap">
         <header class="head"><h2 id="other-title">{{ ui.other_games }}</h2><a class="more" href="./">{{ ui.see_all_games }}</a></header>
         <ul class="others">
+{#- 從目前這款往後輪，能玩的排在前面 #}
 {% set at = (games|map(attribute='id')|list).index(game.id) %}
-{% for k in range(1, [5, games|length]|min) %}
-{% set g = games[(at + k) % games|length] %}
+{% set rest = games[at + 1:] + games[:at] %}
+{% set picks = rest|rejectattr('stage', 'equalto', 'dev')|list + rest|selectattr('stage', 'equalto', 'dev')|list %}
+{% for g in picks[:4] %}
           <li><a href="{{ g.id }}.html">{{ cover(g, '(max-width: 860px) 50vw, 240px', motion='hover') }}<strong>{{ g.short }}</strong><span>{{ g.stage_label }}{{ ui.sep }}{{ g.mode_label }}</span></a></li>
 {% endfor %}
         </ul>

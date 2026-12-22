@@ -13,8 +13,8 @@
   var ROOT = html.getAttribute('data-root') || '';
   function u(p) { return /^([a-z]+:|\/|#)/i.test(p) ? p : ROOT + p; }
   var STR = EN
-    ? { shot: ' screenshot', more: 'More screenshots', nth: function (n) { return 'Screenshot ' + n; }, role: 'My part', points: 'Highlights', stack: 'Technology', closed: 'This project is not public. You are welcome to email about it.', tab: ' (opens in a new tab)', sep: ' · ' }
-    : { shot: '畫面', more: '更多畫面', nth: function (n) { return '第 ' + n + ' 張畫面'; }, role: '負責的部分', points: '重點', stack: '技術', closed: '這個專案沒有公開，想了解細節歡迎來信。', tab: '（另開分頁）', sep: '・' };
+    ? { shot: ' screenshot', more: 'More screenshots', nth: function (n) { return 'Screenshot ' + n; }, found: function (n) { return n + (n === 1 ? ' item shown' : ' items shown'); }, table: 'Table', role: 'My part', points: 'Highlights', stack: 'Technology', closed: 'This project is not public. You are welcome to email about it.', tab: ' (opens in a new tab)', sep: ' · ' }
+    : { shot: '畫面', more: '更多畫面', nth: function (n) { return '第 ' + n + ' 張畫面'; }, found: function (n) { return '顯示 ' + n + ' 項'; }, table: '表格', role: '負責的部分', points: '重點', stack: '技術', closed: '這個專案沒有公開，想了解細節歡迎來信。', tab: '（另開分頁）', sep: '・' };
 
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) {
@@ -36,9 +36,23 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
     });
+    // 用鍵盤跳出頁首時收起選單。滑鼠或手指點別處不收：版面一動就會點錯地方
+    var header = toggle.closest('.site-header');
+    document.addEventListener('focusin', function (e) {
+      if (nav.classList.contains('open') && !header.contains(e.target) && e.target.matches(':focus-visible')) setNav(false);
+    });
   }
 
   all('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* 可以左右滑的表格：讓鍵盤也停得到、滑得動，螢幕報讀器用前面的小標題稱呼它 */
+  all('.table-scroll').forEach(function (box) {
+    var h = box.previousElementSibling;
+    while (h && !/^H[23]$/.test(h.tagName)) h = h.previousElementSibling;
+    box.tabIndex = 0;
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', (h ? h.textContent + STR.sep : '') + STR.table);
+  });
 
   /* ---------- 篩選（遊戲庫、最新消息、作品案例）----------
      按鈕的 data-key／data-value 對應項目上的 data-<key>；選的條件會寫進網址，可以分享。 */
@@ -49,6 +63,7 @@
     var items = all('li', box).filter(function (li) { return keys.some(function (k) { return li.hasAttribute('data-' + k); }); });
     var groups = all('[data-group]', box);
     var empty = box.querySelector('[data-empty]');
+    var status = box.querySelector('[role="status"]');   // 篩選後讓螢幕報讀器唸出結果
     var state = {};
 
     function apply() {
@@ -62,6 +77,7 @@
       if (empty) empty.hidden = shown > 0;
       all('.library', box).forEach(function (l) { l.classList.toggle('filtered', shown < items.length); });
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String((state[c.dataset.key] || '') === c.dataset.value)); });
+      return shown;
     }
 
     var asked = new URLSearchParams(location.search);
@@ -75,7 +91,8 @@
       var c = e.target.closest('.chip');
       if (!c) return;
       state[c.dataset.key] = c.dataset.value;
-      apply();
+      var shown = apply();
+      if (status) status.textContent = !shown && empty ? empty.textContent : STR.found(shown);
       var q = new URLSearchParams();
       keys.forEach(function (k) { if (state[k]) q.set(k, state[k]); });
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));

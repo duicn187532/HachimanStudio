@@ -30,6 +30,7 @@
 {% endfor %}
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
         <ul class="library">
 {% for g in games %}
           <li class="lib" data-stage="{{ g.stage }}" data-mode="{{ g.mode }}">
@@ -41,6 +42,9 @@
               <dl class="mini">
                 <div><dt>{{ ui.f_genre }}</dt><dd>{{ g.genre }}</dd></div>
                 <div><dt>{{ ui.f_platforms }}</dt><dd>{{ g.platforms }}</dd></div>
+{% if lang == 'en' %}
+                <div><dt>{{ ui.f_languages }}</dt><dd>{{ g.languages }}</dd></div>
+{% endif %}
                 <div><dt>{{ ui.f_price }}</dt><dd>{{ g.price }}</dd></div>
 {% if g.updated %}
                 <div><dt>{{ ui.f_updated }}</dt><dd><time datetime="{{ g.updated }}">{{ g.updated_day }}</time></dd></div>

@@ -54,7 +54,7 @@ window.HS_DATA = {
    "highlights": [
     "Six modules: data, auto-training, model library, experiments, network design and Live Script.",
     "k-fold OOF bagging, TPE + successive halving, Caruana ensemble selection.",
-    "Data-quality report and target-leakage detection: Hachiman finds the problems, Olleh guards the privacy."
+    "Data-quality report and target-leakage detection: Hachiman finds the problems, Orei guards the privacy."
    ],
    "stack": [
     "TypeScript",
@@ -474,7 +474,7 @@ window.HS_DATA = {
      "href": "https://github.com/duicn187532/Crawler"
     }
    ],
-   "note": "The screenshots come from running the original Flask site again on my machine, with stock prices saved in 2023. The background photos are Hachiman and Olleh.",
+   "note": "The screenshots come from running the original Flask site again on my machine, with stock prices saved in 2023. The background photos are Hachiman and Orei.",
    "gallery": [
     "assets/img/works/crawler-shot-1.webp",
     "assets/img/works/crawler-shot-2.webp"

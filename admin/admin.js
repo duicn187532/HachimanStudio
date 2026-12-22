@@ -141,8 +141,7 @@
 
   /* ================= 草稿與修改狀態 ================= */
   // 要寫進檔案的內容；消息裡沒填的選項不寫進去，只是打開來看也就不會變成「有修改」
-  function text(k) {
-    var d = state.data[k];
+  function textOf(k, d) {
     if (k === 'news') d = d.map(function (n) {
       var o = Object.assign({}, n);
       ['text', 'items'].forEach(function (f) { if (o[f] && !o[f].zh.length && !o[f].en.length) delete o[f]; });
@@ -150,6 +149,7 @@
     });
     return json(d);
   }
+  function text(k) { return textOf(k, state.data[k]); }
   function changed(k) { return text(k) !== state.saved[k]; }
   function dirty() {
     return KEYS.some(changed) || Object.keys(state.images).length > 0;
@@ -171,11 +171,16 @@
     var d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
     if (!d || !d.data || !KEYS.every(function (k) { return d.data[k]; })) return;
-    var same = d.base && KEYS.every(function (k) { return d.base[k] === state.saved[k]; });
+    // 只套回草稿裡改過的檔案。沒改過的用剛載入的版本，別處新寫的消息才不會被舊草稿蓋回去
+    var base = d.base || {};
+    var mine = KEYS.filter(function (k) { var t = textOf(k, d.data[k]); return t !== base[k] && t !== state.saved[k]; });
+    if (!mine.length) return;
+    var both = mine.filter(function (k) { return base[k] !== state.saved[k]; });
     var when = new Date(d.at).toLocaleString('zh-TW');
     var msg = '找到 ' + when + ' 還沒發布的草稿。要繼續編輯這份草稿嗎？' +
-      (same ? '' : '\n\n⚠ 網站內容在那之後有更新，套用草稿會蓋掉那些更新。') + '\n（上傳的圖片不會保存在草稿裡，需要重新上傳。）';
-    if (confirm(msg)) { state.data = d.data; }
+      (both.length ? '\n\n⚠ ' + both.map(function (k) { return FILES[k]; }).join('、') + ' 在那之後也有更新，套用草稿會蓋掉那些更新。' : '') +
+      '\n（上傳的圖片不會保存在草稿裡，需要重新上傳。）';
+    if (confirm(msg)) mine.forEach(function (k) { state.data[k] = d.data[k]; });
     else { try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ } }
   }
   window.addEventListener('beforeunload', function (e) { if (state.data.site && dirty()) { e.preventDefault(); e.returnValue = ''; } });
@@ -487,7 +492,7 @@
   function open(i) { state.item = i; renderSection(); window.scrollTo(0, 0); }
   function linkList(arr, make) {
     return list(arr, { title: function (x) { return x.label.zh || x.href || '連結'; }, addLabel: '新增連結',
-      make: function () { return { label: make, href: '' }; },
+      make: function () { return { label: clone(make), href: '' }; },
       render: function (x) { return [field('按鈕文字', biInput(x, 'label')), field('網址', textInput(x, 'href', { code: true }))]; } });
   }
 
@@ -707,12 +712,46 @@
   }
 
   /* ================= 檢查與發布 ================= */
-  function validate() {
+  // 下面照著 tools/build_site.py 的檢查。files 是儲存庫現在的檔案清單，null 表示讀不到，只看寫法。
+
+  // 站內路徑指得到檔案嗎？資料夾要用 / 結尾；還沒產生的遊戲介紹頁也算
+  function inSite(path, files) {
+    try { path = decodeURIComponent(path); } catch (e) { /* 照原樣比對 */ }
+    var parts = [];
+    path.split('/').forEach(function (p) { if (p === '..') parts.pop(); else if (p && p !== '.') parts.push(p); });
+    var file = parts.join('/');
+    if (!file || /(^\.\.?|\/)$/.test(path)) file = (file ? file + '/' : '') + 'index.html';
+    return !!files[file] || state.data.games.some(function (g) { return !g.hidden && (file === 'games/' + g.id + '.html' || file === 'en/games/' + g.id + '.html'); });
+  }
+  // 回傳網址哪裡不對，沒問題回傳空字串。建置時，不是 https: 這類小寫開頭、// 或 # 的網址都當成網站裡的檔案。
+  // full：原樣放進子資料夾頁面的網址（開始玩、社群連結），不能寫相對路徑
+  function linkError(href, files, full) {
+    if (href !== href.trim()) return '前後多了空白';
+    if (/^[a-z]+:/i.test(href)) {
+      return /^[a-z]+:/.test(href) && (!/^http/.test(href) || /^https?:\/\/[^\/?#\s]/.test(href)) ? '' : '開頭要寫成小寫的 https://';
+    }
+    if (/^(\/\/|#)/.test(href)) return '';
+    var path = href.split('#')[0].split('?')[0];
+    var first = path.replace(/^[.\/]+/, '').split('/')[0];
+    if (/@/.test(first)) return '信箱前面要加 mailto:';
+    if (/\./.test(first) && !/\.(html|pdf|txt|xml|json|webp|png|jpe?g|svg|gif|mp4|zip)$/i.test(first)) return '少了開頭的 https://';
+    if (full && href.charAt(0) !== '/') return '要寫完整的網址（https:// 開頭）';
+    return files && !inSite(path, files) ? '網站裡沒有這個檔案' : '';
+  }
+
+  function validate(files) {
     var errs = [], warns = [];
     var s = state.data.site, works = state.data.works;
     var ids = {};
     var cats = s.categories.map(function (c) { return c.key; });
     var sts = s.statuses.map(function (c) { return c.key; });
+    var has = function (options, v) { return options.some(function (o) { return o[0] === v; }); };
+    var link = function (where, href, full) { var why = linkError(href, files, full); if (why) errs.push(where + '的網址「' + href + '」：' + why); };
+    var pictures = function (where, paths) {
+      paths.forEach(function (p) {
+        if (p && files && !files[p] && !state.images[p]) errs.push(where + '找不到圖片 ' + p + '（草稿不會保存上傳的圖片，要重新上傳）');
+      });
+    };
     works.forEach(function (w) {
       var name = '作品「' + (w.title.zh || w.id) + '」';
       if (!/^[a-z0-9][a-z0-9-]*$/.test(w.id)) errs.push(name + '的代號只能用英文小寫、數字和 -');
@@ -722,22 +761,30 @@
       if (!w.title.zh) errs.push(name + '沒有中文名稱');
       if (cats.indexOf(w.category) < 0) errs.push(name + '的類別不存在');
       if (sts.indexOf(w.status) < 0) errs.push(name + '的狀態不存在');
-      if (!w.cover && !w.hidden) warns.push(name + '沒有封面圖');
+      if (!has(ORIGINS, w.origin)) errs.push(name + '沒有選來源');
+      if (w.hidden) return;
+      if (!w.cover) errs.push(name + '沒有封面圖');
+      pictures(name, [w.cover].concat(w.gallery || []));
+      (w.links || []).forEach(function (l) { if (!l.href || !l.label.zh) errs.push(name + '有連結沒填完'); else link(name, l.href); });
     });
     // 遊戲與消息：和 tools/build_site.py 的檢查一致，寫錯的話網站會產生失敗
-    var gids = {};
+    var gids = {}, hiddenGames = {};
     state.data.games.forEach(function (g) {
       var name = '遊戲「' + ttl(g, 'title') + '」';
       if (!/^[a-z0-9][a-z0-9-]*$/.test(g.id) || g.id === 'index') errs.push(name + '的代號只能用英文小寫、數字和 -');
       if (gids[g.id]) errs.push('遊戲代號重複：' + g.id);
       gids[g.id] = 1;
       if (!g.title.zh || !g.short.zh) errs.push(name + '沒有完整名稱或簡稱');
-      if (g.hidden) return;
+      if (g.hidden) { hiddenGames[g.id] = 1; return; }
+      if (!has(STAGES, g.stage) || !has(MODES, g.mode)) errs.push(name + '的狀態或遊玩方式沒有選');
       if (!g.cover) errs.push(name + '沒有主圖');
       if (g.stage === 'dev' && g.play.length) errs.push(name + '是「試做」，不能放遊玩連結');
       if (g.stage !== 'dev' && !g.play.length) errs.push(name + '可以玩，但沒有遊玩連結');
       g.play.concat(g.links || []).forEach(function (l) { if (!l.href || !l.label.zh) errs.push(name + '有連結沒填完'); });
+      g.play.forEach(function (l) { if (l.href) link(name, l.href, true); });
+      (g.links || []).forEach(function (l) { if (l.href) link(name, l.href); });
       (g.shots || []).forEach(function (x) { if (!x.src || !x.alt.zh) errs.push(name + '有畫面沒有圖片或沒有說明'); });
+      pictures(name, [g.cover, g.og_image].concat((g.shots || []).map(function (x) { return x.src; }), (g.shots || []).map(function (x) { return x.src_en; })));
       if (!state.data.news.some(function (n) { return n.game === g.id; })) warns.push(name + '還沒有任何消息');
     });
     var nids = {};
@@ -749,22 +796,38 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date)) errs.push(name + '的日期格式不對');
       if (!n.title.zh) errs.push('有一則消息沒有標題（' + n.date + '）');
       if (n.game && !gids[n.game]) errs.push(name + '指定的遊戲不存在：' + n.game);
+      if (!has(NEWS_TYPES, n.type)) errs.push(name + '沒有選種類');
       if (n.link && (!n.link.href || !n.link.label.zh)) errs.push(name + '的連結沒填完');
+      else if (n.link && !hiddenGames[n.game]) link(name, n.link.href);
       if (n.date > today()) warns.push(name + '的日期在未來');
       if (n.items && n.items.zh.length && n.items.zh.length !== n.items.en.length) warns.push(name + '的更新項目，中英文數量不同');
     });
-    var known = Object.assign({}, ids, gids);
-    s.services.items.forEach(function (x) { x.examples.forEach(function (e) { if (!known[e]) errs.push('接案服務「' + ttl(x, 'title') + '」的例子不存在：' + e); }); });
+    var onSite = {};
+    works.concat(state.data.games).forEach(function (x) { if (!x.hidden) onSite[x.id] = 1; });
+    s.services.items.forEach(function (x) {
+      x.examples.forEach(function (e) {
+        if (!onSite[e]) errs.push('接案服務「' + ttl(x, 'title') + '」的例子' + (ids[e] || gids[e] ? '已經隱藏：' : '不存在：') + e);
+      });
+    });
     s.growth_page.milestones.forEach(function (m) { if (!/^\d{4}-\d{2}$/.test(m.date)) errs.push('里程碑「' + m.title.zh + '」的年月格式不對'); });
+    [['discord', 'Discord'], ['threads', 'Threads'], ['itch', 'itch.io'], ['line_stickers', 'LINE 貼圖'], ['github', 'GitHub']].forEach(function (x) {
+      if (s.settings[x[0]]) link('網站設定「' + x[1] + '」', s.settings[x[0]], true);
+    });
     // 沒填英文的欄位
     var missing = 0;
+    var shown = [s, state.data.news, state.data.games.filter(function (g) { return !g.hidden; }), works.filter(function (w) { return !w.hidden; })];
     (function walk(v) {
       if (v && typeof v === 'object' && !Array.isArray(v) && 'zh' in v && 'en' in v) {
         if (typeof v.zh === 'string' && v.zh && !v.en) missing++;
         return;
       }
       if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { if (k !== 'stack') walk(v[k]); });
-    })([s, state.data.news, state.data.games.filter(function (g) { return !g.hidden; }), works.filter(function (w) { return !w.hidden; })]);
+    })(shown);
+    // 內文裡自己寫的 <a href="…">，網址漏了開頭一樣會讓建置失敗
+    (JSON.stringify(shown).match(/href\s*=\s*\\?["'][^"'\\<>]*/g) || []).forEach(function (m) {
+      var href = m.replace(/^href\s*=\s*\\?["']/, ''), why = linkError(href, null);
+      if (why) errs.push('內文裡的連結「' + href + '」：' + why);
+    });
     works.forEach(function (w) { if (!w.hidden && w.highlights.zh.length && !w.highlights.en.length) missing++; });
     if (missing) warns.push(missing + ' 個欄位沒有英文，英文版會先顯示中文');
     return { errs: errs, warns: warns };
@@ -776,8 +839,28 @@
     }).map(function (sec) { return sec.label; });
     return out;
   }
+  // 儲存庫現在有哪些檔案。讀不到就回傳 null：圖片和站內連結不在這裡檢查，建置時仍然會擋
+  function repoFiles() {
+    return gh('/{repo}/git/trees/' + encodeURIComponent(state.cfg.branch) + '?recursive=1').then(function (d) {
+      if (d.truncated) return null;
+      var files = Object.create(null);
+      d.tree.forEach(function (x) { if (x.type === 'blob') files[x.path] = true; });
+      return files;
+    }).catch(function () { return null; });
+  }
+  var checking = false;
   $('#btn-save').addEventListener('click', function () {
-    var v = validate();
+    if (checking) return;
+    checking = true;
+    var box = $('#status'), before = box.textContent, kind = box.className;
+    setStatus('檢查中…');
+    repoFiles().then(function (files) {
+      checking = false;
+      box.textContent = before; box.className = kind;
+      askToPublish(validate(files));
+    });
+  });
+  function askToPublish(v) {
     if (v.errs.length) { alert('還不能發布：\n\n• ' + v.errs.join('\n• ')); return; }
     var parts = changedSections();
     var imgs = Object.keys(state.images);
@@ -793,7 +876,7 @@
       dlg.removeEventListener('close', onClose);
       if (dlg.returnValue === 'ok') publish($('#commit-msg').value.trim() || '後台更新');
     });
-  });
+  }
 
   function publish(message) {
     var c = state.cfg;

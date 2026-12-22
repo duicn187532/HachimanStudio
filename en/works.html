@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
+  <style>@media (scripting: enabled) { .work-more { display: none } } html:not(.no-js) .work-more { display: none }
+    .works .work-more a { text-decoration: underline } .work-more h3 { margin-top: 10px; font-size: 15px } .work-more ul { list-style: disc; padding-left: 1.2em }</style>
   <title>Work | HACHIMAN STUDIO</title>
   <meta name="description" content="Internal systems, AI tools and interactive lessons by HACHIMAN STUDIO: a meeting-room booking system, AutoML Workbench, TongLing, CS LAB and more.">
   <link rel="canonical" href="https://hachimanstudio.com/en/works.html">
@@ -18,11 +21,16 @@
   <meta property="og:description" content="Internal systems, AI tools and interactive lessons by HACHIMAN STUDIO: a meeting-room booking system, AutoML Workbench, TongLing, CS LAB and more.">
   <meta property="og:url" content="https://hachimanstudio.com/en/works.html">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/og-image-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HACHIMAN STUDIO share card: “Original games, and tools built to order.” with Hachiman the orange tabby and Orei the white cat">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3a0dac60">
+  <link rel="stylesheet" href="../assets/css/style.css?v=eaf7f892">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/en/works.html","name":"Work | HACHIMAN STUDIO","description":"Internal systems, AI tools and interactive lessons by HACHIMAN STUDIO: a meeting-room booking system, AutoML Workbench, TongLing, CS LAB and more.","inLanguage":"en","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
 </head>
 <body>
@@ -53,7 +61,7 @@
     <header class="page-head">
       <div class="wrap">
         <h1>Work</h1>
-        <p>From a first crawler in 2023 to a booking system people use every day. Each piece says where it came from: a studio project, work with partners, an internal workplace tool, or a course project. Demos and linked sites are in Chinese.</p>
+        <p>From a first crawler in 2023 to a booking system people use every day. Each piece says where it came from: a studio project, work with partners, an internal workplace tool, or a course project. Most demos and linked sites are in Chinese.</p>
       </div>
     </header>
     <section class="tight">
@@ -76,73 +84,105 @@
             <button type="button" class="chip" data-key="access" data-value="none" aria-pressed="false">Overview only <small>6</small></button>
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
         <ul class="works">
           <li id="work-meetbook" data-category="product" data-access="demo">
             <a href="projects/meetbook.html">
-              <img src="../assets/img/works/meetbook-shot.webp" alt="" width="1280" height="800">
+              <img src="../assets/img/works/meetbook-shot-s.webp" alt="" width="1280" height="800">
               <h2>MeetBook meeting-room booking</h2>
               <p>A meeting-room booking service 60 people in a department use daily. The web app, a LINE official account and an AI assistant (MCP) share one conflict check.</p>
               <span class="work-meta">Products · 2025 – 2026 · Internal workplace tool</span>
-              <span class="work-access">Online demo</span>
+              <span class="work-access">Online demo · Full case study</span>
             </a>
           </li>
           <li id="work-automl" data-category="ai" data-access="live">
             <a href="projects/automl-workbench.html">
-              <img src="../assets/img/works/automl-shot-1.webp" alt="" width="1280" height="800">
+              <img src="../assets/img/works/automl-shot-1-s.webp" alt="" width="1280" height="800">
               <h2>AutoML Workbench</h2>
               <p>An ML / DL workbench in the browser: no backend, works offline, and your data never leaves your computer. Unzip it and double-click index.html.</p>
               <span class="work-meta">AI &amp; data · 2025 – 2026 · Studio project</span>
-              <span class="work-access">Ready to use · Source code</span>
+              <span class="work-access">Ready to use · Source code · Full case study</span>
             </a>
           </li>
           <li id="work-tongling" data-category="ai" data-access="demo">
             <a href="projects/tongling.html">
-              <img src="../assets/img/works/tongling-shot.webp" alt="" width="1280" height="800">
+              <img src="../assets/img/works/tongling-shot-s.webp" alt="" width="1280" height="800">
               <h2>TongLing</h2>
               <p>A local-first workspace for turning financial-services requirements into PRDs: knowledge search, source tracing, agent help, human decisions and IT hand-off checks in one flow.</p>
               <span class="work-meta">AI &amp; data · 2026 · Studio project</span>
-              <span class="work-access">Online demo · Source code</span>
+              <span class="work-access">Online demo · Source code · Full case study</span>
             </a>
           </li>
           <li id="work-cslab" data-category="edu" data-access="live">
             <a href="projects/cs-lab.html">
-              <img src="../assets/img/works/cslab-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/cslab-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>CS LAB interactive self-study</h2>
               <p>A hub for nine interactive computer-science courses. The main course, OS LAB, has 29 chapters, 29 dedicated simulators and 174 quiz questions.</p>
               <span class="work-meta">Interactive learning · 2026 · Studio project</span>
-              <span class="work-access">Ready to use · Source code</span>
+              <span class="work-access">Ready to use · Source code · Full case study</span>
             </a>
           </li>
           <li id="work-research" data-category="edu" data-access="live">
             <a href="projects/paper-reading-room.html">
-              <img src="../assets/img/works/research-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/research-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Paper Reading Room</h2>
               <p>A static site for close reading of papers. Each passage is explained at three depths (for a five-year-old, an undergraduate and a graduate student), and formulas are taken apart symbol by symbol.</p>
               <span class="work-meta">Interactive learning · 2026 · Studio project</span>
-              <span class="work-access">Ready to use · Source code</span>
+              <span class="work-access">Ready to use · Source code · Full case study</span>
             </a>
           </li>
           <li id="work-walk" data-category="product" data-access="demo">
             <a href="#work-walk" data-work="walk">
-              <img src="../assets/img/works/walk-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/walk-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Walk</h2>
               <p>An MVP that matches dog owners with dog walkers both ways, rebuilt from a single static mockup into a working full-stack app.</p>
               <span class="work-meta">Products · 2026 · Course project</span>
               <span class="work-access">Online demo · Source code</span>
             </a>
+            <details class="work-more">
+              <summary>Details and links<span class="sr"> · Walk</span></summary>
+              <h3>My part</h3>
+              <p>Course project: product design, full-stack development</p>
+              <h3>Highlights</h3>
+              <ul>
+                <li>One account can switch between owner and walker.</li>
+                <li>AI explains recommendations and reads photos; without AI it falls back to rule-based templates.</li>
+                <li>Comes with architecture decision records (ADRs) and a one-command start script for hands-on testing.</li>
+              </ul>
+              <h3>Technology</h3>
+              <p>React · Express · SQLite · Ollama</p>
+              <p>The demo is an interactive UI concept on GitHub Pages with sample data. The full-stack MVP (React + Express + SQLite) runs locally.</p>
+              <p><a href="https://duicn187532.github.io/walk6/" target="_blank" rel="noopener">Demo<span class="sr"> (opens in a new tab)</span></a></p>
+              <p><a href="https://github.com/duicn187532/walk6" target="_blank" rel="noopener">Source code<span class="sr"> (opens in a new tab)</span></a></p>
+            </details>
           </li>
           <li id="work-garmin" data-category="ai" data-access="none">
             <a href="#work-garmin" data-work="garmin">
-              <img src="../assets/img/works/garmin-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/garmin-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Garmin Insight</h2>
               <p>Search, health trends, training load and grounded AI analysis for my own Garmin data. A web PWA and an iOS app share one API.</p>
               <span class="work-meta">AI &amp; data · 2026 · Studio project</span>
               <span class="work-access">Overview only · Source code</span>
             </a>
+            <details class="work-more">
+              <summary>Details and links<span class="sr"> · Garmin Insight</span></summary>
+              <h3>My part</h3>
+              <p>Full-stack development</p>
+              <h3>Highlights</h3>
+              <ul>
+                <li>Data is normalised into my own database first, and AI answers cite only real numbers.</li>
+                <li>Keeps the official API connector behind a clear service boundary; demo mode runs fully offline.</li>
+                <li>Monorepo: backend / web / mobile / shared.</li>
+              </ul>
+              <h3>Technology</h3>
+              <p>FastAPI · SQLAlchemy · React · Expo React Native · Gemini</p>
+              <p>The screenshots come from running the app locally with its built-in demo data (DEMO_MODE), not my real health data.</p>
+              <p><a href="https://github.com/duicn187532/garmin-dashboard" target="_blank" rel="noopener">Source code<span class="sr"> (opens in a new tab)</span></a></p>
+            </details>
           </li>
           <li id="work-learning-pass" data-category="product" data-access="demo">
             <a href="#work-learning-pass" data-work="learning-pass">
-              <img src="../assets/img/works/learning-pass-phone-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/learning-pass-phone-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Learning Pass</h2>
               <p>A rewards platform for online learning: attending, taking courses, joining in and sharing earn stars that level you up and unlock badges.</p>
               <span class="work-meta">Products · 2025 – 2026 · Internal workplace tool</span>
@@ -151,12 +191,25 @@
           </li>
           <li id="work-seatdraw" data-category="fun" data-access="none">
             <a href="#work-seatdraw" data-work="seatdraw">
-              <img src="../assets/img/works/seatdraw-phone-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/seatdraw-phone-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>SeatDraw party seating</h2>
               <p>A seat-drawing tool for events and year-end parties. The server makes sure no seat is assigned twice.</p>
               <span class="work-meta">Events &amp; fun · 2025 · Studio project</span>
               <span class="work-access">Overview only · Source code</span>
             </a>
+            <details class="work-more">
+              <summary>Details and links<span class="sr"> · SeatDraw party seating</span></summary>
+              <h3>My part</h3>
+              <p>Development</p>
+              <h3>Highlights</h3>
+              <ul>
+                <li>Enter the number of seats and start drawing; taken seats update live.</li>
+              </ul>
+              <h3>Technology</h3>
+              <p>React · TypeScript · Go · Docker</p>
+              <p>The screenshots use the live frontend with backend responses simulated in the browser; no real seat was drawn.</p>
+              <p><a href="https://github.com/duicn187532/SeatDraw" target="_blank" rel="noopener">Source code<span class="sr"> (opens in a new tab)</span></a></p>
+            </details>
           </li>
           <li id="work-news" data-category="ai" data-access="none">
             <a href="#work-news" data-work="news">
@@ -166,6 +219,18 @@
               <span class="work-meta">AI &amp; data · 2025 · Studio project</span>
               <span class="work-access">Overview only</span>
             </a>
+            <details class="work-more">
+              <summary>Details and links<span class="sr"> · News timeline</span></summary>
+              <h3>My part</h3>
+              <p>Data preparation and development</p>
+              <h3>Highlights</h3>
+              <ul>
+                <li>Documents converted to JSON and browsable by date and keyword, with sentiment scores for headlines and body text.</li>
+              </ul>
+              <h3>Technology</h3>
+              <p>HTML · JavaScript · JSON</p>
+              <p>This project is not public. You are welcome to email about it.</p>
+            </details>
           </li>
           <li id="work-sentiment" data-category="ai" data-access="none">
             <a href="#work-sentiment" data-work="sentiment">
@@ -187,25 +252,67 @@
           </li>
           <li id="work-voteright" data-category="fun" data-access="demo">
             <a href="#work-voteright" data-work="voteright">
-              <img src="../assets/img/works/voteright-phone-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/voteright-phone-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>VoteRight: 2024 policy match</h2>
               <p>A policy-matching quiz for Taiwan&#39;s 2024 presidential election: 10 issues, each with the three candidates&#39; policies in random order, and a pie chart at the end showing whose policies you lean towards.</p>
               <span class="work-meta">Events &amp; fun · 2023 – 2024 · Made with partners</span>
               <span class="work-access">Online demo · Source code</span>
             </a>
+            <details class="work-more">
+              <summary>Details and links<span class="sr"> · VoteRight: 2024 policy match</span></summary>
+              <h3>My part</h3>
+              <p>With a partner: Flask backend, MongoDB question bank, result chart and interface</p>
+              <h3>Highlights</h3>
+              <ul>
+                <li>Options never show the candidate and are shuffled each question, to reduce bias.</li>
+                <li>Answers were saved to MongoDB, and the result is a pie chart plus the full policy comparison.</li>
+              </ul>
+              <h3>Technology</h3>
+              <p>Python · Flask · MongoDB · Chart.js · Render</p>
+              <p>The demo is a static copy of the original page, in Chinese. The questions come from the original project, the candidates are anonymised as A, B and C, no ads or Facebook load, and your answers are never sent or saved.</p>
+              <p><a href="../demos/voteright/" target="_blank" rel="noopener">Demo<span class="sr"> (opens in a new tab)</span></a></p>
+              <p><a href="https://github.com/Magenga/VoteRight" target="_blank" rel="noopener">Source code<span class="sr"> (opens in a new tab)</span></a></p>
+            </details>
           </li>
           <li id="work-crawler" data-category="early" data-access="none">
             <a href="#work-crawler" data-work="crawler">
-              <img src="../assets/img/works/crawler-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="../assets/img/works/crawler-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Stock crawler × Flask site</h2>
               <p>Starting from a crawler: scraping stock prices, serving them through a Flask API, laying them out with AJAX, then adding MongoDB members and a staff back office.</p>
               <span class="work-meta">Early work · 2023 · Studio project</span>
               <span class="work-access">Overview only · Source code</span>
             </a>
+            <details class="work-more">
+              <summary>Details and links<span class="sr"> · Stock crawler × Flask site</span></summary>
+              <h3>My part</h3>
+              <p>Self-study project</p>
+              <h3>Highlights</h3>
+              <ul>
+                <li>A full record of development from scratch, and where my programming started.</li>
+              </ul>
+              <h3>Technology</h3>
+              <p>Python · Flask · MongoDB · AJAX</p>
+              <p>The screenshots come from running the original Flask site again on my machine, with stock prices saved in 2023. The background photos are Hachiman and Orei.</p>
+              <p><a href="https://github.com/duicn187532/Crawler" target="_blank" rel="noopener">Source code<span class="sr"> (opens in a new tab)</span></a></p>
+            </details>
           </li>
         </ul>
         <p class="empty" data-empty hidden>Nothing matches. Try another combination.</p>
-        <p class="note">※ Covers are our own illustrations or screenshots of the demos; all names, data and numbers in them are made up. Works marked "Online demo" are offline versions of the original interface with made-up data and never connect to a live system.</p>
+        <p class="note">※ Covers are my own illustrations or screenshots of the demos; all names, data and numbers in them are made up. Works marked "Online demo" are offline versions of the original interface with made-up data and never connect to a live system.</p>
+      </div>
+    </section>
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section class="tight" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">Get in touch</h2>
+          <p>Your idea can still be vague. Write and tell me about it. Concept consulting is free, and nothing gets built until the scope and the fee are agreed.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=Project%20or%20question">Email the studio</a>
+            <a class="btn btn-line" href="services.html">See the services</a>
+          </div>
+          <p class="mail-alt">If the button does nothing, write to <span>duicn187532@gmail.com</span></p>
+        </div>
       </div>
     </section>
   </main>
@@ -259,8 +366,8 @@
       </div>
     </div>
   </footer>
-  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div></dialog>
-  <script src="../assets/js/works.en.js?v=e1fb5fdc"></script>
-  <script src="../assets/js/site.js?v=b2b51d02"></script>
+  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div><div class="dlg-body"><a class="more" href="contact.html">Get in touch</a></div></dialog>
+  <script src="../assets/js/works.en.js?v=56a4582f"></script>
+  <script src="../assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

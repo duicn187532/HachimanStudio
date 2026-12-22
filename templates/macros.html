@@ -25,6 +25,35 @@
 </ul>
 {%- endmacro %}
 
+{#- 寄信按鈕下面把信箱寫出來：按鈕沒反應的人可以自己抄 #}
+{% macro mail_alt(settings, ui) -%}
+{% if settings.email %}<p class="mail-alt">{{ ui.mail_alt }}<span>{{ settings.email }}</span></p>{% endif %}
+{%- endmacro %}
+
+{#- 消息看完之後的追蹤入口 #}
+{% macro follow_line(settings, ui) -%}
+{% if settings.discord or settings.threads %}
+<p class="follow">{{ ui.follow_lead }}{% for key, name in [('discord', 'Discord'), ('threads', 'Threads')] if settings[key] %}{{ ui.sep if not loop.first else '' }}<a href="{{ settings[key] }}" target="_blank" rel="noopener">{{ name }}<span class="sr">{{ ui.new_tab }}</span></a>{% endfor %}</p>
+{% endif %}
+{%- endmacro %}
+
+{#- 手機版的頁內目錄（寬版面用側欄的那一份）。log 為真時多一項更新日誌 #}
+{% macro toc_mobile(toc, ui, log=false) -%}
+<nav class="toc-mobile" aria-label="{{ ui.toc }}">
+  <details>
+    <summary>{{ ui.toc }}</summary>
+    <ul>
+{% for id, label in toc %}
+      <li><a href="#{{ id }}">{{ label }}</a></li>
+{% endfor %}
+{% if log %}
+      <li><a href="#log">{{ ui.log_title }}</a></li>
+{% endif %}
+    </ul>
+  </details>
+</nav>
+{%- endmacro %}
+
 {#- 一則消息。label 為假時不寫遊戲名稱（遊戲自己的頁面） #}
 {% macro news_row(n, p, ui, label=true) -%}
 <li class="news-row" id="{{ n.id }}" data-game="{{ n.game or 'studio' }}" data-type="{{ n.type }}">

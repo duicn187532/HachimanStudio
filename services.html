@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>接案服務｜HACHIMAN STUDIO 八萬工作室</title>
   <meta name="description" content="八萬工作室接受委託：網頁遊戲與互動活動、內部系統、AI 工具、需求整理與原型、互動教材。概念諮詢不收費。">
   <link rel="canonical" href="https://hachimanstudio.com/services.html">
@@ -18,11 +19,16 @@
   <meta property="og:description" content="八萬工作室接受委託：網頁遊戲與互動活動、內部系統、AI 工具、需求整理與原型、互動教材。概念諮詢不收費。">
   <meta property="og:url" content="https://hachimanstudio.com/services.html">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="八萬工作室分享圖：「自己做遊戲，也接案做工具。」旁邊是橘貓八萬和白貓歐雷">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3a0dac60">
+  <link rel="stylesheet" href="assets/css/style.css?v=eaf7f892">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/services.html","name":"接案服務｜HACHIMAN STUDIO 八萬工作室","description":"八萬工作室接受委託：網頁遊戲與互動活動、內部系統、AI 工具、需求整理與原型、互動教材。概念諮詢不收費。","inLanguage":"zh-Hant","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
 </head>
 <body>
@@ -55,6 +61,7 @@
         <h1>接案服務</h1>
         <p>有想做的東西，或是工作上有個麻煩，不知道能不能用程式解決？寫信說說看。先免費陪你釐清要做什麼，適合的話再談製作。</p>
         <div class="actions"><a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=%E5%A7%94%E8%A8%97%E6%88%96%E8%AB%AE%E8%A9%A2">寄信給工作室</a></div>
+        <p class="mail-alt">按鈕沒反應的話，直接寄到 <span>duicn187532@gmail.com</span></p>
       </div>
     </header>
 
@@ -74,14 +81,15 @@
             <h3>做過的例子</h3>
             <ul class="proof">
               <li><a href="games/havalon.html"><img src="assets/img/games/havalon.webp" srcset="assets/img/games/havalon-s.webp 640w, assets/img/games/havalon.webp 1280w" sizes="260px" alt="" width="1280" height="720" style="object-position:center" loading="lazy"><span><strong>喵瓦隆</strong>5 到 10 個朋友用手機開一桌，找出誰在幫八萬搶王座。<small>自主開發</small></span></a></li>
-              <li><a href="works.html#work-voteright"><img src="assets/img/works/voteright-phone-1.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>VoteRight 2024 政見的選擇</strong>2024 總統大選的政見配對測驗：10 個議題、三位候選人的政見隨機排序，選完後用圓餅圖看看你支持的政見偏向誰。<small>與夥伴合作</small></span></a></li>
+              <li><a href="works.html#work-voteright"><img src="assets/img/works/voteright-phone-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>VoteRight 2024 政見的選擇</strong>2024 總統大選的政見配對測驗：10 個議題、三位候選人的政見隨機排序，選完後用圓餅圖看看你支持的政見偏向誰。<small>與夥伴合作</small></span></a></li>
+              <li><a href="works.html#work-seatdraw"><img src="assets/img/works/seatdraw-phone-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>SeatDraw 派對抽座位</strong>活動與尾牙用的抽座位小工具，伺服器端確保座位不重複分配。<small>自主開發</small></span></a></li>
             </ul>
           </div>
         </section>
         <section class="offer" id="systems" aria-labelledby="systems-title">
           <div>
             <h2 id="systems-title">內部系統與流程工具</h2>
-            <p>預約、排班、簽核、統計後台——Excel 和群組訊息，能不能換成一個好用的網頁？</p>
+            <p>把現在靠 Excel、紙本和群組訊息處理的預約、排班、簽核和統計，搬到同一個網頁系統。</p>
             <ul class="does">
               <li>網頁系統與管理後台</li>
               <li>LINE 官方帳號與 LINE Bot 串接</li>
@@ -91,15 +99,15 @@
           <div>
             <h3>做過的例子</h3>
             <ul class="proof">
-              <li><a href="projects/meetbook.html"><img src="assets/img/works/meetbook-shot.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>MeetBook 會議室預約系統</strong>三個入口共用一套衝突檢查，避免會議室被重複預約。<small>任職單位內部工具</small></span></a></li>
-              <li><a href="works.html#work-learning-pass"><img src="assets/img/works/learning-pass-phone-1.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>學習通行證</strong>數位學習的集點平台：出席、課程、互動、分享等任務累積星數，升級並解鎖徽章。<small>任職單位內部工具</small></span></a></li>
+              <li><a href="projects/meetbook.html"><img src="assets/img/works/meetbook-shot-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>MeetBook 會議室預約系統</strong>部門約 60 人每天在用，三個入口共用衝突檢查，避免重複預約。<small>任職單位內部工具</small></span></a></li>
+              <li><a href="works.html#work-learning-pass"><img src="assets/img/works/learning-pass-phone-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>學習通行證</strong>數位學習的集點平台：出席、課程、互動、分享等任務累積星數，升級並解鎖徽章。<small>任職單位內部工具</small></span></a></li>
             </ul>
           </div>
         </section>
         <section class="offer" id="ai" aria-labelledby="ai-title">
           <div>
             <h2 id="ai-title">AI 工具導入</h2>
-            <p>AI 能不能接上你的流程？MCP 連接器、知識檢索、本機模型，以及哪裡該保留人工確認。</p>
+            <p>把 AI 接到現有的工作流程，用 MCP 連接器、知識檢索或本機模型，並想清楚哪些地方要保留人工確認。</p>
             <ul class="does">
               <li>MCP 連接器，讓 AI 助理接上既有系統</li>
               <li>文件知識檢索（RAG）與來源追溯</li>
@@ -109,8 +117,8 @@
           <div>
             <h3>做過的例子</h3>
             <ul class="proof">
-              <li><a href="projects/automl-workbench.html"><img src="assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>AutoML Workbench</strong>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。<small>自主開發</small></span></a></li>
-              <li><a href="projects/tongling.html"><img src="assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>彤靈談心 TongLing</strong>AI 起草、人來決定，每一條需求都查得到出處。<small>自主開發</small></span></a></li>
+              <li><a href="projects/automl-workbench.html"><img src="assets/img/works/automl-shot-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>AutoML Workbench</strong>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。<small>自主開發</small></span></a></li>
+              <li><a href="projects/tongling.html"><img src="assets/img/works/tongling-shot-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>彤靈談心 TongLing</strong>AI 起草、人來決定，每一條需求都查得到出處。<small>自主開發</small></span></a></li>
             </ul>
           </div>
         </section>
@@ -127,14 +135,15 @@
           <div>
             <h3>做過的例子</h3>
             <ul class="proof">
-              <li><a href="works.html#work-walk"><img src="assets/img/works/walk-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>Walk 我可遛</strong>飼主與遛狗者的雙向媒合平台 MVP，從單檔靜態 mockup 重構成可完整操作的全端應用。<small>課程專案</small></span></a></li>
+              <li><a href="projects/tongling.html"><img src="assets/img/works/tongling-shot-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>彤靈談心 TongLing</strong>AI 起草、人來決定，每一條需求都查得到出處。<small>自主開發</small></span></a></li>
+              <li><a href="works.html#work-walk"><img src="assets/img/works/walk-shot-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>Walk 我可遛</strong>飼主與遛狗者的雙向媒合平台 MVP，從單檔靜態 mockup 重構成可完整操作的全端應用。<small>課程專案</small></span></a></li>
             </ul>
           </div>
         </section>
         <section class="offer" id="learning" aria-labelledby="learning-title">
           <div>
             <h2 id="learning-title">互動教材與學習網站</h2>
-            <p>難懂的知識，怎麼用模擬器、測驗與遊戲化設計，變成可以「玩」懂的內容？</p>
+            <p>用模擬器、測驗與遊戲化設計，把難懂的知識做成可以動手「玩」懂的內容。</p>
             <ul class="does">
               <li>互動模擬器與圖解</li>
               <li>章節測驗與學習進度</li>
@@ -144,8 +153,8 @@
           <div>
             <h3>做過的例子</h3>
             <ul class="proof">
-              <li><a href="projects/cs-lab.html"><img src="assets/img/works/cslab-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>CS LAB 資工互動自學</strong>九門資工課，先猜結果、再動手操作模擬器。<small>自主開發</small></span></a></li>
-              <li><a href="projects/paper-reading-room.html"><img src="assets/img/works/research-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>論文精讀室</strong>同一段論文有三種深度，公式逐個符號拆開。<small>自主開發</small></span></a></li>
+              <li><a href="projects/cs-lab.html"><img src="assets/img/works/cslab-shot-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>CS LAB 資工互動自學</strong>九門資工課，先猜結果、再動手操作模擬器。<small>自主開發</small></span></a></li>
+              <li><a href="projects/paper-reading-room.html"><img src="assets/img/works/research-shot-1-t.webp" alt="" loading="lazy" width="1280" height="800"><span><strong>論文精讀室</strong>同一段論文有三種深度，公式逐個符號拆開。<small>自主開發</small></span></a></li>
             </ul>
           </div>
         </section>
@@ -183,6 +192,19 @@
           <details><summary>諮詢要收費嗎？</summary><p>不收費。諮詢以分享經驗、幫你釐清方向為主。真的要動手製作時，才會談費用。</p></details>
           <details><summary>還沒想清楚也可以來信嗎？</summary><p>可以。把模糊的想法整理成看得懂的需求，本來就是第一步。</p></details>
           <details><summary>作品都是一個人做的嗎？</summary><p>有些是獨立完成，有些是和同事、朋友合作。每件作品的介紹裡都寫著來源和負責的部分。</p></details>
+        </div>
+      </div>
+    </section>
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">聯絡工作室</h2>
+          <p>想法還很模糊也沒關係，先寫信說說看。概念諮詢不收費，談好範圍和費用才開始做。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=%E5%A7%94%E8%A8%97%E6%88%96%E8%AB%AE%E8%A9%A2">寄信給工作室</a>
+          </div>
+          <p class="mail-alt">按鈕沒反應的話，直接寄到 <span>duicn187532@gmail.com</span></p>
         </div>
       </div>
     </section>
@@ -237,7 +259,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/js/works.js?v=da7b5464"></script>
-  <script src="assets/js/site.js?v=b2b51d02"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

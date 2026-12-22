@@ -1,0 +1,19 @@
+{% from "macros.html" import mail_alt %}
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section{% if section == 'works' and not article %} class="tight"{% endif %} aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">{{ t(c.contact.heading) }}</h2>
+          <p>{{ t(c.home_services.text) }}</p>
+          <div class="actions">
+{% if settings.email %}
+            <a class="btn btn-primary" href="mailto:{{ settings.email }}?subject={{ ui.mail_subject|urlencode }}">{{ ui.email_btn }}</a>
+{% endif %}
+{% if section != 'services' %}
+            <a class="btn btn-line" href="{{ p }}services.html">{{ ui.see_services }}</a>
+{% endif %}
+          </div>
+          {{ mail_alt(settings, ui) }}
+        </div>
+      </div>
+    </section>

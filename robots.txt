@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /content/
+Disallow: /templates/
+Disallow: /demos-src/
+Disallow: /tools/
 
 Sitemap: https://hachimanstudio.com/sitemap.xml

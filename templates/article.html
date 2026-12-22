@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {#- 一件作品的獨立頁面。標題、開頭、基本資料在 content/articles.json，內文在 content/articles/<id>.<語言>.html。
     遊戲的介紹頁是 game.html。 #}
+{% from "macros.html" import toc_mobile with context %}
 {% block main %}
     <article>
       <header class="page-head">
@@ -18,13 +19,25 @@
         </div>
       </header>
       <div class="wrap article-grid">
+{% if toc %}
+{{ toc_mobile(toc, ui) }}
+{% endif %}
         <div class="prose">
 {{ body }}
+{#- 接案服務裡把這件作品列為例子的第一項 #}
+{% for s in c.services['items'] if article.work in s.examples %}
+{% if loop.first %}
+          <p>{{ ui.similar_lead }}<a href="{{ p }}services.html#{{ s.id }}">{{ t(s.title) }}</a>{{ ui.similar_tail }}</p>
+{% endif %}
+{% endfor %}
         </div>
         <aside class="side">
           <section>
             <h2>{{ ui.facts }}</h2>
             <dl class="facts">
+{% if work %}
+              <div><dt>{{ ui.f_origin }}</dt><dd>{{ ui.origin[work.origin] }}</dd></div>
+{% endif %}
 {% for f in article.facts %}
               <div><dt>{{ t(f.k) }}</dt><dd>{{ t(f.v) }}</dd></div>
 {% endfor %}
@@ -49,10 +62,11 @@
         <header class="head"><h2 id="more-title">{{ ui.more_works }}</h2><a class="more" href="{{ p }}works.html">{{ ui.see_all_works }}</a></header>
         <ul class="cases">
 {% for a in others[:4] %}
-          <li><a href="{{ p }}{{ a.path }}"><img src="{{ r }}{{ a.cover }}" alt="" loading="lazy" width="1280" height="800"><strong>{{ a.lead }}</strong><span>{{ a.name }}</span></a></li>
+          <li><a href="{{ p }}{{ a.path }}"><img src="{{ r }}{{ thumb(a.cover) }}" alt="" loading="lazy" width="1280" height="800"><strong>{{ a.lead }}</strong><span>{{ a.name }}</span></a></li>
 {% endfor %}
         </ul>
       </div>
     </section>
 {% endif %}
+{% include "_cta.html" %}
 {% endblock %}

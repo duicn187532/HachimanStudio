@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>遊戲庫｜HACHIMAN STUDIO 八萬工作室</title>
-  <meta name="description" content="八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型、平台和遊玩連結。">
+  <meta name="description" content="八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型和平台；可以玩的附上遊玩連結。">
   <link rel="canonical" href="https://hachimanstudio.com/games/">
   <link rel="alternate" hreflang="zh-Hant" href="https://hachimanstudio.com/games/">
   <link rel="alternate" hreflang="en" href="https://hachimanstudio.com/en/games/">
@@ -15,15 +16,20 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HACHIMAN STUDIO 八萬工作室">
   <meta property="og:title" content="遊戲庫｜HACHIMAN STUDIO 八萬工作室">
-  <meta property="og:description" content="八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型、平台和遊玩連結。">
+  <meta property="og:description" content="八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型和平台；可以玩的附上遊玩連結。">
   <meta property="og:url" content="https://hachimanstudio.com/games/">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="八萬工作室分享圖：「自己做遊戲，也接案做工具。」旁邊是橘貓八萬和白貓歐雷">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3a0dac60">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/games/","name":"遊戲庫｜HACHIMAN STUDIO 八萬工作室","description":"八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型、平台和遊玩連結。","inLanguage":"zh-Hant","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=eaf7f892">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/games/","name":"遊戲庫｜HACHIMAN STUDIO 八萬工作室","description":"八萬工作室的所有遊戲：每款都寫著是試玩、試做還是正式版，單機還是線上，還有類型和平台；可以玩的附上遊玩連結。","inLanguage":"zh-Hant","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -78,6 +84,7 @@
             <button type="button" class="chip" data-key="mode" data-value="online" aria-pressed="false">線上 <small>1</small></button>
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
         <ul class="library">
           <li class="lib" data-stage="demo" data-mode="single">
             <a class="lib-art" href="../games/hachiman-farm.html" tabindex="-1" aria-hidden="true"><span class="art"><img src="../assets/img/works/farm-key.webp" srcset="../assets/img/works/farm-key-s.webp 640w, ../assets/img/works/farm-key.webp 1280w" sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 400px" alt="" width="1280" height="720" style="object-position:center" data-motion="{&#34;map&#34;:&#34;assets/img/motion/hachiman-farm.webp?v=1e495c1f&#34;,&#34;reach&#34;:9.0,&#34;pace&#34;:1.7,&#34;glow&#34;:0.16,&#34;bits&#34;:{&#34;src&#34;:&#34;assets/img/motion/hachiman-farm-bits.webp?v=cd27b1e8&#34;,&#34;n&#34;:20,&#34;from&#34;:[0.1,-0.1,1.3,0.6],&#34;way&#34;:[-0.052,0.058,0.02,0.012],&#34;look&#34;:[9,15,11,30],&#34;show&#34;:1}}"></span></a>
@@ -281,8 +288,8 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/js/works.js?v=da7b5464"></script>
-  <script src="../assets/js/site.js?v=b2b51d02"></script>
-  <script src="../assets/js/alive.js?v=38d51ab8"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="../assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
+  <script src="../assets/js/alive.js?v=7676febf"></script>
 </body>
 </html>

@@ -9,10 +9,14 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var link = navigator.connection || {};
   if (!arts.length || !window.WebGLRenderingContext || calm.matches || link.saveData) return;
+  var main = arts.filter(function (i) { return i.hasAttribute('data-motion-auto'); })[0] || null;   // 自己會動的那一張
+  var hover = window.matchMedia('(hover: hover)').matches;
+  if (!main && !hover) return;   // 例如手機上的遊戲庫：沒有圖會自己動，也滑不上去，不用開 WebGL
 
   var ROOT = document.documentElement.getAttribute('data-root') || '';
   var KEY = 'hs-motion';
   var off = false;
+  var dead = false;   // 畫布被瀏覽器收回之後，這一頁就停在原圖
   try { off = localStorage.getItem(KEY) === 'off'; } catch (e) { /* 不能存就每次都從會動開始 */ }
 
   /* 控制圖由左到右三格：
@@ -204,7 +208,7 @@
     raf = 0;
   }
   function play(img) {
-    if (off || calm.matches || (now && now.img === img)) return;
+    if (dead || off || calm.matches || (now && now.img === img)) return;
     want = img;
     kit(img).then(function (set) {
       if (want !== img || off) return;
@@ -221,7 +225,6 @@
   }
 
   /* 自己會動的那一張：看得到才動 */
-  var main = arts.filter(function (i) { return i.hasAttribute('data-motion-auto'); })[0] || null;
   var seen = false;
   function rest() { if (main && seen) play(main); else stop(); }
   if (main) {
@@ -232,7 +235,7 @@
   }
 
   /* 其他封面：滑鼠移上去或用鍵盤選到時才動 */
-  if (window.matchMedia('(hover: hover)').matches) {
+  if (hover) {
     var wait = 0;
     arts.forEach(function (img) {
       if (img === main) return;
@@ -246,10 +249,16 @@
     });
   }
   window.addEventListener('resize', function () { if (now) { size(now.img); draw(now.set); } });
-  canvas.addEventListener('webglcontextlost', function () { stop(); off = true; });
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-motion-toggle]'));
+  canvas.addEventListener('webglcontextlost', function () {
+    stop();
+    dead = true;
+    canvas.remove();
+    toggles.forEach(function (b) { b.hidden = true; });
+  });
 
   /* 暫停鈕：記在這個瀏覽器裡 */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-motion-toggle]'), function (b) {
+  toggles.forEach(function (b) {
     var paint = function () { b.classList.toggle('is-off', off); b.setAttribute('aria-label', off ? b.dataset.play : b.dataset.pause); b.title = off ? b.dataset.play : b.dataset.pause; };
     paint();
     b.hidden = false;

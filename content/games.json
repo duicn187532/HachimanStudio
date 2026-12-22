@@ -39,6 +39,10 @@
       "zh": "免費",
       "en": "Free"
     },
+    "before_play": {
+      "zh": "手機請橫著拿。從 Threads、Instagram 點進來畫面怪怪的話，改用 Chrome 或 Safari 開啟。",
+      "en": "On a phone, hold it sideways. If it looks wrong inside Threads or Instagram, open it in Chrome or Safari."
+    },
     "cover": "assets/img/works/farm-key.webp",
     "cover_alt": {
       "zh": "八萬舉著一根大胡蘿蔔，歐雷抱著一籃雞蛋，後面是牧場和食堂",
@@ -51,6 +55,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-11",
+    "updated": "2026-12-22",
     "play": [
       {
         "label": {
@@ -71,7 +76,7 @@
       {
         "label": {
           "zh": "LINE 貼圖「八萬牧場：幹話老師」",
-          "en": "LINE stickers: Hachiman Farm: Nonsense Masters"
+          "en": "\"Hachiman Farm: Nonsense Masters\" LINE stickers"
         },
         "href": "https://line.me/S/sticker/38831870"
       }
@@ -117,7 +122,7 @@
         },
         "v": {
           "zh": "春天的前 14 天，約一小時起",
-          "en": "The first 14 days of spring, from about an hour"
+          "en": "The first 14 days of spring, about an hour or more"
         }
       },
       {
@@ -174,6 +179,10 @@
       "zh": "免費",
       "en": "Free"
     },
+    "before_play": {
+      "zh": "手機橫著拿最好操作，直著拿也能玩。",
+      "en": "On a phone, sideways works best, but upright is fine too. The game is in Traditional Chinese for now."
+    },
     "cover": "assets/img/games/valley.webp",
     "cover_alt": {
       "zh": "圍藍圍巾的歐雷和圍紅圍巾的八萬拿著劍站在山崖上，後面是天空中的鯨魚和一座高塔",
@@ -186,6 +195,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-12",
+    "updated": "2026-12-22",
     "play": [
       {
         "label": {
@@ -243,7 +253,7 @@
           "en": "English name"
         },
         "v": {
-          "zh": "暫定",
+          "zh": "Round Cat Tales: The Valley（暫定）",
           "en": "Working title"
         }
       }
@@ -290,6 +300,10 @@
       "zh": "免費",
       "en": "Free"
     },
+    "before_play": {
+      "zh": "手機請橫著拿。第一次會下載圖片，標題畫面可選，約 43–114 MB。",
+      "en": "On a phone, hold it sideways. The first play downloads about 43–114 MB. It starts in Chinese: switch at the top right of the title screen."
+    },
     "cover": "assets/img/games/haungeon-quest.webp",
     "cover_alt": {
       "zh": "拿著魔法書的歐雷、披著紅披風的八萬、戴著花冠、拿鈴鐺法杖的柴犬妞妞，站在紫色水晶洞窟裡",
@@ -302,6 +316,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-11",
+    "updated": "2026-12-22",
     "play": [
       {
         "label": {
@@ -417,6 +432,10 @@
       "zh": "免費",
       "en": "Free"
     },
+    "before_play": {
+      "zh": "手機直著拿就能玩，玩的時候要連網。",
+      "en": "Hold your phone upright. You need to be online, and the game is in Traditional Chinese."
+    },
     "cover": "assets/img/games/space.webp",
     "cover_alt": {
       "zh": "貨艙裡，八萬拿著光刃長刀，歐雷扛著大鎚，貓船員在後面守著罐罐，吸塵器和掃地機正從破洞闖進來",
@@ -429,6 +448,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-12",
+    "updated": "2026-12-22",
     "play": [
       {
         "label": {
@@ -499,7 +519,7 @@
           "en": "English name"
         },
         "v": {
-          "zh": "暫定",
+          "zh": "Round Cat Ark: Purr（暫定）",
           "en": "Working title"
         }
       }
@@ -546,6 +566,10 @@
       "zh": "免費",
       "en": "Free"
     },
+    "before_play": {
+      "zh": "每人用自己的手機，不用註冊。人還沒到齊，可以先選「單人測試」。",
+      "en": "Everyone uses their own phone, with no sign-up. The game is in Traditional Chinese."
+    },
     "cover": "assets/img/games/havalon.webp",
     "cover_alt": {
       "zh": "歐雷在王座上睡著了，騎士們在旁邊歡呼，八萬抱著枕頭想著那張王座",
@@ -558,6 +582,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-10",
+    "updated": "2026-12-22",
     "play": [
       {
         "label": {
@@ -643,8 +668,8 @@
       "en": "Adventurers decide how to adventure. Your job is to make them want to stay."
     },
     "description": {
-      "zh": "經營冒險者公會的單機遊戲。會長是橘貓八萬，櫃檯是白貓歐雷。你負責招募、培養、派遣冒險者；進了迷宮之後，他們會自己決定怎麼做。",
-      "en": "A single-player game about running an adventurers' guild. Hachiman is the guild master and Orei minds the desk. You recruit, train and send people out, and once they are in the dungeon they make their own decisions."
+      "zh": "開發中，還不能玩。經營冒險者公會的單機遊戲。會長是橘貓八萬，櫃檯是白貓歐雷。你負責招募、培養、派遣冒險者；進了迷宮之後，他們會自己決定怎麼做。",
+      "en": "In development, not playable yet. A single-player game about running an adventurers' guild. Hachiman is the guild master and Orei minds the desk. You recruit, train and send people out, and once they are in the dungeon they make their own decisions."
     },
     "players": {
       "zh": "",
@@ -674,6 +699,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-12",
+    "updated": "2026-12-22",
     "play": [],
     "links": [],
     "shots": [
@@ -713,7 +739,7 @@
           "en": "English name"
         },
         "v": {
-          "zh": "暫定",
+          "zh": "Round Cat Guild: Adventurers Wanted（暫定）",
           "en": "Working title"
         }
       }
@@ -771,6 +797,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-12",
+    "updated": "2026-12-22",
     "play": [],
     "links": [],
     "shots": [
@@ -778,7 +805,7 @@
         "src": "assets/img/games/jianghu-1.webp",
         "alt": {
           "zh": "測試場景的實際畫面：八萬在竹林裡點亮路燈",
-          "en": "A capture from a test area: Hachiman lights a road lamp in the bamboo"
+          "en": "A screenshot from a test area: Hachiman lighting a road lamp in the bamboo grove"
         }
       },
       {
@@ -820,7 +847,7 @@
           "en": "English name"
         },
         "v": {
-          "zh": "暫定",
+          "zh": "Round Cat Jianghu: The Cats' Inn（暫定）",
           "en": "Working title"
         }
       }

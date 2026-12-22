@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>CS LAB: computer science you can experiment with | HACHIMAN STUDIO</title>
   <meta name="description" content="CS LAB is a set of nine interactive computer-science courses in Traditional Chinese, including operating systems, networks and data structures. How each chapter works, what the main course OS LAB contains, and where to start.">
   <link rel="canonical" href="https://hachimanstudio.com/en/projects/cs-lab.html">
@@ -17,13 +18,18 @@
   <meta property="og:title" content="CS LAB: computer science you can experiment with">
   <meta property="og:description" content="CS LAB is a set of nine interactive computer-science courses in Traditional Chinese, including operating systems, networks and data structures. How each chapter works, what the main course OS LAB contains, and where to start.">
   <meta property="og:url" content="https://hachimanstudio.com/en/projects/cs-lab.html">
-  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/cslab-shot-2.webp">
+  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/cslab-shot-2-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screenshot of CS LAB interactive self-study">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=3a0dac60">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CS LAB: computer science you can experiment with","url":"https://hachimanstudio.com/en/projects/cs-lab.html","description":"CS LAB is a set of nine interactive computer-science courses in Traditional Chinese, including operating systems, networks and data structures. How each chapter works, what the main course OS LAB contains, and where to start.","image":"https://hachimanstudio.com/assets/img/works/cslab-shot-2.webp","dateModified":"2026-12-17","author":{"@type":"Person","name":"Hachiman's Dad"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"en"}</script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=eaf7f892">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"CS LAB: computer science you can experiment with","url":"https://hachimanstudio.com/en/projects/cs-lab.html","description":"CS LAB is a set of nine interactive computer-science courses in Traditional Chinese, including operating systems, networks and data structures. How each chapter works, what the main course OS LAB contains, and where to start.","image":"https://hachimanstudio.com/assets/img/works/cslab-shot-2-og.jpg","dateModified":"2026-12-17","author":{"@type":"Person","name":"Hachiman's Dad"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://hachimanstudio.com/en/works.html"},{"@type":"ListItem","position":2,"name":"CS LAB interactive self-study","item":"https://hachimanstudio.com/en/projects/cs-lab.html"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -63,6 +69,19 @@
         </div>
       </header>
       <div class="wrap article-grid">
+<nav class="toc-mobile" aria-label="On this page">
+  <details>
+    <summary>On this page</summary>
+    <ul>
+      <li><a href="#rhythm">How a chapter works</a></li>
+      <li><a href="#example">An example: CPU scheduling</a></li>
+      <li><a href="#courses">Nine courses</a></li>
+      <li><a href="#start">Where to start</a></li>
+      <li><a href="#privacy">Progress and privacy</a></li>
+      <li><a href="#limits">Good to know</a></li>
+    </ul>
+  </details>
+</nav>
         <div class="prose">
 <p>I studied finance at university and only later began teaching myself computer science. Scheduling, paging and deadlock in an operating system are all invisible processes. From text and still pictures alone, it is hard to imagine what is going on.</p>
 <p>CS LAB turns my self-study notes into interactive lessons. Where a mechanism is abstract, there is a simulator you can step through and adjust. The course is written in Traditional Chinese.</p>
@@ -105,12 +124,13 @@
 <h2 id="limits">Good to know</h2>
 <p>I put the material together myself from what such courses commonly cover. It is not a translation or adaptation of any textbook. The simulators are simplified on purpose so the principle is easy to see, and they differ from the real Linux kernel. To go deeper, pair them with xv6 or real Linux exercises.</p>
 <p>If you find a mistake, please tell me on <a href="https://github.com/duicn187532/os-lab" target="_blank" rel="noopener">GitHub</a>.</p>
-
+          <p>Have a similar need? See “<a href="../services.html#learning">Interactive lessons and learning sites</a>” under Services. Concept consulting is free.</p>
         </div>
         <aside class="side">
           <section>
             <h2>At a glance</h2>
             <dl class="facts">
+              <div><dt>Origin</dt><dd>Studio project</dd></div>
               <div><dt>Status</dt><dd>Open source, ready to use</dd></div>
               <div><dt>Date</dt><dd>October 2026</dd></div>
               <div><dt>My role</dt><dd>Course design and development</dd></div>
@@ -138,11 +158,25 @@
       <div class="wrap">
         <header class="head"><h2 id="more-title">More work</h2><a class="more" href="../works.html">See all work</a></header>
         <ul class="cases">
-          <li><a href="../projects/meetbook.html"><img src="../../assets/img/works/meetbook-shot.webp" alt="" loading="lazy" width="1280" height="800"><strong>Three ways to book, one conflict check, no double bookings.</strong><span>MeetBook meeting-room booking</span></a></li>
-          <li><a href="../projects/automl-workbench.html"><img src="../../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>Train models in the browser, with no Python and no uploads.</strong><span>AutoML Workbench</span></a></li>
-          <li><a href="../projects/tongling.html"><img src="../../assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI drafts, people decide, and every requirement has a source.</strong><span>TongLing</span></a></li>
-          <li><a href="../projects/paper-reading-room.html"><img src="../../assets/img/works/research-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>One passage at three depths, with formulas taken apart.</strong><span>Paper Reading Room</span></a></li>
+          <li><a href="../projects/meetbook.html"><img src="../../assets/img/works/meetbook-shot-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>About 60 people use it daily; one conflict check stops double bookings.</strong><span>MeetBook meeting-room booking</span></a></li>
+          <li><a href="../projects/automl-workbench.html"><img src="../../assets/img/works/automl-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>Train models in the browser, with no Python and no uploads.</strong><span>AutoML Workbench</span></a></li>
+          <li><a href="../projects/tongling.html"><img src="../../assets/img/works/tongling-shot-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI drafts, people decide, and every requirement has a source.</strong><span>TongLing</span></a></li>
+          <li><a href="../projects/paper-reading-room.html"><img src="../../assets/img/works/research-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>One passage at three depths, with formulas taken apart.</strong><span>Paper Reading Room</span></a></li>
         </ul>
+      </div>
+    </section>
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">Get in touch</h2>
+          <p>Your idea can still be vague. Write and tell me about it. Concept consulting is free, and nothing gets built until the scope and the fee are agreed.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=Project%20or%20question">Email the studio</a>
+            <a class="btn btn-line" href="../services.html">See the services</a>
+          </div>
+          <p class="mail-alt">If the button does nothing, write to <span>duicn187532@gmail.com</span></p>
+        </div>
       </div>
     </section>
   </main>
@@ -196,7 +230,7 @@
       </div>
     </div>
   </footer>
-  <script src="../../assets/js/works.en.js?v=e1fb5fdc"></script>
-  <script src="../../assets/js/site.js?v=b2b51d02"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="../../assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

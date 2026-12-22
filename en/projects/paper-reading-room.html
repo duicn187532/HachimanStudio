@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>Paper Reading Room: one passage, three depths | HACHIMAN STUDIO</title>
   <meta name="description" content="The Paper Reading Room covers 9 papers on memory for AI agents. Three depths of explanation, five questions for every paper, spaced review and quizzes, and how it separates the authors&#39; conclusions from my own inference.">
   <link rel="canonical" href="https://hachimanstudio.com/en/projects/paper-reading-room.html">
@@ -17,13 +18,18 @@
   <meta property="og:title" content="Paper Reading Room: one passage, three depths">
   <meta property="og:description" content="The Paper Reading Room covers 9 papers on memory for AI agents. Three depths of explanation, five questions for every paper, spaced review and quizzes, and how it separates the authors&#39; conclusions from my own inference.">
   <meta property="og:url" content="https://hachimanstudio.com/en/projects/paper-reading-room.html">
-  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/research-shot-1.webp">
+  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/research-shot-1-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screenshot of Paper Reading Room">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=3a0dac60">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Paper Reading Room: one passage, three depths","url":"https://hachimanstudio.com/en/projects/paper-reading-room.html","description":"The Paper Reading Room covers 9 papers on memory for AI agents. Three depths of explanation, five questions for every paper, spaced review and quizzes, and how it separates the authors' conclusions from my own inference.","image":"https://hachimanstudio.com/assets/img/works/research-shot-1.webp","dateModified":"2026-12-17","author":{"@type":"Person","name":"Hachiman's Dad"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"en"}</script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=eaf7f892">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Paper Reading Room: one passage, three depths","url":"https://hachimanstudio.com/en/projects/paper-reading-room.html","description":"The Paper Reading Room covers 9 papers on memory for AI agents. Three depths of explanation, five questions for every paper, spaced review and quizzes, and how it separates the authors' conclusions from my own inference.","image":"https://hachimanstudio.com/assets/img/works/research-shot-1-og.jpg","dateModified":"2026-12-17","author":{"@type":"Person","name":"Hachiman's Dad"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://hachimanstudio.com/en/works.html"},{"@type":"ListItem","position":2,"name":"Paper Reading Room","item":"https://hachimanstudio.com/en/projects/paper-reading-room.html"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -63,6 +69,19 @@
         </div>
       </header>
       <div class="wrap article-grid">
+<nav class="toc-mobile" aria-label="On this page">
+  <details>
+    <summary>On this page</summary>
+    <ul>
+      <li><a href="#levels">One passage, three depths</a></li>
+      <li><a href="#five">Five questions for every paper</a></li>
+      <li><a href="#evidence">What the authors say and what I infer</a></li>
+      <li><a href="#review">Remembering it afterwards</a></li>
+      <li><a href="#papers">Papers so far</a></li>
+      <li><a href="#how">How to use it</a></li>
+    </ul>
+  </details>
+</nav>
         <div class="prose">
 <p>In my part-time master's programme I study long-term memory for LLM agents: when a conversation is cut off, or memories go out of date or interfere with each other, how can an agent still remember the right thing? The papers I have read are collected on this site, one page each, all read with the same method. The site is written in Traditional Chinese.</p>
 <figure><img src="../../assets/img/works/research-shot-1.webp" alt="The bookshelf on the home page, listing papers and reading progress" loading="lazy" width="1280" height="800"><figcaption>The bookshelf lists the main point of each paper and how far you have read.</figcaption></figure>
@@ -115,12 +134,13 @@
 <h2 id="how">How to use it</h2>
 <p>Open the site, pick a paper from the shelf and start reading. There is no sign-up. Progress, notes and answers stay in your browser. You can download a backup, and export your notes as Markdown.</p>
 <p>The source is on <a href="https://github.com/duicn187532/self-research" target="_blank" rel="noopener">GitHub</a>. If an explanation looks wrong, please email me or leave a message.</p>
-
+          <p>Have a similar need? See “<a href="../services.html#learning">Interactive lessons and learning sites</a>” under Services. Concept consulting is free.</p>
         </div>
         <aside class="side">
           <section>
             <h2>At a glance</h2>
             <dl class="facts">
+              <div><dt>Origin</dt><dd>Studio project</dd></div>
               <div><dt>Status</dt><dd>Open source, ready to use</dd></div>
               <div><dt>Date</dt><dd>October 2026</dd></div>
               <div><dt>My role</dt><dd>Design and development</dd></div>
@@ -148,11 +168,25 @@
       <div class="wrap">
         <header class="head"><h2 id="more-title">More work</h2><a class="more" href="../works.html">See all work</a></header>
         <ul class="cases">
-          <li><a href="../projects/meetbook.html"><img src="../../assets/img/works/meetbook-shot.webp" alt="" loading="lazy" width="1280" height="800"><strong>Three ways to book, one conflict check, no double bookings.</strong><span>MeetBook meeting-room booking</span></a></li>
-          <li><a href="../projects/automl-workbench.html"><img src="../../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>Train models in the browser, with no Python and no uploads.</strong><span>AutoML Workbench</span></a></li>
-          <li><a href="../projects/tongling.html"><img src="../../assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI drafts, people decide, and every requirement has a source.</strong><span>TongLing</span></a></li>
-          <li><a href="../projects/cs-lab.html"><img src="../../assets/img/works/cslab-shot-2.webp" alt="" loading="lazy" width="1280" height="800"><strong>Nine computer-science courses: guess first, then try the simulator.</strong><span>CS LAB interactive self-study</span></a></li>
+          <li><a href="../projects/meetbook.html"><img src="../../assets/img/works/meetbook-shot-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>About 60 people use it daily; one conflict check stops double bookings.</strong><span>MeetBook meeting-room booking</span></a></li>
+          <li><a href="../projects/automl-workbench.html"><img src="../../assets/img/works/automl-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>Train models in the browser, with no Python and no uploads.</strong><span>AutoML Workbench</span></a></li>
+          <li><a href="../projects/tongling.html"><img src="../../assets/img/works/tongling-shot-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI drafts, people decide, and every requirement has a source.</strong><span>TongLing</span></a></li>
+          <li><a href="../projects/cs-lab.html"><img src="../../assets/img/works/cslab-shot-2-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>Nine computer-science courses: guess first, then try the simulator.</strong><span>CS LAB interactive self-study</span></a></li>
         </ul>
+      </div>
+    </section>
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">Get in touch</h2>
+          <p>Your idea can still be vague. Write and tell me about it. Concept consulting is free, and nothing gets built until the scope and the fee are agreed.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=Project%20or%20question">Email the studio</a>
+            <a class="btn btn-line" href="../services.html">See the services</a>
+          </div>
+          <p class="mail-alt">If the button does nothing, write to <span>duicn187532@gmail.com</span></p>
+        </div>
       </div>
     </section>
   </main>
@@ -206,7 +240,7 @@
       </div>
     </div>
   </footer>
-  <script src="../../assets/js/works.en.js?v=e1fb5fdc"></script>
-  <script src="../../assets/js/site.js?v=b2b51d02"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="../../assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ on:
       - "tools/build_site.py"
       - "assets/css/**"
       - "assets/js/site.js"
+      - "assets/js/alive.js"
       - "assets/img/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:
@@ -48,11 +49,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rebuild site from content"
-          # 後台可能剛好又發布了一次：先接上最新的 main 再推
+          # 後台可能剛好又發布了一次：先接上最新的 main 再推；三次都推不上去，這次建置就算失敗
+          pushed=false
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
+            git pull --rebase origin main && git push origin HEAD:main && { pushed=true; break; }
+            git rebase --abort 2>/dev/null || true
             sleep 3
           done
+          $pushed || exit 1
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Ask GitHub Pages to redeploy
         if: steps.commit.outputs.changed == 'true'

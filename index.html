@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>HACHIMAN STUDIO 八萬工作室｜獨立遊戲與接案開發</title>
   <meta name="description" content="八萬工作室是台灣的獨立工作室，做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。">
   <link rel="canonical" href="https://hachimanstudio.com/">
@@ -18,12 +19,17 @@
   <meta property="og:description" content="八萬工作室是台灣的獨立工作室，做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。">
   <meta property="og:url" content="https://hachimanstudio.com/">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="八萬工作室分享圖：「自己做遊戲，也接案做工具。」旁邊是橘貓八萬和白貓歐雷">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3a0dac60">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/","name":"HACHIMAN STUDIO 八萬工作室｜獨立遊戲與接案開發","description":"八萬工作室是台灣的獨立工作室，做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。","inLanguage":"zh-Hant","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=eaf7f892">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/","name":"HACHIMAN STUDIO 八萬工作室｜獨立遊戲與接案開發","description":"八萬工作室是台灣的獨立工作室，做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。","inLanguage":"zh-Hant","publisher":{"@id":"https://hachimanstudio.com/#studio"}},{"@type":"WebSite","@id":"https://hachimanstudio.com/#website","url":"https://hachimanstudio.com/","name":"八萬工作室","alternateName":"HACHIMAN STUDIO","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -116,7 +122,7 @@
               <span class="art"><img src="assets/img/games/guild.webp" srcset="assets/img/games/guild-s.webp 640w, assets/img/games/guild.webp 1280w" sizes="(max-width: 860px) 50vw, 400px" alt="" width="1280" height="720" style="object-position:center" loading="lazy" data-motion="{&#34;map&#34;:&#34;assets/img/motion/guild.webp?v=38323cea&#34;,&#34;reach&#34;:9.0,&#34;pace&#34;:1.4,&#34;glow&#34;:0.26,&#34;fire&#34;:5.0,&#34;bits&#34;:{&#34;src&#34;:&#34;assets/img/motion/guild-bits.webp?v=190ace2e&#34;,&#34;n&#34;:16,&#34;from&#34;:[0.515,0.3,0.575,0.42],&#34;way&#34;:[0.004,-0.045,0.016,0.006],&#34;look&#34;:[4,8,2.5,4.5],&#34;show&#34;:0.9,&#34;light&#34;:1}}"></span>
               <span class="wall-text">
                 <span class="wall-name">圓喵公會</span>
-                <span class="wall-meta"><span class="tag tag-dev">試做</span>單機・公會經營模擬</span>
+                <span class="wall-meta"><span class="tag tag-dev">試做</span>單機・公會經營模擬・還不能玩</span>
               </span>
             </a>
           </li>
@@ -125,7 +131,7 @@
               <span class="art"><img src="assets/img/games/jianghu.webp" srcset="assets/img/games/jianghu-s.webp 640w, assets/img/games/jianghu.webp 1280w" sizes="(max-width: 860px) 50vw, 400px" alt="" width="1280" height="720" style="object-position:center" loading="lazy" data-motion="{&#34;map&#34;:&#34;assets/img/motion/jianghu.webp?v=6c727a77&#34;,&#34;reach&#34;:9.0,&#34;pace&#34;:1.55,&#34;glow&#34;:0.24,&#34;fog&#34;:[150,168,188,0.62],&#34;bits&#34;:{&#34;src&#34;:&#34;assets/img/motion/jianghu-bits.webp?v=2f205f00&#34;,&#34;n&#34;:15,&#34;from&#34;:[0.35,-0.12,1.25,0.55],&#34;way&#34;:[-0.05,0.052,0.018,0.012],&#34;look&#34;:[9,15,11,40],&#34;show&#34;:0.95}}"></span>
               <span class="wall-text">
                 <span class="wall-name">圓喵江湖</span>
-                <span class="wall-meta"><span class="tag tag-dev">試做</span>單機・武俠動作 RPG</span>
+                <span class="wall-meta"><span class="tag tag-dev">試做</span>單機・武俠動作 RPG・還不能玩</span>
               </span>
             </a>
           </li>
@@ -171,22 +177,22 @@
         <header class="head"><div><h2 id="works-title">作品案例</h2><p>內部系統、AI 工具和互動教材。示範版裡的資料都是虛構的。</p></div><a class="more" href="works.html">看全部作品</a></header>
         <ul class="cases">
           <li><a href="projects/meetbook.html">
-            <img src="assets/img/works/meetbook-shot.webp" alt="" loading="lazy" width="1280" height="800">
-            <strong>三個入口共用一套衝突檢查，避免會議室被重複預約。</strong>
+            <img src="assets/img/works/meetbook-shot-s.webp" alt="" loading="lazy" width="1280" height="800">
+            <strong>部門約 60 人每天在用，三個入口共用衝突檢查，避免重複預約。</strong>
             <span>MeetBook 會議室預約系統・產品服務</span>
           </a></li>
           <li><a href="projects/automl-workbench.html">
-            <img src="assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="1280" height="800">
+            <img src="assets/img/works/automl-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800">
             <strong>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。</strong>
             <span>AutoML Workbench・AI 與資料</span>
           </a></li>
           <li><a href="projects/tongling.html">
-            <img src="assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="1280" height="800">
+            <img src="assets/img/works/tongling-shot-s.webp" alt="" loading="lazy" width="1280" height="800">
             <strong>AI 起草、人來決定，每一條需求都查得到出處。</strong>
             <span>彤靈談心 TongLing・AI 與資料</span>
           </a></li>
           <li><a href="projects/cs-lab.html">
-            <img src="assets/img/works/cslab-shot-1.webp" alt="" loading="lazy" width="1280" height="800">
+            <img src="assets/img/works/cslab-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800">
             <strong>九門資工課，先猜結果、再動手操作模擬器。</strong>
             <span>CS LAB 資工互動自學・互動教材</span>
           </a></li>
@@ -213,13 +219,21 @@
         <div class="ways">
           <div class="way">
             <h3>想委託或合作</h3>
-            <p>還沒成形的點子、想解決的麻煩，或是想知道 AI 能不能幫上忙，都可以寫信來。回信用的是下班時間，可能需要幾天。</p>
-            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=%E5%A7%94%E8%A8%97%E6%88%96%E8%AB%AE%E8%A9%A2">寄信給工作室</a>
+            <p>還沒成形的點子、想解決的麻煩，或是想知道 AI 能不能幫上忙，都可以寫信來。概念諮詢不收費。回信都在下班後，可能需要幾天。</p>
+            <div class="actions" style="margin-top:auto;align-items:center">
+              <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=%E5%A7%94%E8%A8%97%E6%88%96%E8%AB%AE%E8%A9%A2">寄信給工作室</a>
+              <a class="more" href="services.html">看服務內容</a>
+            </div>
+            <p class="mail-alt">按鈕沒反應的話，直接寄到 <span>duicn187532@gmail.com</span></p>
           </div>
           <div class="way">
             <h3>遊戲的問題和建議</h3>
             <p>遇到問題、想許願，或只是想分享今天遊戲裡發生的事，都歡迎來聊。不用 Discord 的話，在 Threads 留言或寄信也可以。</p>
             <a class="btn btn-line" href="https://discord.gg/ePsvGJyeF8" target="_blank" rel="noopener">到 Discord 回報</a>
+            <p class="way-links">
+              <a href="https://www.threads.com/@joe0910" target="_blank" rel="noopener">Threads<span class="sr">（另開分頁）</span></a>
+              <a href="mailto:duicn187532@gmail.com">寄信給工作室</a>
+            </p>
           </div>
         </div>
       </div>
@@ -275,8 +289,8 @@
       </div>
     </div>
   </footer>
-  <script src="assets/js/works.js?v=da7b5464"></script>
-  <script src="assets/js/site.js?v=b2b51d02"></script>
-  <script src="assets/js/alive.js?v=38d51ab8"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
+  <script src="assets/js/alive.js?v=7676febf"></script>
 </body>
 </html>

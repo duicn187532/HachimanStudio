@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>Game library | HACHIMAN STUDIO</title>
-  <meta name="description" content="Every game from HACHIMAN STUDIO, with its status, mode, genre, platforms and a link to play.">
+  <meta name="description" content="Every game from HACHIMAN STUDIO, with its status, mode, genre and platforms, and a play link for the ones you can play.">
   <link rel="canonical" href="https://hachimanstudio.com/en/games/">
   <link rel="alternate" hreflang="zh-Hant" href="https://hachimanstudio.com/games/">
   <link rel="alternate" hreflang="en" href="https://hachimanstudio.com/en/games/">
@@ -15,15 +16,20 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HACHIMAN STUDIO">
   <meta property="og:title" content="Game library | HACHIMAN STUDIO">
-  <meta property="og:description" content="Every game from HACHIMAN STUDIO, with its status, mode, genre, platforms and a link to play.">
+  <meta property="og:description" content="Every game from HACHIMAN STUDIO, with its status, mode, genre and platforms, and a play link for the ones you can play.">
   <meta property="og:url" content="https://hachimanstudio.com/en/games/">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/og-image-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HACHIMAN STUDIO share card: “Original games, and tools built to order.” with Hachiman the orange tabby and Orei the white cat">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=3a0dac60">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/en/games/","name":"Game library | HACHIMAN STUDIO","description":"Every game from HACHIMAN STUDIO, with its status, mode, genre, platforms and a link to play.","inLanguage":"en","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=eaf7f892">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/en/games/","name":"Game library | HACHIMAN STUDIO","description":"Every game from HACHIMAN STUDIO, with its status, mode, genre and platforms, and a play link for the ones you can play.","inLanguage":"en","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -78,6 +84,7 @@
             <button type="button" class="chip" data-key="mode" data-value="online" aria-pressed="false">Online <small>1</small></button>
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
         <ul class="library">
           <li class="lib" data-stage="demo" data-mode="single">
             <a class="lib-art" href="../games/hachiman-farm.html" tabindex="-1" aria-hidden="true"><span class="art"><img src="../../assets/img/works/farm-key.webp" srcset="../../assets/img/works/farm-key-s.webp 640w, ../../assets/img/works/farm-key.webp 1280w" sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 400px" alt="" width="1280" height="720" style="object-position:center" data-motion="{&#34;map&#34;:&#34;assets/img/motion/hachiman-farm.webp?v=1e495c1f&#34;,&#34;reach&#34;:9.0,&#34;pace&#34;:1.7,&#34;glow&#34;:0.16,&#34;bits&#34;:{&#34;src&#34;:&#34;assets/img/motion/hachiman-farm-bits.webp?v=cd27b1e8&#34;,&#34;n&#34;:20,&#34;from&#34;:[0.1,-0.1,1.3,0.6],&#34;way&#34;:[-0.052,0.058,0.02,0.012],&#34;look&#34;:[9,15,11,30],&#34;show&#34;:1}}"></span></a>
@@ -91,6 +98,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>Farm and diner sim</dd></div>
                 <div><dt>Platforms</dt><dd>Web (computer and phone)</dd></div>
+                <div><dt>Languages</dt><dd>English, Traditional Chinese</dd></div>
                 <div><dt>Price</dt><dd>Free</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div>
               </dl>
@@ -112,6 +120,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>3D action RPG</dd></div>
                 <div><dt>Platforms</dt><dd>Web (computer and phone)</dd></div>
+                <div><dt>Languages</dt><dd>Traditional Chinese</dd></div>
                 <div><dt>Price</dt><dd>Free</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-12-20">2026.12.20</time></dd></div>
               </dl>
@@ -133,6 +142,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>Deckbuilding roguelite</dd></div>
                 <div><dt>Platforms</dt><dd>Web (computer and phone), Windows</dd></div>
+                <div><dt>Languages</dt><dd>English, Traditional Chinese, Japanese, Korean</dd></div>
                 <div><dt>Price</dt><dd>Free</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-11-28">2026.11.28</time></dd></div>
               </dl>
@@ -154,6 +164,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>Tower defence</dd></div>
                 <div><dt>Platforms</dt><dd>Web (phone and computer)</dd></div>
+                <div><dt>Languages</dt><dd>Traditional Chinese</dd></div>
                 <div><dt>Price</dt><dd>Free</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-12-22">2026.12.22</time></dd></div>
               </dl>
@@ -175,6 +186,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>Social deduction</dd></div>
                 <div><dt>Platforms</dt><dd>Web (phone and computer)</dd></div>
+                <div><dt>Languages</dt><dd>Traditional Chinese</dd></div>
                 <div><dt>Price</dt><dd>Free</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-11-14">2026.11.14</time></dd></div>
               </dl>
@@ -196,6 +208,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>Guild management sim</dd></div>
                 <div><dt>Platforms</dt><dd>Web (planned, computer and phone)</dd></div>
+                <div><dt>Languages</dt><dd>Traditional Chinese</dd></div>
                 <div><dt>Price</dt><dd>Not decided</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-12-22">2026.12.22</time></dd></div>
               </dl>
@@ -217,6 +230,7 @@
               <dl class="mini">
                 <div><dt>Genre</dt><dd>Wuxia action RPG</dd></div>
                 <div><dt>Platforms</dt><dd>Windows (planned for Steam)</dd></div>
+                <div><dt>Languages</dt><dd>Traditional Chinese</dd></div>
                 <div><dt>Price</dt><dd>Not decided</dd></div>
                 <div><dt>Last update</dt><dd><time datetime="2026-12-22">2026.12.22</time></dd></div>
               </dl>
@@ -281,8 +295,8 @@
       </div>
     </div>
   </footer>
-  <script src="../../assets/js/works.en.js?v=e1fb5fdc"></script>
-  <script src="../../assets/js/site.js?v=b2b51d02"></script>
-  <script src="../../assets/js/alive.js?v=38d51ab8"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="../../assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
+  <script src="../../assets/js/alive.js?v=7676febf"></script>
 </body>
 </html>

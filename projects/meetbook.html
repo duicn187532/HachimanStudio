@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
   <title>MeetBook：部門 60 人的會議室預約｜HACHIMAN STUDIO 八萬工作室</title>
   <meta name="description" content="MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。">
   <link rel="canonical" href="https://hachimanstudio.com/projects/meetbook.html">
@@ -17,13 +18,18 @@
   <meta property="og:title" content="MeetBook：部門 60 人的會議室預約">
   <meta property="og:description" content="MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。">
   <meta property="og:url" content="https://hachimanstudio.com/projects/meetbook.html">
-  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/meetbook-shot.webp">
+  <meta property="og:image" content="https://hachimanstudio.com/assets/img/works/meetbook-shot-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeetBook 會議室預約系統的畫面截圖">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=3a0dac60">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MeetBook：部門 60 人的會議室預約","url":"https://hachimanstudio.com/projects/meetbook.html","description":"MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。","image":"https://hachimanstudio.com/assets/img/works/meetbook-shot.webp","dateModified":"2026-12-17","author":{"@type":"Person","name":"八萬爸"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"zh-Hant"}</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=eaf7f892">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"MeetBook：部門 60 人的會議室預約","url":"https://hachimanstudio.com/projects/meetbook.html","description":"MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。","image":"https://hachimanstudio.com/assets/img/works/meetbook-shot-og.jpg","dateModified":"2026-12-17","author":{"@type":"Person","name":"八萬爸"},"publisher":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"inLanguage":"zh-Hant"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"作品案例","item":"https://hachimanstudio.com/works.html"},{"@type":"ListItem","position":2,"name":"MeetBook 會議室預約系統","item":"https://hachimanstudio.com/projects/meetbook.html"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -62,6 +68,21 @@
         </div>
       </header>
       <div class="wrap article-grid">
+<nav class="toc-mobile" aria-label="這一頁">
+  <details>
+    <summary>這一頁</summary>
+    <ul>
+      <li><a href="#live">先回答「現在有沒有空」</a></li>
+      <li><a href="#conflict">怎麼避免重複預約</a></li>
+      <li><a href="#line">在 LINE 裡也能訂</a></li>
+      <li><a href="#ai">讓 AI 助理幫忙，但由人確認</a></li>
+      <li><a href="#move">搬家：換掉後端，不影響使用</a></li>
+      <li><a href="#admin">用資料看會議室夠不夠</a></li>
+      <li><a href="#learned">這個專案教我的事</a></li>
+      <li><a href="#try">可以試試看</a></li>
+    </ul>
+  </details>
+</nav>
         <div class="prose">
 <p>會議室預約看起來很簡單，誰先填誰就先用。實際用起來，麻煩多半出在「同時」：兩個人同時按下預約、一場會議要同時用兩間，或是有人用網頁訂、有人用 LINE 訂。MeetBook 把這些情況都交給同一套規則處理。</p>
 <figure><img src="../assets/img/works/meetbook-shot.webp" alt="MeetBook 的 LIVE 頁面，列出三間會議室當天可預約的時段" loading="lazy" width="1280" height="800"><figcaption>LIVE 頁：打開就知道今天哪一間、幾點有空。畫面是虛構資料的示範版。</figcaption></figure>
@@ -100,12 +121,13 @@
 <p>這是我第一次把作品交給整個部門每天使用。功能做完以後，還要處理使用者的回饋、舊資料的格式，以及換後端時的搬遷。預約規則集中在同一個地方，後來加上 LINE 和 AI 助理時，就能沿用同一套檢查。</p>
 <h2 id="try">可以試試看</h2>
 <p>正式系統只給內部使用，所以另外做了<a href="../demos/meetbook/" target="_blank" rel="noopener">線上示範</a>。它用的是原本的前端，資料換成虛構的，可以隨意預約和取消，不會儲存，也不會連到正式環境。</p>
-
+          <p>有類似的需求？看看接案服務的「<a href="../services.html#systems">內部系統與流程工具</a>」，概念諮詢不收費。</p>
         </div>
         <aside class="side">
           <section>
             <h2>基本資料</h2>
             <dl class="facts">
+              <div><dt>來源</dt><dd>任職單位內部工具</dd></div>
               <div><dt>狀態</dt><dd>營運中，部門約 60 人使用</dd></div>
               <div><dt>時間</dt><dd>2025 年 2 月起</dd></div>
               <div><dt>我的角色</dt><dd>產品規劃、全端開發、維運</dd></div>
@@ -133,11 +155,25 @@
       <div class="wrap">
         <header class="head"><h2 id="more-title">其他作品</h2><a class="more" href="../works.html">看全部作品</a></header>
         <ul class="cases">
-          <li><a href="../projects/automl-workbench.html"><img src="../assets/img/works/automl-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。</strong><span>AutoML Workbench</span></a></li>
-          <li><a href="../projects/tongling.html"><img src="../assets/img/works/tongling-shot.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI 起草、人來決定，每一條需求都查得到出處。</strong><span>彤靈談心 TongLing</span></a></li>
-          <li><a href="../projects/cs-lab.html"><img src="../assets/img/works/cslab-shot-2.webp" alt="" loading="lazy" width="1280" height="800"><strong>九門資工課，先猜結果、再動手操作模擬器。</strong><span>CS LAB 資工互動自學</span></a></li>
-          <li><a href="../projects/paper-reading-room.html"><img src="../assets/img/works/research-shot-1.webp" alt="" loading="lazy" width="1280" height="800"><strong>同一段論文有三種深度，公式逐個符號拆開。</strong><span>論文精讀室</span></a></li>
+          <li><a href="../projects/automl-workbench.html"><img src="../assets/img/works/automl-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>不裝 Python、不上傳資料，在瀏覽器裡訓練模型。</strong><span>AutoML Workbench</span></a></li>
+          <li><a href="../projects/tongling.html"><img src="../assets/img/works/tongling-shot-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>AI 起草、人來決定，每一條需求都查得到出處。</strong><span>彤靈談心 TongLing</span></a></li>
+          <li><a href="../projects/cs-lab.html"><img src="../assets/img/works/cslab-shot-2-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>九門資工課，先猜結果、再動手操作模擬器。</strong><span>CS LAB 資工互動自學</span></a></li>
+          <li><a href="../projects/paper-reading-room.html"><img src="../assets/img/works/research-shot-1-s.webp" alt="" loading="lazy" width="1280" height="800"><strong>同一段論文有三種深度，公式逐個符號拆開。</strong><span>論文精讀室</span></a></li>
         </ul>
+      </div>
+    </section>
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">聯絡工作室</h2>
+          <p>想法還很模糊也沒關係，先寫信說說看。概念諮詢不收費，談好範圍和費用才開始做。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=%E5%A7%94%E8%A8%97%E6%88%96%E8%AB%AE%E8%A9%A2">寄信給工作室</a>
+            <a class="btn btn-line" href="../services.html">看服務內容</a>
+          </div>
+          <p class="mail-alt">按鈕沒反應的話，直接寄到 <span>duicn187532@gmail.com</span></p>
+        </div>
       </div>
     </section>
   </main>
@@ -191,7 +227,7 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/js/works.js?v=da7b5464"></script>
-  <script src="../assets/js/site.js?v=b2b51d02"></script>
+  <script>window.HS_DATA={"site":{"email":"duicn187532@gmail.com","goatcounter":"duicn187532"}};</script>
+  <script src="../assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js')</script>
+  <style>@media (scripting: enabled) { .work-more { display: none } } html:not(.no-js) .work-more { display: none }
+    .works .work-more a { text-decoration: underline } .work-more h3 { margin-top: 10px; font-size: 15px } .work-more ul { list-style: disc; padding-left: 1.2em }</style>
   <title>作品案例｜HACHIMAN STUDIO 八萬工作室</title>
   <meta name="description" content="八萬工作室做過的內部系統、AI 工具與互動教材：會議室預約系統、AutoML Workbench、彤靈談心、CS LAB 等。">
   <link rel="canonical" href="https://hachimanstudio.com/works.html">
@@ -18,11 +21,16 @@
   <meta property="og:description" content="八萬工作室做過的內部系統、AI 工具與互動教材：會議室預約系統、AutoML Workbench、彤靈談心、CS LAB 等。">
   <meta property="og:url" content="https://hachimanstudio.com/works.html">
   <meta property="og:image" content="https://hachimanstudio.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="八萬工作室分享圖：「自己做遊戲，也接案做工具。」旁邊是橘貓八萬和白貓歐雷">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-adsense-account" content="ca-pub-2154790721575335">
+  <link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3a0dac60">
+  <link rel="stylesheet" href="assets/css/style.css?v=eaf7f892">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},{"@type":"WebPage","url":"https://hachimanstudio.com/works.html","name":"作品案例｜HACHIMAN STUDIO 八萬工作室","description":"八萬工作室做過的內部系統、AI 工具與互動教材：會議室預約系統、AutoML Workbench、彤靈談心、CS LAB 等。","inLanguage":"zh-Hant","publisher":{"@id":"https://hachimanstudio.com/#studio"}}]}</script>
 </head>
 <body>
@@ -69,80 +77,112 @@
             <button type="button" class="chip" data-key="category" data-value="early" aria-pressed="false">早期作品 <small>1</small></button>
           </fieldset>
           <fieldset>
-            <legend>可用性</legend>
+            <legend>體驗方式</legend>
             <button type="button" class="chip" data-key="access" data-value="" aria-pressed="true">全部</button>
             <button type="button" class="chip" data-key="access" data-value="live" aria-pressed="false">可直接使用 <small>3</small></button>
             <button type="button" class="chip" data-key="access" data-value="demo" aria-pressed="false">線上示範 <small>5</small></button>
             <button type="button" class="chip" data-key="access" data-value="none" aria-pressed="false">僅介紹 <small>6</small></button>
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
         <ul class="works">
           <li id="work-meetbook" data-category="product" data-access="demo">
             <a href="projects/meetbook.html">
-              <img src="assets/img/works/meetbook-shot.webp" alt="" width="1280" height="800">
+              <img src="assets/img/works/meetbook-shot-s.webp" alt="" width="1280" height="800">
               <h2>MeetBook 會議室預約系統</h2>
               <p>部門 60 人每天在用的會議室預約服務：網頁、LINE 官方帳號、AI 助理（MCP）三個入口共用同一套衝突檢查。</p>
               <span class="work-meta">產品服務・2025 – 2026・任職單位內部工具</span>
-              <span class="work-access">線上示範</span>
+              <span class="work-access">線上示範・看完整案例</span>
             </a>
           </li>
           <li id="work-automl" data-category="ai" data-access="live">
             <a href="projects/automl-workbench.html">
-              <img src="assets/img/works/automl-shot-1.webp" alt="" width="1280" height="800">
+              <img src="assets/img/works/automl-shot-1-s.webp" alt="" width="1280" height="800">
               <h2>AutoML Workbench</h2>
               <p>瀏覽器裡的 ML / DL 工作台：無後端、可離線，資料不離開電腦；解壓縮後雙擊 index.html 就能用。</p>
               <span class="work-meta">AI 與資料・2025 – 2026・自主開發</span>
-              <span class="work-access">可直接使用・原始碼</span>
+              <span class="work-access">可直接使用・原始碼・看完整案例</span>
             </a>
           </li>
           <li id="work-tongling" data-category="ai" data-access="demo">
             <a href="projects/tongling.html">
-              <img src="assets/img/works/tongling-shot.webp" alt="" width="1280" height="800">
+              <img src="assets/img/works/tongling-shot-s.webp" alt="" width="1280" height="800">
               <h2>彤靈談心 TongLing</h2>
               <p>本機優先的金融需求整理與 PRD 工作台：知識檢索、來源追溯、Agent 輔助、人工決策與 IT 交付檢查串成一條流程。</p>
               <span class="work-meta">AI 與資料・2026・自主開發</span>
-              <span class="work-access">線上示範・原始碼</span>
+              <span class="work-access">線上示範・原始碼・看完整案例</span>
             </a>
           </li>
           <li id="work-cslab" data-category="edu" data-access="live">
             <a href="projects/cs-lab.html">
-              <img src="assets/img/works/cslab-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/cslab-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>CS LAB 資工互動自學</h2>
               <p>九門資工課的互動教材入口，主課程 OS LAB 有 29 章、29 個專屬模擬器與 174 題測驗。</p>
               <span class="work-meta">互動教材・2026・自主開發</span>
-              <span class="work-access">可直接使用・原始碼</span>
+              <span class="work-access">可直接使用・原始碼・看完整案例</span>
             </a>
           </li>
           <li id="work-research" data-category="edu" data-access="live">
             <a href="projects/paper-reading-room.html">
-              <img src="assets/img/works/research-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/research-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>論文精讀室</h2>
               <p>幫助精讀論文的靜態網站：同一段內容提供五歲／大學生／研究生三種解釋深度，公式逐符號拆解。</p>
               <span class="work-meta">互動教材・2026・自主開發</span>
-              <span class="work-access">可直接使用・原始碼</span>
+              <span class="work-access">可直接使用・原始碼・看完整案例</span>
             </a>
           </li>
           <li id="work-walk" data-category="product" data-access="demo">
             <a href="#work-walk" data-work="walk">
-              <img src="assets/img/works/walk-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/walk-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Walk 我可遛</h2>
               <p>飼主與遛狗者的雙向媒合平台 MVP，從單檔靜態 mockup 重構成可完整操作的全端應用。</p>
               <span class="work-meta">產品服務・2026・課程專案</span>
               <span class="work-access">線上示範・原始碼</span>
             </a>
+            <details class="work-more">
+              <summary>做法與連結<span class="sr">・Walk 我可遛</span></summary>
+              <h3>負責的部分</h3>
+              <p>課程專案：產品設計、全端開發</p>
+              <h3>重點</h3>
+              <ul>
+                <li>角色可兼任：同一帳號能切換「飼主／遛狗者」。</li>
+                <li>AI 推薦理由與照片判讀；沒有 AI 時自動改用規則模板。</li>
+                <li>附架構決策紀錄（ADR）與一鍵啟動腳本，方便實際體驗測試。</li>
+              </ul>
+              <h3>技術</h3>
+              <p>React・Express・SQLite・Ollama</p>
+              <p>「線上示範」是放在 GitHub Pages 的互動原型（UI Concept），資料皆為示範用；完整的全端 MVP（React＋Express＋SQLite）需要在本機啟動。</p>
+              <p><a href="https://duicn187532.github.io/walk6/" target="_blank" rel="noopener">線上示範<span class="sr">（另開分頁）</span></a></p>
+              <p><a href="https://github.com/duicn187532/walk6" target="_blank" rel="noopener">原始碼<span class="sr">（另開分頁）</span></a></p>
+            </details>
           </li>
           <li id="work-garmin" data-category="ai" data-access="none">
             <a href="#work-garmin" data-work="garmin">
-              <img src="assets/img/works/garmin-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/garmin-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>Garmin Insight</h2>
               <p>個人 Garmin 資料的搜尋、健康趨勢、訓練負荷與有根據的 AI 分析，Web PWA 與 iOS App 共用 API。</p>
               <span class="work-meta">AI 與資料・2026・自主開發</span>
               <span class="work-access">僅介紹・原始碼</span>
             </a>
+            <details class="work-more">
+              <summary>做法與連結<span class="sr">・Garmin Insight</span></summary>
+              <h3>負責的部分</h3>
+              <p>全端開發</p>
+              <h3>重點</h3>
+              <ul>
+                <li>資料先正規化存到自己的資料庫，AI 回答只引用實際數據。</li>
+                <li>保留官方 API connector 的服務邊界，示範模式可完全離線。</li>
+                <li>Monorepo：backend / web / mobile / shared。</li>
+              </ul>
+              <h3>技術</h3>
+              <p>FastAPI・SQLAlchemy・React・Expo React Native・Gemini</p>
+              <p>截圖是在本機用專案內建的示範資料（DEMO_MODE）啟動，不是我的真實健康資料。</p>
+              <p><a href="https://github.com/duicn187532/garmin-dashboard" target="_blank" rel="noopener">原始碼<span class="sr">（另開分頁）</span></a></p>
+            </details>
           </li>
           <li id="work-learning-pass" data-category="product" data-access="demo">
             <a href="#work-learning-pass" data-work="learning-pass">
-              <img src="assets/img/works/learning-pass-phone-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/learning-pass-phone-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>學習通行證</h2>
               <p>數位學習的集點平台：出席、課程、互動、分享等任務累積星數，升級並解鎖徽章。</p>
               <span class="work-meta">產品服務・2025 – 2026・任職單位內部工具</span>
@@ -151,12 +191,25 @@
           </li>
           <li id="work-seatdraw" data-category="fun" data-access="none">
             <a href="#work-seatdraw" data-work="seatdraw">
-              <img src="assets/img/works/seatdraw-phone-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/seatdraw-phone-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>SeatDraw 派對抽座位</h2>
               <p>活動與尾牙用的抽座位小工具，伺服器端確保座位不重複分配。</p>
               <span class="work-meta">活動與娛樂・2025・自主開發</span>
               <span class="work-access">僅介紹・原始碼</span>
             </a>
+            <details class="work-more">
+              <summary>做法與連結<span class="sr">・SeatDraw 派對抽座位</span></summary>
+              <h3>負責的部分</h3>
+              <p>開發</p>
+              <h3>重點</h3>
+              <ul>
+                <li>輸入座位數即可開抽，已分配狀態即時更新。</li>
+              </ul>
+              <h3>技術</h3>
+              <p>React・TypeScript・Go・Docker</p>
+              <p>截圖用的是線上的前端，後端回應在瀏覽器內模擬，沒有真的抽座位。</p>
+              <p><a href="https://github.com/duicn187532/SeatDraw" target="_blank" rel="noopener">原始碼<span class="sr">（另開分頁）</span></a></p>
+            </details>
           </li>
           <li id="work-news" data-category="ai" data-access="none">
             <a href="#work-news" data-work="news">
@@ -166,6 +219,18 @@
               <span class="work-meta">AI 與資料・2025・自主開發</span>
               <span class="work-access">僅介紹</span>
             </a>
+            <details class="work-more">
+              <summary>做法與連結<span class="sr">・新聞時間軸</span></summary>
+              <h3>負責的部分</h3>
+              <p>資料整理與開發</p>
+              <h3>重點</h3>
+              <ul>
+                <li>文件轉 JSON，依日期與關鍵字瀏覽，並標出標題與內文的情緒分數。</li>
+              </ul>
+              <h3>技術</h3>
+              <p>HTML・JavaScript・JSON</p>
+              <p>這個專案沒有公開，想了解細節歡迎來信。</p>
+            </details>
           </li>
           <li id="work-sentiment" data-category="ai" data-access="none">
             <a href="#work-sentiment" data-work="sentiment">
@@ -187,25 +252,67 @@
           </li>
           <li id="work-voteright" data-category="fun" data-access="demo">
             <a href="#work-voteright" data-work="voteright">
-              <img src="assets/img/works/voteright-phone-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/voteright-phone-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>VoteRight 2024 政見的選擇</h2>
               <p>2024 總統大選的政見配對測驗：10 個議題、三位候選人的政見隨機排序，選完後用圓餅圖看看你支持的政見偏向誰。</p>
               <span class="work-meta">活動與娛樂・2023 – 2024・與夥伴合作</span>
               <span class="work-access">線上示範・原始碼</span>
             </a>
+            <details class="work-more">
+              <summary>做法與連結<span class="sr">・VoteRight 2024 政見的選擇</span></summary>
+              <h3>負責的部分</h3>
+              <p>與夥伴合作：Flask 後端、MongoDB 題庫、結果圖表與介面</p>
+              <h3>重點</h3>
+              <ul>
+                <li>政見選項不顯示候選人、每題隨機排序，降低先入為主的影響。</li>
+                <li>作答結果存進 MongoDB，最後以圓餅圖與完整政見對照呈現。</li>
+              </ul>
+              <h3>技術</h3>
+              <p>Python・Flask・MongoDB・Chart.js・Render</p>
+              <p>「線上示範」是原本頁面的靜態版：題庫取自原專案，候選人改以 A／B／C 匿名，不載入廣告與 Facebook，作答不會送出或儲存。</p>
+              <p><a href="demos/voteright/" target="_blank" rel="noopener">線上示範<span class="sr">（另開分頁）</span></a></p>
+              <p><a href="https://github.com/Magenga/VoteRight" target="_blank" rel="noopener">原始碼<span class="sr">（另開分頁）</span></a></p>
+            </details>
           </li>
           <li id="work-crawler" data-category="early" data-access="none">
             <a href="#work-crawler" data-work="crawler">
-              <img src="assets/img/works/crawler-shot-1.webp" alt="" width="1280" height="800" loading="lazy">
+              <img src="assets/img/works/crawler-shot-1-s.webp" alt="" width="1280" height="800" loading="lazy">
               <h2>股價爬蟲 × Flask 網站</h2>
               <p>從爬蟲出發：抓取股價、用 Flask 發 API、前端 AJAX 排版，再加上 MongoDB 會員與員工後台。</p>
               <span class="work-meta">早期作品・2023・自主開發</span>
               <span class="work-access">僅介紹・原始碼</span>
             </a>
+            <details class="work-more">
+              <summary>做法與連結<span class="sr">・股價爬蟲 × Flask 網站</span></summary>
+              <h3>負責的部分</h3>
+              <p>自學專案</p>
+              <h3>重點</h3>
+              <ul>
+                <li>完整記錄從 0 開始的開發歷程，是我寫程式的起點。</li>
+              </ul>
+              <h3>技術</h3>
+              <p>Python・Flask・MongoDB・AJAX</p>
+              <p>截圖是在本機重新啟動當年的 Flask 網站，股價為 2023 年存下的資料；背景照片就是八萬和歐雷。</p>
+              <p><a href="https://github.com/duicn187532/Crawler" target="_blank" rel="noopener">原始碼<span class="sr">（另開分頁）</span></a></p>
+            </details>
           </li>
         </ul>
         <p class="empty" data-empty hidden>這個條件下沒有作品，換個條件看看。</p>
         <p class="note">※ 封面為自製的示意圖或示範版截圖，畫面中的人名、資料與數字均為虛構。標示「線上示範」的作品是原本介面搭配虛構資料的離線版本，不會連到任何正式環境。</p>
+      </div>
+    </section>
+    <!-- 看完接案服務、作品案例或案例頁之後的下一步 -->
+    <section class="tight" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="cta-title">聯絡工作室</h2>
+          <p>想法還很模糊也沒關係，先寫信說說看。概念諮詢不收費，談好範圍和費用才開始做。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:duicn187532@gmail.com?subject=%E5%A7%94%E8%A8%97%E6%88%96%E8%AB%AE%E8%A9%A2">寄信給工作室</a>
+            <a class="btn btn-line" href="services.html">看服務內容</a>
+          </div>
+          <p class="mail-alt">按鈕沒反應的話，直接寄到 <span>duicn187532@gmail.com</span></p>
+        </div>
       </div>
     </section>
   </main>
@@ -259,8 +366,8 @@
       </div>
     </div>
   </footer>
-  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="關閉"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div></dialog>
-  <script src="assets/js/works.js?v=da7b5464"></script>
-  <script src="assets/js/site.js?v=b2b51d02"></script>
+  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="關閉"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div><div class="dlg-body"><a class="more" href="contact.html">聯絡工作室</a></div></dialog>
+  <script src="assets/js/works.js?v=fa36304c"></script>
+  <script src="assets/js/site.js?v=7b376e60" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

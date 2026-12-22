@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{# 畫面出現之前就拿掉 no-js，手機選單才不會先攤開再收起；site.js 載不到時，下面的 onerror 會加回來 #}
+  <script>document.documentElement.classList.remove('no-js')</script>
 {% block head_extra %}{% endblock %}
   <title>{{ t(meta.title) }}</title>
   <meta name="description" content="{{ attr(meta.description) }}">
@@ -23,12 +25,19 @@
   <meta property="og:description" content="{{ og.description }}">
   <meta property="og:url" content="{{ url }}">
   <meta property="og:image" content="{{ base }}{{ og.image }}">
+{% if og.card %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{% endif %}
+  <meta property="og:image:alt" content="{{ og.alt }}">
   <meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'zh_TW' }}">
   <meta name="twitter:card" content="summary_large_image">
 {% if adsense %}
   <meta name="google-adsense-account" content="{{ adsense }}">
 {% endif %}
-  <link rel="preload" href="{{ r }}assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+{% for weight in [400, 700, 900] %}
+  <link rel="preload" href="{{ r }}assets/fonts/lato-latin-{{ weight }}-normal.woff2" as="font" type="font/woff2" crossorigin>
+{% endfor %}
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
   <script type="application/ld+json">{{ ld_json }}</script>
 </head>
@@ -102,8 +111,12 @@
     </div>
   </footer>
 {% block after %}{% endblock %}
+{% if data_js %}
   <script src="{{ asset(data_js) }}"></script>
-  <script src="{{ asset('assets/js/site.js') }}"></script>
+{% else %}
+  <script>window.HS_DATA={{ site_data }};</script>
+{% endif %}
+  <script src="{{ asset('assets/js/site.js') }}" onerror="document.documentElement.classList.add('no-js')"></script>
 {% if 'data-motion=' in self.main() %}
   <script src="{{ asset('assets/js/alive.js') }}"></script>
 {% endif %}

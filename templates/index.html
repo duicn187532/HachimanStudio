@@ -22,7 +22,7 @@
               <span class="wall-text">
                 <span class="wall-name">{{ g.short }}</span>
 {% if loop.first %}                <span class="wall-tagline">{{ g.tagline }}</span>
-{% endif %}                <span class="wall-meta"><span class="tag tag-{{ g.stage }}">{{ g.stage_label }}</span>{{ g.mode_label }}{{ ui.sep }}{{ g.genre }}</span>
+{% endif %}                <span class="wall-meta"><span class="tag tag-{{ g.stage }}">{{ g.stage_label }}</span>{{ g.mode_label }}{{ ui.sep }}{{ g.genre }}{% if g.stage == 'dev' %}{{ ui.sep }}{{ ui.not_yet }}{% endif %}</span>
               </span>
             </a>
 {% if loop.first %}            {{ motion_toggle(g, ui) }}
@@ -67,7 +67,7 @@
         <ul class="cases">
 {% for w in (works|selectattr('featured')|list)[:4] %}
           <li><a href="{{ w.page or ('works.html#work-' ~ w.id) }}">
-            <img src="{{ r }}{{ w.cover }}" alt="" loading="lazy" width="1280" height="800">
+            <img src="{{ r }}{{ thumb(w.cover) }}" alt="" loading="lazy" width="1280" height="800">
             <strong>{{ w.headline or w.title }}</strong>
             <span>{{ w.title }}{{ ui.sep }}{{ w.category_label }}</span>
           </a></li>

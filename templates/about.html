@@ -18,7 +18,7 @@
           <div><dt>{{ t(x.k) }}</dt><dd>{{ t(x.v) }}</dd></div>
 {% endfor %}
 {% if settings.email %}
-          <div><dt>{{ ui.nav_contact }}</dt><dd><a href="contact.html">{{ settings.email }}</a></dd></div>
+          <div><dt>{{ ui.nav_contact }}</dt><dd><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></dd></div>
 {% endif %}
         </dl>
       </div>

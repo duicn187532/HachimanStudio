@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import cover with context %}
+{% from "macros.html" import cover, mail_alt with context %}
 {% block main %}
     <header class="page-head">
       <div class="wrap">
@@ -8,6 +8,7 @@
 {% if settings.email %}
         <div class="actions"><a class="btn btn-primary" href="mailto:{{ settings.email }}?subject={{ ui.mail_subject|urlencode }}">{{ ui.email_btn }}</a></div>
 {% endif %}
+        {{ mail_alt(settings, ui) }}
       </div>
     </header>
 
@@ -32,7 +33,7 @@
               <li><a href="{{ g.path }}">{{ cover(g, '260px') }}<span><strong>{{ g.short }}</strong>{{ g.tagline }}<small>{{ ui.origin.own }}</small></span></a></li>
 {% endfor %}
 {% for w in works if w.id == id %}
-              <li><a href="{{ w.page or ('works.html#work-' ~ w.id) }}"><img src="{{ r }}{{ w.cover }}" alt="" loading="lazy" width="1280" height="800"><span><strong>{{ w.title }}</strong>{{ w.headline or w.summary }}<small>{{ w.origin_label }}</small></span></a></li>
+              <li><a href="{{ w.page or ('works.html#work-' ~ w.id) }}"><img src="{{ r }}{{ thumb(w.cover, '-t') }}" alt="" loading="lazy" width="1280" height="800"><span><strong>{{ w.title }}</strong>{{ w.headline or w.summary }}<small>{{ w.origin_label }}</small></span></a></li>
 {% endfor %}
 {% endfor %}
             </ul>
@@ -75,4 +76,5 @@
         </div>
       </div>
     </section>
+{% include "_cta.html" %}
 {% endblock %}

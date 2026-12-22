@@ -122,7 +122,7 @@ window.HS_DATA = {
      "href": "https://github.com/duicn187532/tongling-prototype"
     }
    ],
-   "note": "「線上示範」是正式版（Alpha）介面：在本機用正式版後端載入虛構的範例專案、操作一輪後錄下資料，在瀏覽器內重播。可以瀏覽各頁面與切換 Agent／手動流程，但不會執行 AI 或儲存變更。",
+   "note": "「線上示範」是實際的 Alpha 介面：在本機用同一版後端載入虛構的範例專案、操作一輪後錄下資料，在瀏覽器內重播。可以瀏覽各頁面與切換 Agent／手動流程，但不會執行 AI 或儲存變更。",
    "page": "projects/tongling.html"
   },
   {

@@ -19,8 +19,8 @@
       "en": "Book a room on the web, in LINE or through an AI assistant, all behind one conflict check. This page covers how it avoids double bookings and what has changed since 2025."
     },
     "card": {
-      "zh": "三個入口共用一套衝突檢查，避免會議室被重複預約。",
-      "en": "Three ways to book, one conflict check, no double bookings."
+      "zh": "部門約 60 人每天在用，三個入口共用衝突檢查，避免重複預約。",
+      "en": "About 60 people use it daily; one conflict check stops double bookings."
     },
     "description": {
       "zh": "MeetBook 是部門 60 人每天使用的會議室預約系統。介紹如何用交易避免重複預約、LINE 快速預約的設計、讓 AI 助理安全地幫忙訂會議室，以及搬遷後端時遇到的問題。",

@@ -1,5 +1,11 @@
 {% extends "base.html" %}
-{#- 作品案例。卡片是伺服器端產生的；有獨立頁面的作品直接連過去，其餘的由 site.js 開啟說明視窗（#work-<id>）。 #}
+{#- 作品案例。卡片是伺服器端產生的；有獨立頁面的作品直接連過去，其餘的由 site.js 開啟說明視窗（#work-<id>）。
+    視窗的內容只在 works.js 裡，搜尋引擎和沒開 JavaScript 的訪客讀不到，所以沒有獨立頁面的作品在卡片下面另外放同一份（.work-more），
+    有 JavaScript 時藏起來。任職單位的內部工具和校園抽獎不放（tools/build_site.py 的 more）。 #}
+{% block head_extra %}
+  <style>@media (scripting: enabled) { .work-more { display: none } } html:not(.no-js) .work-more { display: none }
+    .works .work-more a { text-decoration: underline } .work-more h3 { margin-top: 10px; font-size: 15px } .work-more ul { list-style: disc; padding-left: 1.2em }</style>
+{% endblock %}
 {% block main %}
     <header class="page-head">
       <div class="wrap">
@@ -25,16 +31,42 @@
 {% endfor %}
           </fieldset>
         </div>
+        <p class="sr" role="status"></p>
         <ul class="works">
 {% for w in works %}
           <li id="work-{{ w.id }}" data-category="{{ w.category }}" data-access="{{ w.access }}">
             <a href="{{ w.page or ('#work-' ~ w.id) }}"{% if not w.page %} data-work="{{ w.id }}"{% endif %}>
-              <img src="{{ r }}{{ w.cover }}" alt="" width="1280" height="800"{% if loop.index > 3 %} loading="lazy"{% endif %}>
+              <img src="{{ r }}{{ thumb(w.cover) }}" alt="" width="1280" height="800"{% if loop.index > 3 %} loading="lazy"{% endif %}>
               <h2>{{ w.title }}</h2>
               <p>{{ w.summary }}</p>
               <span class="work-meta">{{ w.category_label }}{{ ui.sep }}{{ w.year }}{{ ui.sep }}{{ w.origin_label }}</span>
-              <span class="work-access">{{ w.access_label }}{% if w.source %}{{ ui.sep }}{{ ui.source }}{% endif %}</span>
+              <span class="work-access">{{ w.access_label }}{% if w.source %}{{ ui.sep }}{{ ui.source }}{% endif %}{% if w.page %}{{ ui.sep }}{{ ui.full_case }}{% endif %}</span>
             </a>
+{% if w.more %}
+            <details class="work-more">
+              <summary>{{ ui.work_more }}<span class="sr">{{ ui.sep }}{{ w.title }}</span></summary>
+              <h3>{{ ui.role }}</h3>
+              <p>{{ w.role }}</p>
+              <h3>{{ ui.highlights }}</h3>
+              <ul>
+{% for x in w.highlights %}
+                <li>{{ x }}</li>
+{% endfor %}
+              </ul>
+              <h3>{{ ui.stack }}</h3>
+              <p>{{ w.stack|join(ui.sep) }}</p>
+{% if w.note %}
+              <p>{{ w.note }}</p>
+{% endif %}
+{% for l in w.links %}
+              <p><a href="{{ local(l.href) }}" target="_blank" rel="noopener">{{ l.label }}<span class="sr">{{ ui.new_tab }}</span></a></p>
+{% else %}
+{% if not w.note %}
+              <p>{{ ui.work_closed }}</p>
+{% endif %}
+{% endfor %}
+            </details>
+{% endif %}
           </li>
 {% endfor %}
         </ul>
@@ -42,7 +74,8 @@
         <p class="note">{{ t(c.works_page.footnote) }}</p>
       </div>
     </section>
+{% include "_cta.html" %}
 {% endblock %}
 {% block after %}
-  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="{{ ui.close_aria }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div></dialog>
+  <dialog class="work-dialog" aria-labelledby="dlg-title"><button type="button" class="dlg-close" aria-label="{{ ui.close_aria }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dlg-content"></div><div class="dlg-body"><a class="more" href="{{ p }}contact.html">{{ t(c.contact.heading) }}</a></div></dialog>
 {% endblock %}
