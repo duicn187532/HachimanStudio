@@ -1,5 +1,27 @@
 [
   {
+    "id": "xmas-20261223-2",
+    "date": "2026-12-23",
+    "game": "xmas",
+    "type": "update",
+    "title": {
+      "zh": "《聖誕窗邊》鍋蓋擋拳改版",
+      "en": "Christmas by the Window: clearer blocking"
+    },
+    "items": {
+      "zh": [
+        "擋住的那一下看得清楚了：畫面不再晃，會告訴你毫髮無傷",
+        "聖誕老人打到鍋蓋會當場喊痛",
+        "玩完一局會播一段工作室介紹影片，可以關掉"
+      ],
+      "en": [
+        "A blocked punch now looks like one: no screen shake, and it tells you that you took no damage",
+        "Santa shows it hurts the moment he hits the lid",
+        "A short studio video plays after a game, and you can close it"
+      ]
+    }
+  },
+  {
     "id": "xmas-20261223",
     "date": "2026-12-23",
     "game": "xmas",
