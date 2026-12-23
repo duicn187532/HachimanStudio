@@ -3,7 +3,7 @@
     公告與更新日誌從 content/news.json 自動帶進來，不要寫在內文裡。 #}
 {% from "macros.html" import cover, game_tags, motion_toggle, news_row, follow_line, toc_mobile with context %}
 {% block main %}
-    <article>
+    <article data-game="{{ game.id }}">
       <header class="game-hero" style="--tone:{{ game.tone.bg }};--on-tone:{{ game.tone.ink }}">
         <div class="wrap">
           <div class="game-hero-text">
@@ -13,7 +13,7 @@
             {{ game_tags(game, ui) }}
             <div class="actions">
 {% for x in game.play %}
-              <a class="btn {{ 'btn-tone' if loop.first else 'btn-tone-line' }}" href="{{ x.href }}" target="_blank" rel="noopener">{{ x.label }}<span class="sr">{{ ui.new_tab }}</span></a>
+              <a class="btn {{ 'btn-tone' if loop.first else 'btn-tone-line' }}" href="{{ x.href }}" target="_blank" rel="noopener" data-play="{{ game.id }}">{{ x.label }}<span class="sr">{{ ui.new_tab }}</span></a>
 {% else %}
               <span class="btn btn-off">{{ ui.not_yet }}</span>
 {% if settings.discord %}
@@ -21,6 +21,14 @@
 {% endif %}
 {% endfor %}
             </div>
+{% if settings.social_api %}
+            <div class="social" data-stats="{{ game.id }}" hidden>
+              <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> {{ ui.st_up }} <b data-n="up">0</b></button>
+              <button type="button" class="vote" data-vote="-1" aria-pressed="false"><span aria-hidden="true">👎</span> {{ ui.st_down }} <b data-n="down">0</b></button>
+              <span>{{ ui.st_plays }} <b data-n="plays">0</b></span>
+              <a href="#comments">{{ ui.st_comments }} <b data-n="comments">0</b></a>
+            </div>
+{% endif %}
 {% if game.before_play %}
             <p class="before-play">{{ game.before_play }}</p>
 {% endif %}
@@ -104,6 +112,23 @@
       </section>
     </article>
 
+{% if settings.social_api %}
+    <section class="tight" id="comments" aria-labelledby="comments-title" data-comments="{{ game.id }}" hidden>
+      <div class="wrap talk">
+        <header class="head"><h2 id="comments-title">{{ ui.cm_title }}</h2></header>
+        <form class="cm-form">
+          <label>{{ ui.cm_name }}<input name="name" maxlength="20" autocomplete="nickname"></label>
+          <label>{{ ui.cm_body }}<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+          <input class="cm-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cm-note">{{ ui.cm_rules }}<span data-review hidden>{{ ui.cm_review }}</span></p>
+          <div class="actions"><button type="submit" class="btn btn-ink">{{ ui.cm_send }}</button></div>
+          <p class="cm-status" role="status"></p>
+        </form>
+        <ul class="cm-list"></ul>
+      </div>
+    </section>
+{% endif %}
+
 {% if game.stage != 'dev' %}
 {% from "macros.html" import support_block %}
 {{ support_block(settings, ui, 'tight') }}
@@ -125,6 +150,9 @@
     </section>
 {% endblock %}
 {% block after %}
+{% if settings.social_api %}
+  <script src="{{ asset('assets/js/social.js') }}" data-api="{{ settings.social_api }}" defer></script>
+{% endif %}
 {% if game.shots %}
   <dialog class="shot-dialog" aria-label="{{ ui.shots }}">
     <figure><img src="{{ r }}{{ game.shots[0].src }}" alt="{{ game.shots[0].alt }}" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>

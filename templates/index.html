@@ -32,6 +32,18 @@
       </div>
     </section>
 
+{% if c.home_video %}
+    <!-- 工作室介紹影片 -->
+    <section class="tight" id="intro" aria-labelledby="intro-title">
+      <div class="wrap intro-video">
+        <h2 id="intro-title">{{ t(c.home_video.heading) }}</h2>
+        <video controls preload="none" playsinline width="1280" height="720" poster="{{ r }}{{ c.home_video[lang] }}.jpg">
+          <source src="{{ r }}{{ c.home_video[lang] }}.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+{% endif %}
+
     <!-- 最新消息 -->
     <section class="band" aria-labelledby="news-title">
       <div class="wrap">

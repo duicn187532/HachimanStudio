@@ -28,7 +28,7 @@
   <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=eaf7f892">
+  <link rel="stylesheet" href="../assets/css/style.css?v=0e3a89b8">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"圓喵公會：冒險者招募中","url":"https://hachimanstudio.com/games/guild.html","description":"開發中，還不能玩。經營冒險者公會的單機遊戲。會長是橘貓八萬，櫃檯是白貓歐雷。你負責招募、培養、派遣冒險者；進了迷宮之後，他們會自己決定怎麼做。","image":"https://hachimanstudio.com/assets/img/games/guild-og.jpg","genre":"公會經營模擬","gamePlatform":"網頁（預計，電腦和手機）","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遊戲","item":"https://hachimanstudio.com/games/"},{"@type":"ListItem","position":2,"name":"圓喵公會","item":"https://hachimanstudio.com/games/guild.html"}]}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   </header>
 
   <main id="main">
-    <article>
+    <article data-game="guild">
       <header class="game-hero" style="--tone:#5a2f1c;--on-tone:#ffffff">
         <div class="wrap">
           <div class="game-hero-text">
@@ -71,6 +71,12 @@
             <div class="actions">
               <span class="btn btn-off">還不能玩</span>
               <a class="btn btn-tone-line" href="https://discord.gg/ePsvGJyeF8" target="_blank" rel="noopener">到 Discord 等消息<span class="sr">（另開分頁）</span></a>
+            </div>
+            <div class="social" data-stats="guild" hidden>
+              <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> 讚 <b data-n="up">0</b></button>
+              <button type="button" class="vote" data-vote="-1" aria-pressed="false"><span aria-hidden="true">👎</span> 倒讚 <b data-n="down">0</b></button>
+              <span>點擊 <b data-n="plays">0</b></span>
+              <a href="#comments">留言 <b data-n="comments">0</b></a>
             </div>
             <p class="hero-log"><a href="#log">最近更新 <time datetime="2026-12-22">2026.12.22</time>・《圓喵公會：冒險者招募中》製作中</a></p>
           </div>
@@ -173,6 +179,21 @@
       </section>
     </article>
 
+    <section class="tight" id="comments" aria-labelledby="comments-title" data-comments="guild" hidden>
+      <div class="wrap talk">
+        <header class="head"><h2 id="comments-title">留言</h2></header>
+        <form class="cm-form">
+          <label>暱稱（可以不填）<input name="name" maxlength="20" autocomplete="nickname"></label>
+          <label>想說什麼<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+          <input class="cm-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cm-note">留言會公開顯示，請不要寫個人資料或網址。<span data-review hidden>送出後我看過才會顯示。</span></p>
+          <div class="actions"><button type="submit" class="btn btn-ink">送出</button></div>
+          <p class="cm-status" role="status"></p>
+        </form>
+        <ul class="cm-list"></ul>
+      </div>
+    </section>
+
 
     <section aria-labelledby="other-title">
       <div class="wrap">
@@ -236,6 +257,7 @@
       </div>
     </div>
   </footer>
+  <script src="../assets/js/social.js?v=c7d0bf4c" data-api="https://hachiman-social.duicn187532.workers.dev" defer></script>
   <dialog class="shot-dialog" aria-label="遊戲畫面">
     <figure><img src="../assets/img/games/guild-7.webp" alt="公會大廳：八萬坐在王座上，歐雷在櫃檯後面，幾位冒險者站在紅地毯旁邊" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>
     <div class="shot-bar">

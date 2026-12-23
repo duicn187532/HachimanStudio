@@ -68,7 +68,7 @@ PAGES = [
     ("contact.html", "contact.html", "contact", "contact"),
     ("privacy.html", "privacy.html", "", "privacy"),
 ]
-ASSETS = ["assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js", "assets/js/alive.js"]
+ASSETS = ["assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js", "assets/js/alive.js", "assets/js/social.js"]
 OG_IMAGE = {"zh": "assets/img/og-image.jpg", "en": "assets/img/og-image-en.jpg"}   # share picture of the fixed pages
 
 STAGES = ("full", "demo", "dev")        # 正式／試玩／試做
@@ -92,6 +92,8 @@ UI = {
         "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO 八萬工作室。八萬、歐雷的角色與標誌為八萬爸所有。",
         "visits": "累計瀏覽 <strong data-visits-count></strong> 次",
         "close_aria": "關閉",
+        "st_plays": "點擊", "st_up": "讚", "st_down": "倒讚", "st_comments": "留言",
+        "cm_title": "留言", "cm_name": "暱稱（可以不填）", "cm_body": "想說什麼", "cm_send": "送出", "cm_rules": "留言會公開顯示，請不要寫個人資料或網址。", "cm_review": "送出後我看過才會顯示。",
         "crumbs_aria": "目前位置",
         "stage": {"full": "正式", "demo": "試玩", "dev": "試做"},
         "mode": {"single": "單機", "online": "線上"},
@@ -140,6 +142,8 @@ UI = {
         "copyright": "© <span data-year>2026</span> HACHIMAN STUDIO. The Hachiman and Orei characters and the logo belong to Hachiman's Dad.",
         "visits": "<strong data-visits-count></strong> views",
         "close_aria": "Close",
+        "st_plays": "Clicks", "st_up": "Like", "st_down": "Dislike", "st_comments": "Comments",
+        "cm_title": "Comments", "cm_name": "Nickname (optional)", "cm_body": "Your comment", "cm_send": "Send", "cm_rules": "Comments are public. Please don't include personal details or links.", "cm_review": "Comments appear after I have read them.",
         "crumbs_aria": "Breadcrumb",
         "stage": {"full": "Released", "demo": "Playable demo", "dev": "In development"},
         "mode": {"single": "Single-player", "online": "Online"},

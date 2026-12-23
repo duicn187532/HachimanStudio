@@ -28,7 +28,7 @@
   <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=eaf7f892">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=0e3a89b8">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Round Cat Ark: Purr","url":"https://hachimanstudio.com/en/games/space.html","description":"A tower defence game played with your phone held upright. The whole crew of the cargo station Purr is Hachiman and Orei: drag them onto the map, guard the cat food and hold off a fleet of household appliances.","image":"https://hachimanstudio.com/assets/img/games/space-og.jpg","genre":"Tower defence","gamePlatform":"Web (phone and computer)","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://space.hachimanstudio.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://hachimanstudio.com/en/games/"},{"@type":"ListItem","position":2,"name":"Round Cat Ark","item":"https://hachimanstudio.com/en/games/space.html"}]}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   </header>
 
   <main id="main">
-    <article>
+    <article data-game="space">
       <header class="game-hero" style="--tone:#1a2350;--on-tone:#ffffff">
         <div class="wrap">
           <div class="game-hero-text">
@@ -69,7 +69,13 @@
   <li class="tag">Tower defence</li>
 </ul>
             <div class="actions">
-              <a class="btn btn-tone" href="https://space.hachimanstudio.com/" target="_blank" rel="noopener">Play now<span class="sr"> (opens in a new tab)</span></a>
+              <a class="btn btn-tone" href="https://space.hachimanstudio.com/" target="_blank" rel="noopener" data-play="space">Play now<span class="sr"> (opens in a new tab)</span></a>
+            </div>
+            <div class="social" data-stats="space" hidden>
+              <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> Like <b data-n="up">0</b></button>
+              <button type="button" class="vote" data-vote="-1" aria-pressed="false"><span aria-hidden="true">👎</span> Dislike <b data-n="down">0</b></button>
+              <span>Clicks <b data-n="plays">0</b></span>
+              <a href="#comments">Comments <b data-n="comments">0</b></a>
             </div>
             <p class="before-play">Hold your phone upright. You need to be online, and the game is in Traditional Chinese.</p>
             <p class="hero-log"><a href="#log">Last update <time datetime="2026-12-22">2026.12.22</time> · Round Cat Ark: Purr is open to play</a></p>
@@ -202,6 +208,21 @@
       </section>
     </article>
 
+    <section class="tight" id="comments" aria-labelledby="comments-title" data-comments="space" hidden>
+      <div class="wrap talk">
+        <header class="head"><h2 id="comments-title">Comments</h2></header>
+        <form class="cm-form">
+          <label>Nickname (optional)<input name="name" maxlength="20" autocomplete="nickname"></label>
+          <label>Your comment<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+          <input class="cm-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cm-note">Comments are public. Please don&#39;t include personal details or links.<span data-review hidden>Comments appear after I have read them.</span></p>
+          <div class="actions"><button type="submit" class="btn btn-ink">Send</button></div>
+          <p class="cm-status" role="status"></p>
+        </form>
+        <ul class="cm-list"></ul>
+      </div>
+    </section>
+
     <section class="tight" id="support" aria-labelledby="support-title">
       <div class="wrap">
         <div class="way">
@@ -278,6 +299,7 @@
       </div>
     </div>
   </footer>
+  <script src="../../assets/js/social.js?v=c7d0bf4c" data-api="https://hachiman-social.duicn187532.workers.dev" defer></script>
   <dialog class="shot-dialog" aria-label="Screenshots">
     <figure><img src="../../assets/img/games/space-1.webp" alt="Three screens: Hachiman and Orei in the hangar, the stage list of chapter four, and a team of six cats" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>
     <div class="shot-bar">

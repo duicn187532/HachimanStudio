@@ -39,6 +39,9 @@
               {{ game_tags(g, ui, false) }}
               <h2><a href="../{{ g.path }}">{{ g.title }}</a></h2>
               <p>{{ g.tagline }}</p>
+{% if settings.social_api %}
+              <p class="stats" data-stats="{{ g.id }}" hidden><span>{{ ui.st_plays }} <b data-n="plays">0</b></span><span><span aria-hidden="true">👍</span><span class="sr">{{ ui.st_up }}</span> <b data-n="up">0</b></span><span><span aria-hidden="true">👎</span><span class="sr">{{ ui.st_down }}</span> <b data-n="down">0</b></span><span>{{ ui.st_comments }} <b data-n="comments">0</b></span></p>
+{% endif %}
               <dl class="mini">
                 <div><dt>{{ ui.f_genre }}</dt><dd>{{ g.genre }}</dd></div>
                 <div><dt>{{ ui.f_platforms }}</dt><dd>{{ g.platforms }}</dd></div>
@@ -52,7 +55,7 @@
               </dl>
               <div class="actions">
 {% if g.play %}
-                <a class="btn btn-ink" href="{{ g.play[0].href }}" target="_blank" rel="noopener">{{ ui.play }}<span class="sr">{{ ui.sep }}{{ g.short }}{{ ui.new_tab }}</span></a>
+                <a class="btn btn-ink" href="{{ g.play[0].href }}" target="_blank" rel="noopener" data-play="{{ g.id }}">{{ ui.play }}<span class="sr">{{ ui.sep }}{{ g.short }}{{ ui.new_tab }}</span></a>
 {% else %}
                 <span class="btn btn-off">{{ ui.not_yet }}</span>
 {% endif %}
@@ -67,4 +70,9 @@
     </section>
 {% from "macros.html" import support_block %}
 {{ support_block(settings, ui, 'tight') }}
+{% endblock %}
+{% block after %}
+{% if settings.social_api %}
+  <script src="{{ asset('assets/js/social.js') }}" data-api="{{ settings.social_api }}" defer></script>
+{% endif %}
 {% endblock %}

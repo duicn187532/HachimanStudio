@@ -22,8 +22,22 @@
         <p>This website (hachimanstudio.com) and HACHIMAN STUDIO's games in the <a href="{{ p }}games/">game library</a>.</p>
 
         <h2>This website</h2>
+        {% if settings.social_api %}
+        <p>There are no accounts or sign-ins here. The only form is the comment box on each game page: a nickname (optional) and your comment. I don't ask for your name, phone number or address. If you email me, I only use your email to reply.</p>
+        {% else %}
         <p>There are no accounts, sign-ins or forms here. I don't ask for your name, phone number or address. If you email me, I only use your email to reply.</p>
+        {% endif %}
         <p>Page views are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>. It uses no cookies and doesn't follow you to other websites. It records the page you opened, the page you came from, your browser and screen size, and your rough location (country), and it doesn't keep your IP address. The view count in the footer comes from it.</p>
+
+{% if settings.social_api %}
+        <h2>Clicks, likes and comments</h2>
+        <ul>
+          <li>The game library counts clicks on each game and lets you like, dislike or comment without an account.</li>
+          <li>To count each visitor only once and to stop flooding, the server turns your network address and browser details into a code that cannot be turned back. The address itself is not stored. If your browser asks not to be tracked, your clicks are not counted.</li>
+          <li>Comments are public: they show the nickname you typed and what you wrote. Your like or dislike is also remembered in your own browser.</li>
+          <li>This data is stored on Cloudflare. To have a comment removed, email me.</li>
+        </ul>
+        {% endif %}
 
         <h2>Game saves</h2>
         <ul>
@@ -78,8 +92,22 @@
         <p>這個網站（hachimanstudio.com），以及<a href="{{ p }}games/">遊戲庫</a>裡八萬工作室的遊戲。</p>
 
         <h2>這個網站</h2>
+        {% if settings.social_api %}
+        <p>這裡沒有會員或登入。唯一的表單是遊戲頁的留言，只有暱稱（可以不填）和留言內容；不會要你留下姓名、電話或地址。你寄信給我的話，我只用你的信箱回信。</p>
+        {% else %}
         <p>這裡沒有會員、登入或表單，不會要你留下姓名、電話或地址。你寄信給我的話，我只用你的信箱回信。</p>
+        {% endif %}
         <p>網站用 <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> 計算瀏覽次數。它不用 Cookie，也不會跟著你到其他網站。它記錄你看的頁面、從哪個網頁連過來、瀏覽器和螢幕大小、大概在哪個國家，不保存你的 IP 位址。頁尾的「累計瀏覽」就是它算的。</p>
+
+{% if settings.social_api %}
+        <h2>點擊數、讚和留言</h2>
+        <ul>
+          <li>遊戲庫會計算每款遊戲的點擊次數，也可以按讚、倒讚和留言，都不需要帳號。</li>
+          <li>為了每個人只算一次、擋掉洗版，伺服器把你的網路位址和瀏覽器資訊做成一段無法還原的代碼，不保存位址本身。瀏覽器設定「不要追蹤」的話，你的點擊不會計入。</li>
+          <li>留言是公開的，會顯示你填的暱稱和內容。你按過讚或倒讚，會記在你自己的瀏覽器裡。</li>
+          <li>這些資料存在 Cloudflare。要刪掉某則留言，寄信給我。</li>
+        </ul>
+        {% endif %}
 
         <h2>遊戲存檔</h2>
         <ul>

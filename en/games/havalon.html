@@ -28,7 +28,7 @@
   <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=eaf7f892">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=0e3a89b8">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"HAVALON","url":"https://hachimanstudio.com/en/games/havalon.html","description":"A social deduction game for a group of friends, with rules based on Avalon. Five to ten people join the same table from their own phones, with no sign-up and no moderator.","image":"https://hachimanstudio.com/assets/img/games/havalon-og.jpg","genre":"Social deduction","gamePlatform":"Web (phone and computer)","applicationCategory":"Game","playMode":"https://schema.org/MultiPlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://havalon.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://hachimanstudio.com/en/games/"},{"@type":"ListItem","position":2,"name":"HAVALON","item":"https://hachimanstudio.com/en/games/havalon.html"}]}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   </header>
 
   <main id="main">
-    <article>
+    <article data-game="havalon">
       <header class="game-hero" style="--tone:#241f4d;--on-tone:#ffffff">
         <div class="wrap">
           <div class="game-hero-text">
@@ -69,7 +69,13 @@
   <li class="tag">Social deduction</li>
 </ul>
             <div class="actions">
-              <a class="btn btn-tone" href="https://havalon.vercel.app/" target="_blank" rel="noopener">Play now<span class="sr"> (opens in a new tab)</span></a>
+              <a class="btn btn-tone" href="https://havalon.vercel.app/" target="_blank" rel="noopener" data-play="havalon">Play now<span class="sr"> (opens in a new tab)</span></a>
+            </div>
+            <div class="social" data-stats="havalon" hidden>
+              <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> Like <b data-n="up">0</b></button>
+              <button type="button" class="vote" data-vote="-1" aria-pressed="false"><span aria-hidden="true">👎</span> Dislike <b data-n="down">0</b></button>
+              <span>Clicks <b data-n="plays">0</b></span>
+              <a href="#comments">Comments <b data-n="comments">0</b></a>
             </div>
             <p class="before-play">Everyone uses their own phone, with no sign-up. The game is in Traditional Chinese.</p>
             <p class="hero-log"><a href="#log">Last update <time datetime="2026-12-23">2026.12.23</time> · HAVALON update: a new table, scan to join, smoother on phones</a></p>
@@ -283,6 +289,21 @@
       </section>
     </article>
 
+    <section class="tight" id="comments" aria-labelledby="comments-title" data-comments="havalon" hidden>
+      <div class="wrap talk">
+        <header class="head"><h2 id="comments-title">Comments</h2></header>
+        <form class="cm-form">
+          <label>Nickname (optional)<input name="name" maxlength="20" autocomplete="nickname"></label>
+          <label>Your comment<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+          <input class="cm-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cm-note">Comments are public. Please don&#39;t include personal details or links.<span data-review hidden>Comments appear after I have read them.</span></p>
+          <div class="actions"><button type="submit" class="btn btn-ink">Send</button></div>
+          <p class="cm-status" role="status"></p>
+        </form>
+        <ul class="cm-list"></ul>
+      </div>
+    </section>
+
     <section class="tight" id="support" aria-labelledby="support-title">
       <div class="wrap">
         <div class="way">
@@ -359,6 +380,7 @@
       </div>
     </div>
   </footer>
+  <script src="../../assets/js/social.js?v=c7d0bf4c" data-api="https://hachiman-social.duicn187532.workers.dev" defer></script>
   <dialog class="shot-dialog" aria-label="Screenshots">
     <figure><img src="../../assets/img/games/havalon-1.webp" alt="On phones: seven players seated, a secret role card, and the leader picking a team at the round table" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>
     <div class="shot-bar">

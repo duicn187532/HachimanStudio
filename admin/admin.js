@@ -473,6 +473,7 @@
           field('itch.io', textInput(s.settings, 'itch', { code: true })),
           field('LINE 貼圖', textInput(s.settings, 'line_stickers', { code: true })),
           field('贊助頁（留空就不顯示贊助按鈕）', textInput(s.settings, 'support', { code: true })),
+          field('點擊數／留言後端網址（留空就不顯示）', textInput(s.settings, 'social_api', { code: true })),
           field('GitHub', textInput(s.settings, 'github', { code: true })),
           field('頁尾標語', biInput(s, 'tagline'))
         ], '留空的社群連結不會出現在頁尾。'),

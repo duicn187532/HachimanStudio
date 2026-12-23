@@ -1,5 +1,24 @@
 [
   {
+    "id": "studio-20261223-2",
+    "date": "2026-12-23",
+    "type": "notice",
+    "title": {
+      "zh": "首頁多了介紹影片，遊戲庫可以按讚和留言",
+      "en": "An intro video, plus likes and comments in the game library"
+    },
+    "items": {
+      "zh": [
+        "首頁有一支 30 秒的工作室介紹影片。",
+        "每款遊戲顯示點擊次數，可以按讚、倒讚和留言。"
+      ],
+      "en": [
+        "A 30-second studio video is on the home page.",
+        "Each game shows a click count and takes likes, dislikes and comments."
+      ]
+    }
+  },
+  {
     "id": "hachiman-farm-20261223",
     "date": "2026-12-23",
     "game": "hachiman-farm",

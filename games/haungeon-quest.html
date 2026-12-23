@@ -28,7 +28,7 @@
   <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=eaf7f892">
+  <link rel="stylesheet" href="../assets/css/style.css?v=0e3a89b8">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"圓喵物語：八萬迷城","url":"https://hachimanstudio.com/games/haungeon-quest.html","description":"兩隻貓和一隻柴犬共用一副牌，走進會吃書的月影禁書庫。每張牌都有自己的成長條件，達成了就在戰鬥中變成新的樣子。","image":"https://hachimanstudio.com/assets/img/games/haungeon-quest-og.jpg","genre":"牌組構築 roguelite","gamePlatform":"網頁（電腦、手機）、Windows","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://haungeon-quest-alpha.duicn187532.workers.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遊戲","item":"https://hachimanstudio.com/games/"},{"@type":"ListItem","position":2,"name":"八萬迷城","item":"https://hachimanstudio.com/games/haungeon-quest.html"}]}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   </header>
 
   <main id="main">
-    <article>
+    <article data-game="haungeon-quest">
       <header class="game-hero" style="--tone:#3d2566;--on-tone:#ffffff">
         <div class="wrap">
           <div class="game-hero-text">
@@ -69,8 +69,14 @@
   <li class="tag">牌組構築 roguelite</li>
 </ul>
             <div class="actions">
-              <a class="btn btn-tone" href="https://haungeon-quest-alpha.duicn187532.workers.dev/" target="_blank" rel="noopener">開始玩<span class="sr">（另開分頁）</span></a>
-              <a class="btn btn-tone-line" href="https://duicn187532.itch.io/haungeon-quest" target="_blank" rel="noopener">下載 Windows 版<span class="sr">（另開分頁）</span></a>
+              <a class="btn btn-tone" href="https://haungeon-quest-alpha.duicn187532.workers.dev/" target="_blank" rel="noopener" data-play="haungeon-quest">開始玩<span class="sr">（另開分頁）</span></a>
+              <a class="btn btn-tone-line" href="https://duicn187532.itch.io/haungeon-quest" target="_blank" rel="noopener" data-play="haungeon-quest">下載 Windows 版<span class="sr">（另開分頁）</span></a>
+            </div>
+            <div class="social" data-stats="haungeon-quest" hidden>
+              <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> 讚 <b data-n="up">0</b></button>
+              <button type="button" class="vote" data-vote="-1" aria-pressed="false"><span aria-hidden="true">👎</span> 倒讚 <b data-n="down">0</b></button>
+              <span>點擊 <b data-n="plays">0</b></span>
+              <a href="#comments">留言 <b data-n="comments">0</b></a>
             </div>
             <p class="before-play">手機請橫著拿。第一次會下載圖片，標題畫面可選，約 43–114 MB。</p>
             <p class="hero-log"><a href="#log">最近更新 <time datetime="2026-11-28">2026.11.28</time>・整理英文、日文和韓文介面</a></p>
@@ -283,6 +289,21 @@
       </section>
     </article>
 
+    <section class="tight" id="comments" aria-labelledby="comments-title" data-comments="haungeon-quest" hidden>
+      <div class="wrap talk">
+        <header class="head"><h2 id="comments-title">留言</h2></header>
+        <form class="cm-form">
+          <label>暱稱（可以不填）<input name="name" maxlength="20" autocomplete="nickname"></label>
+          <label>想說什麼<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+          <input class="cm-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cm-note">留言會公開顯示，請不要寫個人資料或網址。<span data-review hidden>送出後我看過才會顯示。</span></p>
+          <div class="actions"><button type="submit" class="btn btn-ink">送出</button></div>
+          <p class="cm-status" role="status"></p>
+        </form>
+        <ul class="cm-list"></ul>
+      </div>
+    </section>
+
     <section class="tight" id="support" aria-labelledby="support-title">
       <div class="wrap">
         <div class="way">
@@ -359,6 +380,7 @@
       </div>
     </div>
   </footer>
+  <script src="../assets/js/social.js?v=c7d0bf4c" data-api="https://hachiman-social.duicn187532.workers.dev" defer></script>
   <dialog class="shot-dialog" aria-label="遊戲畫面">
     <figure><img src="../assets/img/games/haungeon-quest-1.webp" alt="戰鬥：三個夥伴排成一列，紅線標出敵人要突襲誰，手上有五張牌" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>
     <div class="shot-bar">

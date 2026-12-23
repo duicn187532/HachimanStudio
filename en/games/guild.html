@@ -28,7 +28,7 @@
   <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=eaf7f892">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=0e3a89b8">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Round Cat Guild: Adventurers Wanted","url":"https://hachimanstudio.com/en/games/guild.html","description":"In development, not playable yet. A single-player game about running an adventurers' guild. Hachiman is the guild master and Orei minds the desk. You recruit, train and send people out, and once they are in the dungeon they make their own decisions.","image":"https://hachimanstudio.com/assets/img/games/guild-og.jpg","genre":"Guild management sim","gamePlatform":"Web (planned, computer and phone)","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://hachimanstudio.com/en/games/"},{"@type":"ListItem","position":2,"name":"Round Cat Guild","item":"https://hachimanstudio.com/en/games/guild.html"}]}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   </header>
 
   <main id="main">
-    <article>
+    <article data-game="guild">
       <header class="game-hero" style="--tone:#5a2f1c;--on-tone:#ffffff">
         <div class="wrap">
           <div class="game-hero-text">
@@ -71,6 +71,12 @@
             <div class="actions">
               <span class="btn btn-off">Not playable yet</span>
               <a class="btn btn-tone-line" href="https://discord.gg/ePsvGJyeF8" target="_blank" rel="noopener">Follow on Discord<span class="sr"> (opens in a new tab)</span></a>
+            </div>
+            <div class="social" data-stats="guild" hidden>
+              <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> Like <b data-n="up">0</b></button>
+              <button type="button" class="vote" data-vote="-1" aria-pressed="false"><span aria-hidden="true">👎</span> Dislike <b data-n="down">0</b></button>
+              <span>Clicks <b data-n="plays">0</b></span>
+              <a href="#comments">Comments <b data-n="comments">0</b></a>
             </div>
             <p class="hero-log"><a href="#log">Last update <time datetime="2026-12-22">2026.12.22</time> · Round Cat Guild: Adventurers Wanted is in the making</a></p>
           </div>
@@ -174,6 +180,21 @@
       </section>
     </article>
 
+    <section class="tight" id="comments" aria-labelledby="comments-title" data-comments="guild" hidden>
+      <div class="wrap talk">
+        <header class="head"><h2 id="comments-title">Comments</h2></header>
+        <form class="cm-form">
+          <label>Nickname (optional)<input name="name" maxlength="20" autocomplete="nickname"></label>
+          <label>Your comment<textarea name="body" maxlength="300" rows="3" required></textarea></label>
+          <input class="cm-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cm-note">Comments are public. Please don&#39;t include personal details or links.<span data-review hidden>Comments appear after I have read them.</span></p>
+          <div class="actions"><button type="submit" class="btn btn-ink">Send</button></div>
+          <p class="cm-status" role="status"></p>
+        </form>
+        <ul class="cm-list"></ul>
+      </div>
+    </section>
+
 
     <section aria-labelledby="other-title">
       <div class="wrap">
@@ -237,6 +258,7 @@
       </div>
     </div>
   </footer>
+  <script src="../../assets/js/social.js?v=c7d0bf4c" data-api="https://hachiman-social.duicn187532.workers.dev" defer></script>
   <dialog class="shot-dialog" aria-label="Screenshots">
     <figure><img src="../../assets/img/games/guild-7.webp" alt="The guild hall: Hachiman on the throne, Orei behind the desk and a few adventurers around the red carpet" loading="lazy" width="1280" height="720"><figcaption aria-live="polite"></figcaption></figure>
     <div class="shot-bar">

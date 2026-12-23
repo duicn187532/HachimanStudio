@@ -8,7 +8,8 @@
     "threads": "https://www.threads.com/@joe0910",
     "itch": "https://duicn187532.itch.io/",
     "support": "https://duicn187532.itch.io/hachiman-support/purchase",
-    "line_stickers": "https://line.me/S/sticker/38831870"
+    "line_stickers": "https://line.me/S/sticker/38831870",
+    "social_api": "https://hachiman-social.duicn187532.workers.dev"
   },
   "tagline": {
     "zh": "靈感敏捷，作品有溫度。",
@@ -519,6 +520,14 @@
       "zh": "※ 封面為自製的示意圖或示範版截圖，畫面中的人名、資料與數字均為虛構。標示「線上示範」的作品是原本介面搭配虛構資料的離線版本，不會連到任何正式環境。",
       "en": "※ Covers are my own illustrations or screenshots of the demos; all names, data and numbers in them are made up. Works marked \"Online demo\" are offline versions of the original interface with made-up data and never connect to a live system."
     }
+  },
+  "home_video": {
+    "heading": {
+      "zh": "30 秒認識八萬工作室",
+      "en": "HACHIMAN STUDIO in 30 seconds"
+    },
+    "zh": "assets/video/intro-zh",
+    "en": "assets/video/intro-en"
   },
   "home_about": {
     "heading": {
