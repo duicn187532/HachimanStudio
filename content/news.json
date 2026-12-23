@@ -1,5 +1,41 @@
 [
   {
+    "id": "valley-20261224",
+    "date": "2026-12-24",
+    "game": "valley",
+    "type": "update",
+    "title": {
+      "zh": "貓遊谷境更新：每一區都有自己的鎮，怪物全部換新",
+      "en": "The Valley update: a town in every region, and all-new monsters"
+    },
+    "items": {
+      "zh": [
+        "開場重新安排：夥伴會帶路，邊走邊教，更快走進迷宮和塔",
+        "迷宮和塔打完一層會出現兩道門，一道往下一層，一道回地面",
+        "四個新的鎮，敲響鐘石就會熱鬧起來：月牙泉市集可以買素材、換素材，晨霧碼頭點亮燈塔後湖上的霧會散，灰丘營地的大爐能把武器打到 +12，雲端渡口的五星盤可以選一座鎮的本事帶進塔",
+        "二十三種怪物和魔王全部重新做過，個個圓滾滾",
+        "坐騎從野豬換成小肉豬",
+        "手機打開遊戲，等的時間短了",
+        "修正：魔王的角、腳、尾巴打一下就斷",
+        "修正：委託給的經驗太多，等級一下子衝太高",
+        "修正：橋的矮欄杆跳不過去",
+        "舊版的進度可以接著玩"
+      ],
+      "en": [
+        "A new opening: your partner leads the way and teaches as you walk, so you reach the labyrinth and the tower sooner",
+        "Clearing a floor of a labyrinth or the tower now raises two doors: one to the next floor, one back to the valley",
+        "Four new towns that come to life when you ring their bell stone. Trade materials at Crescent Spring Market, light the lighthouse at Morning Mist Pier to clear the fog off the lake, forge weapons up to +12 at the great furnace in Ashhill Camp, and choose one town's strength to carry into the tower at the star dial of Cloud Ferry",
+        "All 23 monsters and bosses have been remade, every one of them round and sturdy",
+        "The boar you ride is now a little pink pig",
+        "The game opens faster on phones",
+        "Fixed: a boss's horns, legs and tail breaking after a single hit",
+        "Fixed: bounties giving far too much experience, which sent your level soaring",
+        "Fixed: low bridge railings that could not be jumped over",
+        "Your progress from the previous version carries over"
+      ]
+    }
+  },
+  {
     "id": "xmas-20261223-2",
     "date": "2026-12-23",
     "game": "xmas",
