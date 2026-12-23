@@ -81,3 +81,21 @@
   </div>
 </li>
 {%- endmacro %}
+
+{#- 贊助支持：網址在 site.json 的 settings.support，留空就整塊不顯示。贊助不換遊戲裡的任何好處。 #}
+{% macro support_block(settings, ui, cls='') -%}
+{% if settings.support %}
+    <section class="{{ cls }}" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="way">
+          <h2 id="support-title">{{ ui.support_title }}</h2>
+          <p>{{ ui.support_text }}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ settings.support }}" target="_blank" rel="noopener">{{ ui.support_btn }}<span class="sr">{{ ui.new_tab }}</span></a>
+          </div>
+          <p>{{ ui.support_note }}</p>
+        </div>
+      </div>
+    </section>
+{% endif %}
+{%- endmacro %}

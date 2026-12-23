@@ -1,5 +1,25 @@
 [
   {
+    "id": "studio-20261223",
+    "date": "2026-12-23",
+    "type": "notice",
+    "title": {
+      "zh": "開放支持頁面：請八萬、歐雷吃罐罐",
+      "en": "You can now support the studio"
+    },
+    "text": {
+      "zh": "遊戲要開發、上架、租伺服器，每一樣都有開銷。玩得開心的話，歡迎到 itch.io 抖內支持一下，附 5 張桌布；不贊助也能免費下載，贊助不會換到遊戲裡的任何好處。",
+      "en": "Making games, getting them into stores and running servers all cost money. If you had a good time, you can tip us on itch.io and get 5 wallpapers. They are also free to download, and tipping gives no advantage in any game."
+    },
+    "link": {
+      "label": {
+        "zh": "支持包頁面",
+        "en": "Support pack page"
+      },
+      "href": "https://duicn187532.itch.io/hachiman-support"
+    }
+  },
+  {
     "id": "valley-20261223",
     "date": "2026-12-23",
     "game": "valley",

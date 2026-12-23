@@ -97,6 +97,9 @@
           <div>
             <h2>{{ ui.footer_follow }}</h2>
             <ul>
+{% if settings.support %}
+              <li><a href="{{ settings.support }}" target="_blank" rel="noopener">{{ ui.support_link }}</a></li>
+{% endif %}
 {% for key, label in [('discord', 'Discord'), ('threads', 'Threads'), ('itch', 'itch.io'), ('line_stickers', ui.line_stickers), ('github', 'GitHub')] if settings[key] %}
               <li><a href="{{ settings[key] }}" target="_blank" rel="noopener">{{ label }}</a></li>
 {% endfor %}

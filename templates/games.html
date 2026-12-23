@@ -65,4 +65,6 @@
         <p class="empty" data-empty hidden>{{ ui.games_empty }}</p>
       </div>
     </section>
+{% from "macros.html" import support_block %}
+{{ support_block(settings, ui, 'tight') }}
 {% endblock %}

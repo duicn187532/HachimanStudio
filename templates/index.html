@@ -88,5 +88,7 @@
       </div>
     </section>
 
+{% from "macros.html" import support_block %}
+{{ support_block(settings, ui) }}
 {% include "_contact.html" %}
 {% endblock %}

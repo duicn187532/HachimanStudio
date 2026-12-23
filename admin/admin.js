@@ -472,6 +472,7 @@
           field('Threads', textInput(s.settings, 'threads', { code: true })),
           field('itch.io', textInput(s.settings, 'itch', { code: true })),
           field('LINE 貼圖', textInput(s.settings, 'line_stickers', { code: true })),
+          field('贊助頁（留空就不顯示贊助按鈕）', textInput(s.settings, 'support', { code: true })),
           field('GitHub', textInput(s.settings, 'github', { code: true })),
           field('頁尾標語', biInput(s, 'tagline'))
         ], '留空的社群連結不會出現在頁尾。'),
@@ -810,7 +811,7 @@
       });
     });
     s.growth_page.milestones.forEach(function (m) { if (!/^\d{4}-\d{2}$/.test(m.date)) errs.push('里程碑「' + m.title.zh + '」的年月格式不對'); });
-    [['discord', 'Discord'], ['threads', 'Threads'], ['itch', 'itch.io'], ['line_stickers', 'LINE 貼圖'], ['github', 'GitHub']].forEach(function (x) {
+    [['discord', 'Discord'], ['threads', 'Threads'], ['itch', 'itch.io'], ['line_stickers', 'LINE 貼圖'], ['github', 'GitHub'], ['support', '贊助頁']].forEach(function (x) {
       if (s.settings[x[0]]) link('網站設定「' + x[1] + '」', s.settings[x[0]], true);
     });
     // 沒填英文的欄位

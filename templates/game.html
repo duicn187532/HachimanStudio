@@ -104,6 +104,11 @@
       </section>
     </article>
 
+{% if game.stage != 'dev' %}
+{% from "macros.html" import support_block %}
+{{ support_block(settings, ui, 'tight') }}
+{% endif %}
+
     <section aria-labelledby="other-title">
       <div class="wrap">
         <header class="head"><h2 id="other-title">{{ ui.other_games }}</h2><a class="more" href="./">{{ ui.see_all_games }}</a></header>
