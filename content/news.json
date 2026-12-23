@@ -1,5 +1,37 @@
 [
   {
+    "id": "valley-20261223",
+    "date": "2026-12-23",
+    "game": "valley",
+    "type": "update",
+    "title": {
+      "zh": "貓遊谷境更新：每一把武器都有自己的打法",
+      "en": "The Valley update: every weapon now has its own way to fight"
+    },
+    "items": {
+      "zh": [
+        "九種武器的揮砍、開槍和打中的感覺全部重做",
+        "拿到不同的武器，要用不同的方式打：長劍閃過一次再把整套打完，長槍邊退邊刺，雙槍繞到側面開火",
+        "第一次拿到某種武器，夥伴會說一句該怎麼打",
+        "三種槍不再站著射，會一邊衝、滑、翻，一邊開槍",
+        "六種近戰武器的重擊換成新動作",
+        "怪物會順著刀的方向被打歪，重的一刀停得更久",
+        "修正：隔著一段距離也算砍中、連按技會切掉前一招、有些招式會把貓帶下懸崖",
+        "舊版的進度可以接著玩"
+      ],
+      "en": [
+        "Swings, shots and the feel of every hit have been rebuilt for all nine weapon types",
+        "Each weapon asks for a different habit: slip in one dodge before you finish a sword combo, step back as you thrust the spear, circle to the side with the pistols",
+        "The first time you pick up a new weapon type, your partner tells you how to use it",
+        "The three guns no longer shoot standing still: the cats dash, slide and flip as they fire",
+        "Six melee weapons have new heavy attacks",
+        "Monsters now bend the way the blade travels, and heavy cuts hold for longer",
+        "Fixed: cuts landing from too far away, repeated presses of the skill button cutting the previous move short, and some moves carrying the cats off cliffs",
+        "Your progress from the previous version carries over"
+      ]
+    }
+  },
+  {
     "id": "havalon-20261223",
     "date": "2026-12-23",
     "game": "havalon",
