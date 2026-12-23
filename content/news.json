@@ -1,5 +1,25 @@
 [
   {
+    "id": "hachiman-farm-20261223",
+    "date": "2026-12-23",
+    "game": "hachiman-farm",
+    "type": "update",
+    "title": {
+      "zh": "試玩版修正：下載卡住與存檔提醒",
+      "en": "Demo fixes: stuck download and save warning"
+    },
+    "items": {
+      "zh": [
+        "網站剛更新時進來，不會再卡在「下載失敗」。",
+        "在 itch 頁面用 iPhone 玩，遊戲會提醒你：關掉瀏覽器後進度可能不會保留。"
+      ],
+      "en": [
+        "Visiting right after an update no longer gets stuck on a failed download.",
+        "When you play on the itch page on an iPhone, the game now warns you that progress may be lost after closing the browser."
+      ]
+    }
+  },
+  {
     "id": "studio-20261223",
     "date": "2026-12-23",
     "type": "notice",
