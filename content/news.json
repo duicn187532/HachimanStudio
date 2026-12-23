@@ -1,5 +1,27 @@
 [
   {
+    "id": "xmas-20261223",
+    "date": "2026-12-23",
+    "game": "xmas",
+    "type": "release",
+    "title": {
+      "zh": "《聖誕窗邊》公開",
+      "en": "Christmas by the Window is open to play"
+    },
+    "items": {
+      "zh": [
+        "佈置聖誕樹：拖著珠子把窗邊的樹掛滿，沒有倒數，也不會輸",
+        "是誰許的願：聖誕老人第一人稱出拳，轉珠賺錢脫貧",
+        "不用下載，打開網址就能玩"
+      ],
+      "en": [
+        "Decorate the tree: drag the pieces, with no timer and no way to lose",
+        "Who Made That Wish?: Santa punches you in first person while you match your way out of being poor",
+        "No download, just open the page"
+      ]
+    }
+  },
+  {
     "id": "studio-20261223-2",
     "date": "2026-12-23",
     "type": "notice",
