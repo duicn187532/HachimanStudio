@@ -1,5 +1,23 @@
 [
   {
+    "id": "valley-20261225-2",
+    "date": "2026-12-25",
+    "game": "valley",
+    "type": "update",
+    "title": {
+      "zh": "開場就能試九種武器",
+      "en": "Try all nine weapons from the start"
+    },
+    "items": {
+      "zh": [
+        "開場大廳擺出九種武器，拔起來就能用，隨時可以回去換。"
+      ],
+      "en": [
+        "All nine weapons now stand in the opening hall. Pull one out to use it, and come back to swap any time."
+      ]
+    }
+  },
+  {
     "id": "valley-20261225",
     "date": "2026-12-25",
     "game": "valley",
