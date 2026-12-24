@@ -10,11 +10,11 @@
     },
     "items": {
       "zh": [
-        "一局結束、關掉影片後，告訴你是全部玩家的前幾 %，分享文字和圖也會帶上。",
+        "一局結束，收據上直接告訴你是全部玩家的前幾 %，分享文字和圖也會帶上。",
         "開始匿名記錄玩的人數和次數，說明在隱私權政策。"
       ],
       "en": [
-        "After a round, close the video to see what top percentage of all players you are in. The share text and picture include it.",
+        "When a round ends, the receipt tells you what top percentage of all players you are in. The share text and picture include it.",
         "The game now counts players and plays anonymously. See the privacy policy."
       ]
     }
