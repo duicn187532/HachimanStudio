@@ -1,5 +1,25 @@
 [
   {
+    "id": "xmas-20261224-2",
+    "date": "2026-12-24",
+    "game": "xmas",
+    "type": "update",
+    "title": {
+      "zh": "《是誰許的願》看得到自己是前幾 %",
+      "en": "\"Who made that wish?\" now shows where you rank"
+    },
+    "items": {
+      "zh": [
+        "一局結束、關掉影片後，告訴你是全部玩家的前幾 %，分享文字和圖也會帶上。",
+        "開始匿名記錄玩的人數和次數，說明在隱私權政策。"
+      ],
+      "en": [
+        "After a round, close the video to see what top percentage of all players you are in. The share text and picture include it.",
+        "The game now counts players and plays anonymously. See the privacy policy."
+      ]
+    }
+  },
+  {
     "id": "xmas-20261224",
     "date": "2026-12-24",
     "game": "xmas",
