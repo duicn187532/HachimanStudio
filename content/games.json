@@ -308,8 +308,8 @@
       "en": "At the end of the valley stands a tower, and someone is waiting at the top."
     },
     "description": {
-      "zh": "奇幻 3D 動作 RPG。八萬和歐雷在谷地裡打怪、拆魔王、鍛造裝備，一路往谷地盡頭的通天塔上爬。九種武器，打開瀏覽器就能玩。",
-      "en": "A fantasy 3D action RPG. Hachiman and Orei fight monsters, bring down bosses and forge their gear on the way to the tower at the end of the valley. Nine weapons, playable in your browser."
+      "zh": "奇幻 3D 動作 RPG。八萬和歐雷在谷地裡打怪、鍛造裝備，一路往通天塔上爬。試玩版有九種武器、兩種風景，開放到第 20 層，打開瀏覽器就能玩。",
+      "en": "A fantasy 3D action RPG. Hachiman and Orei fight monsters, forge their gear and climb the tower at the end of the valley. The demo has nine weapons and two landscapes, goes up to floor 20 and runs in your browser."
     },
     "players": {
       "zh": "",
@@ -358,8 +358,8 @@
       {
         "src": "assets/img/games/valley-1.webp",
         "alt": {
-          "zh": "八萬和歐雷坐在小雲鯨背上，飛過草原，前面是通天塔",
-          "en": "Hachiman and Orei flying over the plains on a small cloud whale, with the tower ahead"
+          "zh": "八萬和歐雷坐在小雲鯨背上飛過草原，天上有一隻大雲鯨，後面是通天塔",
+          "en": "Hachiman and Orei flying over the meadow on a small sky whale, with a huge sky whale overhead and the tower behind"
         }
       },
       {
@@ -379,12 +379,22 @@
       {
         "src": "assets/img/games/valley-4.webp",
         "alt": {
-          "zh": "星界天頂的夜空，掛著貓形狀的星座",
-          "en": "The night sky of the star region, with constellations shaped like cats"
+          "zh": "塔裡的平台上，八萬一劍打中從上面盪下來的大鐘，火花四濺",
+          "en": "On a platform in the tower, Hachiman strikes a great swinging bell and sparks fly"
         }
       }
     ],
     "facts": [
+      {
+        "k": {
+          "zh": "試玩內容",
+          "en": "Demo content"
+        },
+        "v": {
+          "zh": "通天塔第 1 到 20 層，風息草原和沉沙遺跡",
+          "en": "Tower floors 1 to 20, the meadow and the sunken ruins"
+        }
+      },
       {
         "k": {
           "zh": "操作",

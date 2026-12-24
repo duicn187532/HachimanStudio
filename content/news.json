@@ -1,5 +1,33 @@
 [
   {
+    "id": "valley-20261225",
+    "date": "2026-12-25",
+    "game": "valley",
+    "type": "update",
+    "title": {
+      "zh": "試玩版開放到第 20 層",
+      "en": "The demo now climbs to floor 20"
+    },
+    "items": {
+      "zh": [
+        "塔重新做過。1 到 10 層是風息草原，11 到 20 層是沉沙遺跡，敲響第 20 層的大鐘，試玩版就到這裡。請期待正式版。",
+        "新的樓層機關：打一下盪來盪去的大鐘，讓它撞飛怪物；翻轉沙漏，流沙會變硬，把怪物困住。",
+        "草原的時間停在早上。敲響鐘石，太陽才會往前走。",
+        "小雲鯨和大雲鯨重新做過，飛行更自由；騎豬有了起步和煞車。",
+        "鏡頭貼近貓的背後，敵人會輪流出手，說話改成畫面下方的字幕。",
+        "舊存檔可以接著玩，等級和裝備都留著。原本爬到更高樓層的人，會從第 20 層以內繼續。"
+      ],
+      "en": [
+        "The tower has been rebuilt. Floors 1 to 10 rise through the meadow and floors 11 to 20 through the sunken ruins. Ring the great bell on floor 20 to finish the demo. The full version is on its way.",
+        "New floor mechanisms: strike the swinging bell to send it crashing into foes, or flip the hourglass to harden the quicksand and trap them.",
+        "Time on the meadow has stopped at morning. Ring the bell stones to set the sun moving again.",
+        "Both sky whales have been remade and flying is freer. Riding the pig now has real starts and stops.",
+        "The camera sits close behind your cat, enemies take turns attacking, and speech appears in a caption below.",
+        "Existing saves carry over with levels and gear intact. If you had climbed higher, you will continue from within the first 20 floors."
+      ]
+    }
+  },
+  {
     "id": "xmas-20261224-2",
     "date": "2026-12-24",
     "game": "xmas",
