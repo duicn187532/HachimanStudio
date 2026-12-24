@@ -1,5 +1,29 @@
 [
   {
+    "id": "xmas-20261224",
+    "date": "2026-12-24",
+    "game": "xmas",
+    "type": "update",
+    "title": {
+      "zh": "《是誰許的願》挑戰版",
+      "en": "Who Made That Wish?: challenge edition"
+    },
+    "items": {
+      "zh": [
+        "聖誕老人變難纏了：只剩三顆心，存到三萬開始丟雪球凍住珠子",
+        "十二種稱號可以收集",
+        "成績圖可以分享，朋友點連結挑戰同一盤",
+        "聖誕樹版連鎖變多：四連鎖發光、七連鎖金色"
+      ],
+      "en": [
+        "Santa fights harder: three hearts, and from $30,000 his snowballs freeze pieces",
+        "Twelve titles to collect",
+        "Share your result picture; friends who open your link play the same board",
+        "The tree game chains more: ornaments glow at four and turn golden at seven"
+      ]
+    }
+  },
+  {
     "id": "valley-20261224-2",
     "date": "2026-12-24",
     "game": "valley",
