@@ -1,5 +1,23 @@
 [
   {
+    "id": "xmas-20261225",
+    "date": "2026-12-25",
+    "game": "xmas",
+    "type": "update",
+    "title": {
+      "zh": "《是誰許的願》聖誕老人換了新台詞",
+      "en": "New lines for Santa in “Who Made That Wish?”"
+    },
+    "items": {
+      "zh": [
+        "他現在一心要消滅貧窮，出拳、倒下、脫貧、分享都有話要說。"
+      ],
+      "en": [
+        "He is now set on ending poverty, and has something to say when he punches, when you drop, when you get rich and when you share."
+      ]
+    }
+  },
+  {
     "id": "valley-20261225-2",
     "date": "2026-12-25",
     "game": "valley",
