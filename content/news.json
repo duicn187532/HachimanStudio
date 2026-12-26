@@ -1,5 +1,30 @@
 [
   {
+    "id": "jianghu-20261226",
+    "date": "2026-12-26",
+    "game": "jianghu",
+    "type": "release",
+    "title": {
+      "zh": "《圓喵江湖》開放網頁試玩",
+      "en": "Play Round Cat Jianghu in your browser"
+    },
+    "items": {
+      "zh": [
+        "選八萬或歐雷闖青竹嶺，電腦和手機橫放都能玩。"
+      ],
+      "en": [
+        "Take Hachiman or Orei through Qingzhu Ridge on a computer or a phone in landscape."
+      ]
+    },
+    "link": {
+      "label": {
+        "zh": "入山試玩",
+        "en": "Play the demo"
+      },
+      "href": "https://jianghu.hachimanstudio.com/"
+    }
+  },
+  {
     "id": "xmas-20261225",
     "date": "2026-12-25",
     "game": "xmas",

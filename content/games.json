@@ -913,7 +913,7 @@
       "zh": "圓喵江湖",
       "en": "Round Cat Jianghu"
     },
-    "stage": "dev",
+    "stage": "demo",
     "mode": "single",
     "genre": {
       "zh": "武俠動作 RPG",
@@ -924,24 +924,28 @@
       "en": "One cat takes the sword and sets out. One stays and keeps the lamp lit. Where the light reaches, the road is open."
     },
     "description": {
-      "zh": "開發中的 3D 武俠動作 RPG，加上驛站經營。三十年前的一個晚上，山路上的燈全滅了，山裡起了霧。八萬和歐雷輪流出門，把路燈一盞一盞點回來。",
-      "en": "A 3D wuxia action RPG with an inn to run, now in development. One night thirty years ago every lamp on the mountain road went out and the fog came in. Hachiman and Orei take turns going out to light them again."
+      "zh": "八萬提劍穿陣，歐雷用長槍守住山路。在這款 3D 武俠動作 RPG 的青竹嶺試玩版裡，選一隻貓上路，破旗陣、點路燈，闖過竹林找頭目。",
+      "en": "Slip through the enemy line with Hachiman’s sword or hold the road with Orei’s spear. In this 3D wuxia action RPG demo, break banner formations, light the lamps and track down the boss on Qingzhu Ridge."
     },
     "players": {
       "zh": "",
       "en": ""
     },
     "platforms": {
-      "zh": "Windows（預計上 Steam）",
-      "en": "Windows (planned for Steam)"
+      "zh": "網頁試玩（電腦、手機橫向）",
+      "en": "Browser demo (computer or phone in landscape)"
     },
     "languages": {
       "zh": "繁體中文",
       "en": "Traditional Chinese"
     },
     "price": {
-      "zh": "未定",
-      "en": "Not decided"
+      "zh": "免費試玩",
+      "en": "Free demo"
+    },
+    "before_play": {
+      "zh": "手機請橫放，首次下載約 140 MB，建議使用 Wi-Fi。想直接試招，選「竹海試招」。",
+      "en": "Turn your phone sideways. The first download is about 140 MB, so Wi-Fi is recommended. Choose 竹海試招 to jump into practice. The game is in Traditional Chinese."
     },
     "cover": "assets/img/games/jianghu.webp",
     "cover_alt": {
@@ -955,8 +959,16 @@
       "ink": "#ffffff"
     },
     "date": "2026-12",
-    "updated": "2026-12-22",
-    "play": [],
+    "updated": "2026-12-26",
+    "play": [
+      {
+        "label": {
+          "zh": "開始玩",
+          "en": "Play"
+        },
+        "href": "https://jianghu.hachimanstudio.com/"
+      }
+    ],
     "links": [],
     "shots": [
       {
@@ -1009,6 +1021,7 @@
           "en": "Working title"
         }
       }
-    ]
+    ],
+    "watch": "https://jianghu.hachimanstudio.com/"
   }
 ]
