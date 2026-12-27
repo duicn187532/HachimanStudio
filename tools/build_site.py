@@ -387,6 +387,12 @@ def game_views(games, news, lang):
     for g in games:
         where = f"game {g['id']}"
         mine = [n for n in news if n["game"] == g["id"]]
+        # A renamed game can use short link labels on its own page.
+        # The archive, news IDs, dates and original headlines stay intact.
+        labels = g.get("log_titles", {})
+        if labels:
+            mine = [dict(n, title=pick(labels[n["id"]], lang, where + " log label"))
+                    if n["id"] in labels else n for n in mine]
         text = {k: pick(g.get(k) or {}, lang, f"{where} {k}") or "" for k in
                 ("title", "short", "tagline", "description", "genre", "players", "platforms", "languages", "price", "before_play")}
         updated = mine[0] if mine else None

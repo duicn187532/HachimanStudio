@@ -259,7 +259,7 @@ def jianghu():
         poly([(262, 706), (352, 636), (440, 632), (440, 720), (262, 720)], 0, 8) * 0.8,
         np.clip((XX - 880) / 60, 0, 1) * np.clip((YY + 40 - (XX - 880) * -0.45 - 60) / 60, 0, 1),
         np.clip((XX - 940) / 40, 0, 1)])
-    title = np.maximum(m.letters((50, 60, 285, 610), lambda r, g, b: (r > 165) & (r > b + 8), 1), poly([(56, 442), (97, 442), (97, 481), (56, 481)], 0, 1))
+    title = np.maximum(m.letters((49, 60, 298, 618), lambda r, g, b: (r > 165) & (r > b + 8), 1), poly([(52, 519), (101, 519), (101, 570), (52, 570)], 0, 1))
     m.fog = fog * (1 - np.clip(front, 0, 1)) * (1 - title)
     m.hide = np.clip(np.maximum(soft(cv2.dilate(title, np.ones((5, 5))), 1.5), np.maximum(blob(862, 150, 60, 44) * 3, blob(1100, 205, 34, 34) * 3)), 0, 1)
     red = m.cut((1126, 528, 1262, 604), lambda r, g, b: (r > 120) & (r - g > 62))

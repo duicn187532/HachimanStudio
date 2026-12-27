@@ -905,13 +905,23 @@
   },
   {
     "id": "jianghu",
+    "log_titles": {
+      "jianghu-20261226": {
+        "zh": "青竹嶺開放網頁試玩",
+        "en": "Play the Qingzhu Ridge demo in your browser"
+      },
+      "jianghu-20261222": {
+        "zh": "開始製作",
+        "en": "Development began"
+      }
+    },
     "title": {
-      "zh": "圓喵江湖：貓客驛站",
-      "en": "Round Cat Jianghu: The Cats' Inn"
+      "zh": "貓俠客棧",
+      "en": "Cat Hero Inn"
     },
     "short": {
-      "zh": "圓喵江湖",
-      "en": "Round Cat Jianghu"
+      "zh": "貓俠客棧",
+      "en": "Cat Hero Inn"
     },
     "stage": "demo",
     "mode": "single",
@@ -959,7 +969,7 @@
       "ink": "#ffffff"
     },
     "date": "2026-12",
-    "updated": "2026-12-26",
+    "updated": "2026-12-27",
     "play": [
       {
         "label": {
@@ -1014,11 +1024,11 @@
       {
         "k": {
           "zh": "英文名稱",
-          "en": "English name"
+          "en": "Chinese title"
         },
         "v": {
-          "zh": "Round Cat Jianghu: The Cats' Inn（暫定）",
-          "en": "Working title"
+          "zh": "Cat Hero Inn",
+          "en": "貓俠客棧"
         }
       }
     ],
