@@ -20,6 +20,9 @@
               <a class="btn btn-tone-line" href="{{ settings.discord }}" target="_blank" rel="noopener">{{ ui.wait_news }}<span class="sr">{{ ui.new_tab }}</span></a>
 {% endif %}
 {% endfor %}
+{% if library|selectattr('game','equalto',game.id)|list %}
+              <a class="btn btn-tone-line" href="#handbook">{{ '攻略與圖鑑' if lang == 'zh' else 'Player resources' }}</a>
+{% endif %}
             </div>
 {% if settings.social_api %}
             <div class="social" data-stats="{{ game.id }}" hidden>
@@ -52,6 +55,13 @@
       </section>
 {% endif %}
 
+{% set related = library|selectattr('game','equalto',game.id)|list %}
+{% if related %}
+      <section class="wrap reading-list" id="handbook">
+        <h2>{{ '遊戲手冊' if lang == 'zh' else 'Player handbook' }}</h2>
+        {% from "_library.html" import links with context %}{{ links(related) }}
+      </section>
+{% endif %}
       <div class="wrap article-grid">
 {{ toc_mobile(toc, ui, log=true) }}
         <div class="prose">

@@ -93,7 +93,7 @@ main > section, article > section { padding-block: var(--sec); }
 .nav a:not(.btn)[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 9px; text-decoration-color: var(--ginger); }
 .nav .btn { margin-left: 8px; }
 .nav-toggle { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--control); border-radius: var(--r-btn); background: none; color: var(--ink); font: 700 15px/1 var(--font); cursor: pointer; }
-@media (max-width: 939px) {
+@media (max-width: 1139px) {
   .no-js .site-header { position: static; }   /* 沒有 JavaScript 時選單收不起來，不能讓它一直蓋住畫面 */
   .bar { min-height: 0; padding-block: 12px; flex-wrap: wrap; gap: 12px 16px; }
   .brand img { width: 118px; height: 40px; }
@@ -543,4 +543,87 @@ details > summary { cursor: pointer; font-weight: 700; padding-block: 14px; }
 @media print {
   .site-header, .filters, .btn, .skip { display: none; }
   body { background: #fff; }
+}
+
+/* Player handbook */
+.picks { padding-top: 0; }
+.shelf .head p { max-width: 38em; margin-top: 14px; font-size: 18px; }
+.book-tabs, .control-bar, .sub-controls, .book-end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.book-tabs a, .book-tabs button { color: var(--ink); font: 700 16px/1.4 var(--font); background: transparent; border: 1px solid var(--control); border-radius: 24px; padding: 10px 18px; min-height: 44px; text-decoration: none; cursor: pointer; }
+.book-tabs a[aria-current], .book-tabs button[aria-pressed="true"] { color: var(--cream); background: var(--ink); }
+.book-tabs a:hover, .book-tabs button:hover { box-shadow: 0 0 0 2px var(--ginger); }
+.game-switch { margin: 0 0 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.books, .atlas-grid, .book-links { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--gap); }
+.books a { display: block; height: 100%; background: var(--surface); color: var(--ink); border-radius: var(--r-card); overflow: hidden; text-decoration: none; }
+.books a:hover h3, .book-links a:hover { text-decoration: underline; color: var(--action); }
+.books img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.books a div { padding: 20px 22px 26px; }
+.books small, .book-links small, .atlas-grid small { display: block; font-size: 14px; font-weight: 700; color: var(--ginger-text); }
+.books h3, .atlas h3 { margin-block: 6px 10px; }
+.books p, .book-head small { color: var(--muted); }
+.reading-list { padding-block: 34px 0; }
+.book-links { margin-top: 14px; gap: 8px 24px; }
+.book-links a, .side .book-links li a { display: block; position: relative; height: 100%; padding: 12px 28px 12px 0; border-bottom: 1px solid var(--line); font-weight: 700; text-decoration: none; color: var(--ink); }
+.book-links a span { position: absolute; right: 0; top: 12px; color: var(--ginger-text); }
+.book .side { position: static; order: 0; }
+.book .book-links { grid-template-columns: 1fr; margin: 0; }
+.book-head { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; padding-block: clamp(26px,4vw,56px); border-bottom: 1px solid var(--line); }
+.book-head p { margin: 18px 0; font-size: 18px; max-width: 34em; }
+.book-head small { display: block; margin-top: 18px; font-size: 14px; }
+.book-head figure { margin: 0; }
+.book-head img { width: 100%; height: auto; border-radius: var(--r-card); }
+.book .prose { font-size: 18px; line-height: 1.95; }
+.book .prose h2 { text-wrap: pretty; }
+.book-end { justify-content: space-between; padding-bottom: 52px; }
+.roster { overflow-x: auto; }
+.book .roster table { font-size: 15px; text-align: center; min-width: 0; width: 100%; border-collapse: collapse; }
+.book .roster :is(td,th) { padding: 8px 4px; text-align: center; min-width: 0; border-bottom: 1px solid var(--line); }
+.roster tr:nth-child(odd) td { background: #fff8ef; }
+.puzzle > div { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; padding: 14px; border-radius: 20px; background: var(--ink); max-width: 370px; margin-inline: auto; }
+.puzzle span { display: grid; aspect-ratio: 1; place-items: center; font-weight: 900; border-radius: 50%; box-shadow: inset 0 -5px #0002, inset 0 4px #fff5; }
+.orb-A { background: #ffb0a4; }
+.orb-B { background: #a4e0ce; }
+.orb-C { background: #ffe188; }
+.orb-D { background: #c2c4fe; }
+.atlas-note { margin-bottom: 20px; color: var(--muted); }
+.atlas { padding-top: 32px; }
+.control-bar { margin-bottom: 20px; padding: 24px; color: var(--cream); background: var(--charcoal); border-radius: var(--r-card); align-items: end; gap: 16px; }
+.sub-controls { align-items: end; gap: 16px; }
+.control-bar label { display: grid; gap: 6px; font-size: 15px; font-weight: 700; }
+.control-bar input, .control-bar select { max-width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; color: var(--ink); background: var(--surface); border: 0; font: 700 17px var(--font); }
+.control-bar input[type=number] { width: 106px; }
+.control-bar input[type=checkbox] { height: 25px; width: 25px; accent-color: var(--action); }
+.control-bar label:has(input[type=checkbox]) { display: flex; align-items: center; min-height: 44px; }
+.control-bar .btn { background: transparent; border-color: var(--cream); color: var(--cream); min-height: 44px; }
+.control-bar .btn:hover { background: var(--cream); color: var(--ink); }
+.control-bar :focus-visible { outline-color: var(--cream); }
+.control-bar output { flex-basis: 100%; padding-top: 14px; border-top: 1px solid #fff4; color: #ffcf93; font-weight: 700; }
+.atlas-grid section { background: var(--surface); border-radius: 18px; padding: 22px; font-variant-numeric: tabular-nums; }
+.atlas-grid .match { background: #fff5cf; box-shadow: inset 0 0 0 3px var(--action); }
+.atlas-grid [data-result] { display: block; color: var(--ginger-text); margin-top: 12px; }
+.atlas .pixel, .weapons svg { float: right; margin-left: 8px; image-rendering: pixelated; color: var(--ginger-text); }
+.weapons .rating { clear: both; }
+.atlas .crops .pixel { width: 40px; }
+.crew img { float: right; width: 28%; height: auto; margin: 0 0 10px 10px; border-radius: 12px; }
+.rating { display: grid; grid-template-columns: 5em 1fr 2em; gap: 10px; align-items: center; font-size: 15px; }
+.rating meter { width: 100%; height: 20px; }
+.rating meter::-webkit-meter-optimum-value { background: var(--ginger-text); }
+.rating + p { margin-top: 14px; }
+@media (min-width: 1020px) {
+  .atlas-grid.crops { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+  .atlas-grid.crops section { padding: 16px; }
+}
+@media (max-width: 970px) {
+  .books, .atlas-grid, .reading-list .book-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .book-head { grid-template-columns: 1fr; gap: 22px; }
+  .book-head figure { max-width: 640px; }
+  .book:has(.atlas) .book-head figure { display: none; }
+}
+@media (max-width: 650px) {
+  .books, .atlas-grid, .reading-list .book-links { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .book-tabs a, .book-tabs button { padding-inline: 13px; font-size: 15px; }
+  .control-bar, .atlas-grid section { padding: 16px; }
+  .book .prose { font-size: 17px; }
+  .book .roster table { font-size: 13px; }
+  .books h3 { font-size: 22px; }
 }

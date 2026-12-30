@@ -10,7 +10,8 @@
             <p>{{ t(c.hero.lead) }}</p>
             <div class="actions">
               <a class="btn btn-primary" href="games/">{{ t(c.hero.cta_games) }}</a>
-              <a class="btn btn-line" href="services.html">{{ t(c.hero.cta_services) }}</a>
+              <a class="btn btn-line" href="guides/">{{ ui.nav_guides }}</a>
+              <a class="btn btn-line" href="wiki/">{{ ui.nav_wiki }}</a>
             </div>
           </div>
         </div>
@@ -32,6 +33,12 @@
       </div>
     </section>
 
+{% from "_library.html" import cards with context %}
+    <section class="wrap picks">
+      <header class="head"><h2>{{ '今天玩哪一款？' if lang == 'zh' else 'What are you playing today?' }}</h2>
+        <a class="more" href="guides/">{{ '找攻略' if lang == 'zh' else 'Browse guides' }}</a></header>
+      {{ cards(library|selectattr('featured')|list) }}
+    </section>
 {% if c.home_video %}
     <!-- 工作室介紹影片 -->
     <section class="tight" id="intro" aria-labelledby="intro-title">

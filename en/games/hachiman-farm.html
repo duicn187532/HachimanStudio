@@ -28,7 +28,7 @@
   <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=0e3a89b8">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=621e1366">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Round Cat Tales: Hachiman Farm","url":"https://hachimanstudio.com/en/games/hachiman-farm.html","description":"Every day the owner takes the bus to work in the city, and the two cats at home secretly grow the crops, cook the food and open the diner. Farm, keep hens, serve guests and walk around town, but be back on the cat bed before midnight.","image":"https://hachimanstudio.com/assets/img/games/hachiman-farm-og.jpg","genre":"Farm and diner sim","gamePlatform":"Web (computer and phone)","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://hachiman-farm-godot.duicn187532.workers.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://hachimanstudio.com/en/games/"},{"@type":"ListItem","position":2,"name":"Hachiman Farm","item":"https://hachimanstudio.com/en/games/hachiman-farm.html"}]}]}</script>
 </head>
 <body>
@@ -44,6 +44,9 @@
       <nav class="nav" id="nav" aria-label="Main menu">
         <ul>
           <li><a href="../games/" aria-current="page">Games</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a href="../wiki/">Atlas</a></li>
+          <li><a href="../devlog/">Devlog</a></li>
           <li><a href="../news/">News</a></li>
           <li><a href="../services.html">Services</a></li>
           <li><a href="../works.html">Work</a></li>
@@ -71,6 +74,7 @@
             <div class="actions">
               <a class="btn btn-tone" href="https://hachiman-farm-godot.duicn187532.workers.dev/" target="_blank" rel="noopener" data-play="hachiman-farm">Play now<span class="sr"> (opens in a new tab)</span></a>
               <a class="btn btn-tone-line" href="https://duicn187532.itch.io/hachiman-farm" target="_blank" rel="noopener" data-play="hachiman-farm">itch.io page<span class="sr"> (opens in a new tab)</span></a>
+              <a class="btn btn-tone-line" href="#handbook">Player resources</a>
             </div>
             <div class="social" data-stats="hachiman-farm" hidden>
               <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> Like <b data-n="up">0</b></button>
@@ -96,6 +100,18 @@
         </div>
       </section>
 
+      <section class="wrap reading-list" id="handbook">
+        <h2>Player handbook</h2>
+  <ul class="book-links">
+    <li><a href="../guides/first-week.html"><small>Guides</small>Your first week on the farm<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../guides/field-duty.html"><small>Guides</small>Why did my helper stop planting?<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../guides/diner.html"><small>Guides</small>Six eggs before service<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../wiki/kitchen.html"><small>Atlas</small>Diner cookbook and portion planner<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../wiki/crops.html"><small>Atlas</small>Crop calendar and margins<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../devlog/mouse.html"><small>Devlog</small>The mouse that disappeared too soon<span aria-hidden="true">↗</span></a></li>
+  </ul>
+
+      </section>
       <div class="wrap article-grid">
 <nav class="toc-mobile" aria-label="On this page">
   <details>
@@ -239,11 +255,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261223">Demo fixes: stuck download and save warning</a></h3>
-    <ul>
-      <li>Visiting right after an update no longer gets stuck on a failed download.</li>
-      <li>When you play on the itch page on an iPhone, the game now warns you that progress may be lost after closing the browser.</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261223">Demo fixes: stuck download and save warning</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261215" data-game="hachiman-farm" data-type="update">
@@ -252,10 +264,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261215">A cockatoo named Little Chick comes to town</a></h3>
-    <ul>
-      <li>The newest visiting pet is a sulphur-crested cockatoo. Look for Little Chick in Foothill Town on Thursdays and Fridays</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261215">A cockatoo named Little Chick comes to town</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261208" data-game="hachiman-farm" data-type="update">
@@ -264,12 +273,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261208">Fixes for the noticeboard and the pantry</a></h3>
-    <ul>
-      <li>The noticeboard can be closed again when it is full of notes</li>
-      <li>Pantry upgrades no longer skip the middle step</li>
-      <li>Tangyuan is now one of the suggested names for the goat</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261208">Fixes for the noticeboard and the pantry</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261206" data-game="hachiman-farm" data-type="update">
@@ -278,10 +282,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261206">The Pawprint Exchange is easier to find</a></h3>
-    <ul>
-      <li>The note on the desk is bigger, and an exclamation mark points it out</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261206">The Pawprint Exchange is easier to find</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261205" data-game="hachiman-farm" data-type="update">
@@ -290,13 +291,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261205">You can play with the visiting pets</a></h3>
-    <ul>
-      <li>Each pet has a move of its own, and you can play along</li>
-      <li>Press Relax in town and the clock waits for you</li>
-      <li>Conversations now show both portraits</li>
-      <li>Two more pets, Bubu and Miaomiao, have joined</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261205">You can play with the visiting pets</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261203" data-game="hachiman-farm" data-type="update">
@@ -305,13 +300,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261203">Eight pets now visit the town</a></h3>
-    <ul>
-      <li>The calendar has a list of all visiting pets</li>
-      <li>Scent trails at the creek last 30 seconds, up from 10</li>
-      <li>Diner tables can be served and cleared from any side</li>
-      <li>Turning your phone upright now saves and pauses the game</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261203">Eight pets now visit the town</a></h3>
   </div>
 </li>
           </ol>
@@ -324,12 +313,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261202">Pets from the city come to visit</a></h3>
-    <ul>
-      <li>The first player's pet to visit is Hami, a Shiba</li>
-      <li>The repay button no longer runs off the screen on phones</li>
-      <li>The running lesson is smoother</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261202">Pets from the city come to visit</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261201" data-game="hachiman-farm" data-type="update">
@@ -338,11 +322,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261201">Mice are easier to catch</a></h3>
-    <ul>
-      <li>Mice are easier to spot and easier to pounce on</li>
-      <li>The hint for the cellar entrance now points to the right place</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261201">Mice are easier to catch</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261130" data-game="hachiman-farm" data-type="update">
@@ -351,15 +331,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261130">A shorter opening, and English</a></h3>
-    <ul>
-      <li>The opening is down to two cards, and the lessons on day one are shorter</li>
-      <li>Repairing the diner costs 200 instead of 600</li>
-      <li>The diner really does close on Thursdays now</li>
-      <li>You can switch to English on the title screen</li>
-      <li>The field, the well and the coop are closer together</li>
-      <li>From day 3 you can jump to the ending, then come back and play on</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261130">A shorter opening, and English</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261129" data-game="hachiman-farm" data-type="release">
@@ -368,8 +340,7 @@
     <span class="tag tag-release">Launch</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261129">The Hachiman Farm demo is out</a></h3>
-    <p>The first 14 days of spring, playable in your browser with nothing to install. The dig button that did not respond on iPhones was fixed the same day.</p>
+    <h3><a href="../news/#hachiman-farm-20261129">The Hachiman Farm demo is out</a></h3>
   </div>
 </li>
             </ol>
@@ -445,6 +416,9 @@
           <div>
             <h2>Studio</h2>
             <ul>
+              <li><a href="../guides/">Guides</a></li>
+              <li><a href="../wiki/">Atlas</a></li>
+              <li><a href="../devlog/">Devlog</a></li>
               <li><a href="../news/">News</a></li>
               <li><a href="../services.html">Services</a></li>
               <li><a href="../works.html">Work</a></li>

@@ -60,6 +60,9 @@
                 <span class="btn btn-off">{{ ui.not_yet }}</span>
 {% endif %}
                 <a class="btn btn-line" href="../{{ g.path }}">{{ ui.intro }}<span class="sr">{{ ui.sep }}{{ g.short }}</span></a>
+{% if library|selectattr('game','equalto',g.id)|list %}
+                <a class="more" href="../{{ g.path }}#handbook">{{ '遊戲手冊' if lang == 'zh' else 'Handbook' }}</a>
+{% endif %}
               </div>
             </div>
           </li>

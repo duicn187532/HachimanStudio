@@ -28,7 +28,7 @@
   <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=0e3a89b8">
+  <link rel="stylesheet" href="../assets/css/style.css?v=621e1366">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"圓喵物語：八萬牧場","url":"https://hachimanstudio.com/games/hachiman-farm.html","description":"主人每天搭車進城上班，家裡的兩隻貓偷偷把田種了、把菜煮了、把店開了。種田、養雞、開食堂、逛山腳鎮，半夜十二點以前記得回貓墊睡好。","image":"https://hachimanstudio.com/assets/img/games/hachiman-farm-og.jpg","genre":"牧場與食堂經營","gamePlatform":"網頁（電腦、手機）","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"八萬爸"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://hachiman-farm-godot.duicn187532.workers.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遊戲","item":"https://hachimanstudio.com/games/"},{"@type":"ListItem","position":2,"name":"八萬牧場","item":"https://hachimanstudio.com/games/hachiman-farm.html"}]}]}</script>
 </head>
 <body>
@@ -44,6 +44,9 @@
       <nav class="nav" id="nav" aria-label="主要選單">
         <ul>
           <li><a href="../games/" aria-current="page">遊戲</a></li>
+          <li><a href="../guides/">攻略</a></li>
+          <li><a href="../wiki/">圖鑑</a></li>
+          <li><a href="../devlog/">開發誌</a></li>
           <li><a href="../news/">最新消息</a></li>
           <li><a href="../services.html">接案服務</a></li>
           <li><a href="../works.html">作品案例</a></li>
@@ -71,6 +74,7 @@
             <div class="actions">
               <a class="btn btn-tone" href="https://hachiman-farm-godot.duicn187532.workers.dev/" target="_blank" rel="noopener" data-play="hachiman-farm">開始玩<span class="sr">（另開分頁）</span></a>
               <a class="btn btn-tone-line" href="https://duicn187532.itch.io/hachiman-farm" target="_blank" rel="noopener" data-play="hachiman-farm">itch.io 頁面<span class="sr">（另開分頁）</span></a>
+              <a class="btn btn-tone-line" href="#handbook">攻略與圖鑑</a>
             </div>
             <div class="social" data-stats="hachiman-farm" hidden>
               <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> 讚 <b data-n="up">0</b></button>
@@ -96,6 +100,18 @@
         </div>
       </section>
 
+      <section class="wrap reading-list" id="handbook">
+        <h2>遊戲手冊</h2>
+  <ul class="book-links">
+    <li><a href="../guides/first-week.html"><small>攻略</small>牧場第一週，先顧好明天的早餐<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../guides/field-duty.html"><small>攻略</small>顧田的貓為什麼不播種？<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../guides/diner.html"><small>攻略</small>六顆蛋要怎麼分？開店前的備料練習<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../wiki/kitchen.html"><small>圖鑑</small>食堂的 12 道料理與備料試算<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../wiki/crops.html"><small>圖鑑</small>作物圖鑑與收成日曆<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../devlog/mouse.html"><small>開發誌</small>那隻還沒看到就跑掉的老鼠<span aria-hidden="true">↗</span></a></li>
+  </ul>
+
+      </section>
       <div class="wrap article-grid">
 <nav class="toc-mobile" aria-label="這一頁">
   <details>
@@ -239,11 +255,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261223">試玩版修正：下載卡住與存檔提醒</a></h3>
-    <ul>
-      <li>網站剛更新時進來，不會再卡在「下載失敗」。</li>
-      <li>在 itch 頁面用 iPhone 玩，遊戲會提醒你：關掉瀏覽器後進度可能不會保留。</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261223">試玩版修正：下載卡住與存檔提醒</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261215" data-game="hachiman-farm" data-type="update">
@@ -252,10 +264,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261215">葵花鳳頭鸚鵡「小雞」來了</a></h3>
-    <ul>
-      <li>新的毛孩「小雞」是一隻葵花鳳頭鸚鵡，每週四、五會到山腳鎮玩</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261215">葵花鳳頭鸚鵡「小雞」來了</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261208" data-game="hachiman-farm" data-type="update">
@@ -264,12 +273,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261208">修正佈告欄和食材櫃</a></h3>
-    <ul>
-      <li>修正佈告欄字條太多時關不掉</li>
-      <li>修正食材櫃升級會跳過中間一階</li>
-      <li>山羊的建議名字多了「湯圓」</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261208">修正佈告欄和食材櫃</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261206" data-game="hachiman-farm" data-type="update">
@@ -278,10 +282,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261206">更容易找到肉球交易所</a></h3>
-    <ul>
-      <li>書桌上的便條變大，還會跳出驚嘆號</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261206">更容易找到肉球交易所</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261205" data-game="hachiman-farm" data-type="update">
@@ -290,13 +291,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261205">可以陪毛孩玩了</a></h3>
-    <ul>
-      <li>每隻毛孩都有自己的招牌動作，可以陪牠們玩</li>
-      <li>鎮上多了「放鬆時間」，按下去時鐘會停下來等你</li>
-      <li>對話時兩邊都看得到頭像</li>
-      <li>咘咘和喵喵加入</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261205">可以陪毛孩玩了</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261203" data-game="hachiman-farm" data-type="update">
@@ -305,13 +300,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261203">來訪的毛孩增加到八位</a></h3>
-    <ul>
-      <li>月曆裡可以查「毛孩名冊」</li>
-      <li>溪邊的氣味從 10 秒延長到 30 秒</li>
-      <li>食堂的桌子四周都能上菜、收盤子</li>
-      <li>手機轉成直的時候，會先存檔並暫停</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261203">來訪的毛孩增加到八位</a></h3>
   </div>
 </li>
           </ol>
@@ -324,12 +313,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261202">城裡的毛孩來玩了</a></h3>
-    <ul>
-      <li>第一隻來訪的玩家毛孩是柴犬哈米</li>
-      <li>修正手機上的還款鈕跑出畫面</li>
-      <li>跑步的教學更順</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261202">城裡的毛孩來玩了</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261201" data-game="hachiman-farm" data-type="update">
@@ -338,11 +322,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261201">老鼠更好撲</a></h3>
-    <ul>
-      <li>老鼠更容易看到，也更容易撲到</li>
-      <li>改正地下室入口的說明</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261201">老鼠更好撲</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261130" data-game="hachiman-farm" data-type="update">
@@ -351,15 +331,7 @@
     <span class="tag tag-update">更新</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261130">開場變短，也可以切換英文</a></h3>
-    <ul>
-      <li>開場只剩兩張卡，第一天的教學也變短</li>
-      <li>修食堂的費用從 600 圓降到 200 圓</li>
-      <li>食堂週四真的公休了</li>
-      <li>標題畫面可以切換英文</li>
-      <li>田、水井和雞舍排得更近</li>
-      <li>第 3 天起可以先跳到結局，看完再回來繼續玩</li>
-    </ul>
+    <h3><a href="../news/#hachiman-farm-20261130">開場變短，也可以切換英文</a></h3>
   </div>
 </li>
 <li class="news-row" id="hachiman-farm-20261129" data-game="hachiman-farm" data-type="release">
@@ -368,8 +340,7 @@
     <span class="tag tag-release">上線</span>
   </div>
   <div class="news-text">
-    <h3><a href="#hachiman-farm-20261129">八萬牧場試玩版上線</a></h3>
-    <p>春天的前 14 天，打開瀏覽器就能玩，不用下載。當天也修好了 iPhone 按不動刨土鈕的問題。</p>
+    <h3><a href="../news/#hachiman-farm-20261129">八萬牧場試玩版上線</a></h3>
   </div>
 </li>
             </ol>
@@ -445,6 +416,9 @@
           <div>
             <h2>工作室</h2>
             <ul>
+              <li><a href="../guides/">攻略</a></li>
+              <li><a href="../wiki/">圖鑑</a></li>
+              <li><a href="../devlog/">開發誌</a></li>
               <li><a href="../news/">最新消息</a></li>
               <li><a href="../services.html">接案服務</a></li>
               <li><a href="../works.html">作品案例</a></li>

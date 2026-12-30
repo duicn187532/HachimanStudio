@@ -68,7 +68,7 @@ PAGES = [
     ("contact.html", "contact.html", "contact", "contact"),
     ("privacy.html", "privacy.html", "", "privacy"),
 ]
-ASSETS = ["assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js", "assets/js/alive.js", "assets/js/social.js"]
+ASSETS = ["assets/js/atlas.js", "assets/css/style.css", "assets/js/works.js", "assets/js/works.en.js", "assets/js/site.js", "assets/js/alive.js", "assets/js/social.js"]
 OG_IMAGE = {"zh": "assets/img/og-image.jpg", "en": "assets/img/og-image-en.jpg"}   # share picture of the fixed pages
 
 STAGES = ("full", "demo", "dev")        # 正式／試玩／試做
@@ -84,7 +84,7 @@ UI = {
         "skip": "跳到主要內容",
         "home_aria": "八萬工作室首頁",
         "menu_aria": "選單", "nav_aria": "主要選單", "footer_aria": "頁尾",
-        "nav_games": "遊戲", "nav_news": "最新消息", "nav_services": "接案服務", "nav_works": "作品案例",
+        "nav_games": "遊戲", "nav_guides": "攻略", "nav_wiki": "圖鑑", "nav_devlog": "開發誌", "nav_news": "最新消息", "nav_services": "接案服務", "nav_works": "作品案例",
         "nav_about": "關於", "nav_contact": "聯絡", "nav_growth": "成長時間線", "nav_privacy": "隱私權政策",
         "all_games": "遊戲庫",
         "support_title": "請八萬、歐雷吃罐罐", "support_text": "我們希望大家開心玩遊戲。遊戲要開發、上架、租伺服器，每一樣都有開銷；玩得開心的話，歡迎抖內支持一下。", "support_note": "贊助不會換到遊戲裡的任何好處。付款在 itch.io 完成（PayPal 或信用卡），金額自己決定。", "support_btn": "抖內支持", "support_link": "支持我們",
@@ -134,7 +134,7 @@ UI = {
         "skip": "Skip to main content",
         "home_aria": "HACHIMAN STUDIO home",
         "menu_aria": "Menu", "nav_aria": "Main menu", "footer_aria": "Footer",
-        "nav_games": "Games", "nav_news": "News", "nav_services": "Services", "nav_works": "Work",
+        "nav_games": "Games", "nav_guides": "Guides", "nav_wiki": "Atlas", "nav_devlog": "Devlog", "nav_news": "News", "nav_services": "Services", "nav_works": "Work",
         "nav_about": "About", "nav_contact": "Contact", "nav_growth": "Growth timeline", "nav_privacy": "Privacy policy",
         "all_games": "Game library",
         "support_title": "Treat Hachiman and Orei to a can of tuna", "support_text": "We want you to simply enjoy the games. Making them, getting them into stores and running servers all cost money, so if you had a good time, a tip is very welcome.", "support_note": "Tipping gives no advantage in any game. You pay on itch.io (PayPal or card) and choose the amount.", "support_btn": "Support us", "support_link": "Support us",
@@ -554,6 +554,29 @@ def environment():
                        keep_trailing_newline=True, trim_blocks=True, lstrip_blocks=True)
 
 
+SHELVES = ("guides", "wiki", "devlog")
+
+
+def handbook(games_l, lang):
+    available = {g["id"]: g for g in games_l}
+    entries = []
+    for item in load("handbook.json"):
+        game = available.get(item["game"])
+        if not game:
+            continue
+        category = item["section"]
+        if category not in SHELVES or not re.fullmatch("[a-z0-9-]+", item["id"]):
+            fail("Invalid handbook entry: " + item["id"])
+        photo = item["photo"]
+        picture = game["shots"][photo - 1] if photo and photo <= len(game["shots"]) else {"src": game["cover"], "alt": game["cover_alt"]}
+        entry = {**item, **item[lang], "source_game": game, "picture": picture,
+                 "path": f"{category}/{item['id']}.html", "category": UI[lang]["nav_" + category]}
+        entries.append(entry)
+    if len(set(e["id"] for e in entries)) != len(entries):
+        fail("Duplicate handbook slug")
+    return entries
+
+
 def render_pages(site, works, games, news, articles, versions, adsense):
     """Render every page. Returns {file: html}; nothing is written yet."""
     env = environment()
@@ -563,12 +586,34 @@ def render_pages(site, works, games, news, articles, versions, adsense):
         ui = UI[lang]
         news_l = news_views(news, games, lang)
         games_l = game_views(games, news_l, lang)
+        library = handbook(games_l, lang)
+        entries = {e["path"]: e for e in library}
+        atlas = load("atlas.json")
+        labels = load("atlas_labels.json")
+        atlas.update({k: labels[k] for k in ("ingredients", "methods", "axes")})
+        for group in ("weapons", "endings", "dishes", "crew", "crops"):
+            for row, label in zip(atlas[group], labels[group], strict=True):
+                row["en"] = label
+        for row, how in zip(atlas["weapons"], labels["how"], strict=True):
+            row["how"] = how
+        for row, skill in zip(atlas["crew"], labels["skills"], strict=True):
+            row["skill_en"] = skill
+        for end in atlas["endings"]:
+            end["hint"] = {"flash": "用時嚴格少於 40 秒", "door": "用時嚴格少於 18 秒", "zen": "最高存款沒有超過 87 元"}.get(end["id"], end["hint"])
         works_l = work_views(site, works, articles, lang)
         arts = [a for a in articles if lang in a["langs"]]
         stories = [{"id": a["id"], "path": a["path"], "cover": a["cover"], "name": pick(a["name"], lang), "lead": pick(a["card"], lang)} for a in arts]
         jobs = [(name, template, section, site["pages"][key], None, None) for name, template, section, key in PAGES]
         jobs += [(g["path"], "game.html", "games", None, g, None) for g in games_l]
         jobs += [(a["path"], "article.html", "works", None, None, a) for a in arts]
+        for shelf in SHELVES:
+            title = ui["nav_" + shelf]
+            jobs.append((shelf + "/index.html", "shelf.html", shelf,
+                         {"title": title + " · " + ui["studio"], "description": site["handbook"][shelf]}, None, None))
+        for e in library:
+            jobs.append((e["path"], "entry.html", e["section"],
+                         {"title": e["title"] + " · " + e["source_game"]["short"] + " · " + ui["studio"],
+                          "description": e["lead"]}, None, None))
         if lang == "zh":
             jobs.append(("404.html", "404.html", "", site["pages"]["notfound"], None, None))
         for name, template, section, meta, game, art in jobs:
@@ -598,6 +643,13 @@ def render_pages(site, works, games, news, articles, versions, adsense):
                 ld = page_ld(site, lang, url, meta)
                 if name == "growth.html":
                     ld.append(breadcrumb_ld(lang, (ui["nav_about"], "about.html"), (ui["nav_growth"], "growth.html")))
+            entry = entries.get(name)
+            if entry:
+                og.update(image=entry["picture"]["src"], alt=entry["picture"]["alt"], type="article")
+                ld.append(breadcrumb_ld(lang, (entry["category"], section + "/"), (entry["title"], path)))
+                ld.append({"@type": "Article", "headline": entry["title"], "image": BASE + og["image"],
+                           "datePublished": entry["date"], "mainEntityOfPage": url,
+                           "author": {"@id": BASE + "#studio"}, "publisher": {"@id": BASE + "#studio"}})
             og["card"] = og["image"].endswith("-og.jpg") or og["image"] in OG_IMAGE.values()    # these are all 1200x630
             ctx = {
                 "lang": lang, "r": r, "p": p, "ui": ui, "site": site, "c": site, "settings": site["settings"], "base": BASE,
@@ -621,6 +673,7 @@ def render_pages(site, works, games, news, articles, versions, adsense):
                 "stage_counts": {k: sum(1 for g in games_l if g["stage"] == k) for k in STAGES},
                 "mode_counts": {k: sum(1 for g in games_l if g["mode"] == k) for k in MODES},
                 "categories": [(c["key"], pick(c["label"], lang), sum(1 for w in works_l if w["category"] == c["key"])) for c in site["categories"]],
+                "entry": entry, "library": library, "atlas": atlas, "shelves": SHELVES,
                 "body": "", "toc": [],
             }
             if game or art:
@@ -646,6 +699,10 @@ def write_sitemap(site, games, news, articles):
              max(site["pages"][key].get("updated", ""), newest if s in ("home", "news", "games") else ""))
             for n, _, s, key in PAGES]
     rows += [(f"games/{g['id']}.html", max(g.get("updated", ""), last.get(g["id"], ""))) for g in games]
+    active = [e for e in load("handbook.json") if e["game"] in {g["id"] for g in games}]
+    rows += [(e["section"] + "/" + e["id"] + ".html", e["date"]) for e in active]
+    rows += [(s + "/", max((e["date"] for e in active if e["section"] == s), default="")) for s in SHELVES]
+    rows = [(path, max(date, "2026-12-30") if path in ("", "games/", "news/") or path.startswith("games/") else date) for path, date in rows]
     urls = [(BASE + x + p, d) for x in ("", "en/") for p, d in rows]
     urls += [(BASE + ("en/" if x == "en" else "") + a["path"], a["updated"]) for a in articles for x in a["langs"]]
     body = "".join(f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
@@ -770,7 +827,7 @@ def main():
     for name, text in pages.items():
         write(name, text)
     # games/ and projects/ hold nothing but built pages: the page of a game or work that was renamed, hidden or removed must not stay online
-    for old in [f for d in ("games", "en/games", "projects", "en/projects") for f in (ROOT / d).glob("*.html")]:
+    for old in [f for d in ("games", "en/games", "projects", "en/projects", *SHELVES, *("en/" + s for s in SHELVES)) for f in (ROOT / d).glob("*.html")]:
         if old.relative_to(ROOT).as_posix() not in pages:
             old.unlink()
             print("removed old page:", old.relative_to(ROOT).as_posix())

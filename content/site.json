@@ -22,8 +22,8 @@
         "en": "HACHIMAN STUDIO | Indie games and custom tools"
       },
       "description": {
-        "zh": "八萬工作室是台灣的獨立工作室，做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。",
-        "en": "HACHIMAN STUDIO is an independent studio in Taiwan. It makes browser games starring cats, and builds internal tools, AI tools and interactive lessons for people and small teams."
+        "zh": "和八萬、歐雷一起經營牧場、探索迷宮、挑戰轉珠。八萬工作室提供原創網頁遊戲、攻略、互動圖鑑與開發日誌，也承接工具與教材開發。",
+        "en": "Hachiman and Orei run a diner by day and explore dungeons by night. Play our browser games or open a guide to see what these two cats can do."
       },
       "updated": "2026-12-22"
     },
@@ -134,14 +134,19 @@
       }
     }
   },
+  "handbook": {
+    "guides": {"zh": "想讓歐雷幫忙補種，還是想在聖誕老人出拳之前湊出連鎖？選一款遊戲，照著畫面一步一步試。", "en": "Get Orei to replant the field, line up a chain before Santa swings or plan a mission with friends. Pick your game below."},
+    "wiki": {"zh": "用手上的食材排菜單，比較下一把武器，或拿一張遊戲收據查稱號。資料和試算都留在這一頁。", "en": "Plan meals with ingredients on hand, compare weapons or check a title against your receipt. All calculations run on this page."},
+    "devlog": {"zh": "從一隻追不到的老鼠，到朋友手上那盤一模一樣的珠子。拆開遊戲，看看這些小細節怎麼運作。", "en": "A mouse you never got to chase. A friend who starts with exactly the same puzzle. A look at how these small details work."}
+  },
   "hero": {
     "title": {
-      "zh": "自己做遊戲，<br>也接案做工具。",
-      "en": "Original games,<br>and tools built to order."
+      "zh": "八萬和歐雷，<br>今天去哪玩？",
+      "en": "Two cats.<br>Where to today?"
     },
     "lead": {
-      "zh": "八萬工作室是台灣的獨立工作室。做貓咪當主角的網頁遊戲，也替個人和小團隊做內部工具、AI 工具與互動教材。",
-      "en": "HACHIMAN STUDIO is an independent studio in Taiwan. It makes browser games starring cats, and builds internal tools, AI tools and interactive lessons for people and small teams."
+      "zh": "八萬工作室的兩隻貓，早上開食堂，晚上闖迷宮。挑一款網頁遊戲直接玩，或翻翻攻略，看看牠們藏了哪些本事。",
+      "en": "Hachiman and Orei run a diner by day and explore dungeons by night. Pick a browser game from our Taiwan studio, or dig into the guides."
     },
     "cta_games": {
       "zh": "看全部遊戲",

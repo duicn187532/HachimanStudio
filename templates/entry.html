@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% from "_library.html" import links with context %}
+{% block main %}
+{% set zh = lang == 'zh' %}
+{% set g = entry.source_game %}
+{% set play = (g.play[-1] if entry.id in ['titles','wish'] else g.play[0]) if g.play else none %}
+<article class="book">
+  <header class="wrap book-head">
+    <div>
+      <nav class="crumbs" aria-label="{{ ui.crumbs_aria }}"><a href="./">{{ entry.category }}</a> / <a href="{{ p }}{{ g.path }}">{{ g.short }}</a></nav>
+      <h1>{{ entry.title }}</h1>
+      <p>{{ entry.lead }}</p>
+      <div class="actions">{% if play %}<a class="btn btn-ink" target="_blank" rel="noopener" href="{{ play.href }}">{{ play.label }}<span class="sr">{{ ui.new_tab }}</span></a>{% endif %}
+        <a class="more" href="{{ p }}{{ g.path }}">{{ ui.intro }}</a></div>
+      <small>{{ "八萬工作室" if zh else "HACHIMAN STUDIO" }} · <time datetime="{{ entry.date }}">{{ entry.date }}</time> · {{ g.stage_label }}</small>
+    </div>
+    <figure><a href="{{ r }}{{ entry.picture.src }}" target="_blank" rel="noopener"><img src="{{ r }}{{ entry.picture.src }}" alt="{{ entry.picture.alt }}" width="1280" height="720"></a></figure>
+  </header>
+  {% if section == 'wiki' %}{% include '_atlas.html' %}{% endif %}
+  <div class="wrap article-grid">
+    <div class="prose">
+      {% for part in entry.parts %}
+      <h2 id="step-{{ loop.index }}">{{ part[0] }}</h2>
+      {% for paragraph in part[1:] %}<p>{{ paragraph }}</p>{% endfor %}
+      {% if loop.first and entry.id == 'votes' %}
+      <div class="roster"><table><thead><tr><th>{{ '人數' if zh else 'Players' }}</th>{% for n in range(1,6) %}<th>{{ '任務' if zh else 'Q' }} {{ n }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in atlas.sizes %}<tr><th scope="row">{{ loop.index + 4 }}</th>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+      {% endif %}
+      {% if loop.first and entry.id == 'tree' %}{% include '_board.html' %}{% endif %}
+      {% if loop.first and entry.extra and entry.extra <= g.shots|length %}
+      {% set shot = g.shots[entry.extra - 1] %}
+      <figure><img src="{{ r }}{{ shot.src }}" loading="lazy" alt="{{ shot.alt }}"><figcaption>{{ shot.alt }}</figcaption></figure>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <aside class="side">
+      <nav><h2>{{ ui.toc }}</h2><ul>
+        {% if section == 'wiki' %}<li><a href="#atlas">{{ entry.category }}</a></li>{% endif %}
+        {% for part in entry.parts %}<li><a href="#step-{{ loop.index }}">{{ part[0] }}</a></li>{% endfor %}
+      </ul></nav>
+      <section><h2>{{ '接著讀' if zh else 'Keep reading' }}</h2>
+      {% set sibling = library|selectattr('game','equalto',g.id)|rejectattr('id','equalto',entry.id)|list %}
+      {{ links(sibling or (library|rejectattr('game','equalto',g.id)|list)[:2]) }}
+      </section>
+    </aside>
+  </div>
+  <div class="wrap book-end"><a class="more" href="{{ p }}{{ g.path }}#comments">{{ '分享你的打法' if zh else 'Share your strategy' }}</a>
+    <a class="more" href="{{ p }}games/">{{ ui.see_all_games }}</a></div>
+</article>
+{% endblock %}
+{% block after %}{% if section == 'wiki' %}<script src="{{ asset('assets/js/atlas.js') }}"></script>{% endif %}{% endblock %}

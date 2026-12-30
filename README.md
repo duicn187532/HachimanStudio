@@ -16,6 +16,19 @@ HACHIMAN STUDIO 八萬工作室是八萬爸一個人的工作室：自己做遊�
 | `works.html` 作品案例 | 遊戲以外的作品，標示來源與能不能實際使用 |
 | `about.html` 關於、`growth.html` 成長時間線、`contact.html` 聯絡、`privacy.html` 隱私權政策、404 頁 | |
 
+## 玩家手冊
+
+遊戲攻略、互動圖鑑與開發誌的來源是 `content/handbook.json`。每篇有一組中英文標題、摘要、章節與段落。`game` 對應遊戲代號，`photo` 和 `extra` 從 1 起算，對應遊戲畫面順序。填 0 表示主圖改用封面或省略內文配圖。`featured` 決定是否出現在首頁。隱藏遊戲時，相關文章也隨之隱藏。
+
+發布使用原來的 `python tools/build_site.py`。中英文的 `guides/`、`wiki/`、`devlog/` 都是產出目錄，請修改內容或模板。圖鑑資料在 `content/atlas.json`，翻譯在 `content/atlas_labels.json`，互動程式在 `assets/js/atlas.js`。建置不需要遊戲專案。
+
+遊戲有改版時，開發機可以用 `python tools/refresh_atlas.py` 從同層專案更新圖鑑。先核對牧場與谷境已公開的版本，再更新工具裡固定的版本號。呼嚕號取自公開版打包資料，稱號和任務人數取自遊戲規則。重建前比對資料順序和中英文標籤，並複查以下規則。
+
+- 牧場的食材櫃與研發看 `pantry.gd`，內用價格看 `guests.gd` 與 `fame.gd`，補種及成長看 `duty_work.gd` 和 `night.gd`。
+- 谷境的武器與主線看 `src/data.js`，星等順序依遊戲的攻擊、速度、距離、失衡。
+- 聖誕窗邊看 `rules.js`、`wish/rules.js` 和 `wish/game.js`，特別確認稱號順序與時間邊界。
+- 呼嚕號的船員與波次看 `dist/data.js`，喵瓦隆的投票和派遣人數看 `lib/game.mjs`，貓俠客棧的旗陣看 `banners.json` 和 `war_banner.gd`。
+
 ## 遊戲有更新，官網就要更新
 
 遊戲只要**上線、更新、改狀態、上架、換網址、停止服務或要公告**，同一次工作就要更新官網。做法有兩種，選一種：

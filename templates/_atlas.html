@@ -1,0 +1,87 @@
+{% set tool = entry.id %}
+{% macro tr(c,e) -%}{{ c if zh else e }}{%- endmacro %}
+{% macro num(name,label,value,lo,hi) %}<label>{{ label }}<input type="number" name="{{ name }}" min="{{ lo }}" max="{{ hi }}" value="{{ value }}" required></label>{% endmacro %}
+<div class="wrap atlas" id="atlas" data-tool="{{ tool }}">
+  <form class="control-bar" hidden autocomplete="off">
+    {% if tool == 'crops' %}
+    {{ num('day',tr('播種日','Sow on day'), 2,1,14) }}{{ num('plots',tr('田地格數','Plots'),4,1,99) }}
+    {% elif tool == 'kitchen' %}
+    <label>{{ tr('手上有什麼？','Ingredient') }}<select name="item"><option value="">{{ tr('全部食材','All ingredients') }}</option>
+    {% for k,v in atlas.ingredients.items() %}<option value="{{ k }}">{{ t(v) }}</option>{% endfor %}</select></label>
+    {{ num('count',tr('計畫份數','Portions'),2,1,99) }}
+    <label>{{ tr('知名度','Fame') }}<select name="fame">{% for rate in [100,105,110] %}<option value="{{ rate }}">{{ '★' * loop.index }} · {{ rate }}%</option>{% endfor %}</select></label>
+    <label><input type="checkbox" name="flowers">{{ tr('擺花','Flowers') }}</label>
+    <label><input type="checkbox" name="perfect">{{ tr('每份完美','All perfect') }}</label>
+    {% elif tool == 'weapons' %}
+    <label>{{ tr('我重視的能力','Prioritise') }}<select name="metric">
+    {% for label in atlas.axes %}<option value="{{ loop.index0 }}">{{ t(label) }}</option>{% endfor %}</select></label>
+    <label>{{ tr('類別','Class') }}<select name="kind"><option value="">{{ tr('全部','All') }}</option><option value="blade">{{ tr('冷兵器','Melee') }}</option><option value="gun">{{ tr('槍械','Firearms') }}</option></select></label>
+    {% elif tool == 'crew' %}
+    <label>{{ tr('需要哪種船員？','Filter crew') }}<select name="role">
+    {% for k,v in [('',tr('所有船員','All crew')),('floor',tr('地面','Ground')),('high',tr('高台','High ground')),('air',tr('可對空','Anti-air')),('guard',tr('阻擋 3 隻','Block 3'))] %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+    {{ num('budget',tr('單隻罐罐上限','Max cans per cat'),18,0,99) }}
+    {% elif tool == 'titles' %}
+    <label>{{ tr('結局','Outcome') }}<select name="end"><option value="win">{{ tr('脫貧','Won') }}</option><option value="loss">{{ tr('倒下','Lost') }}</option></select></label>
+    <label>{{ tr('秒數','Seconds') }}<input type="number" min="0" step="any" value="38" name="time" required></label>
+    <div class="sub-controls" data-mode="win">
+      {{ num('taken',tr('挨拳','Hits taken'),1,0,9999) }}{{ num('hp',tr('剩餘愛心','Hearts left'),2,1,3) }}{{ num('blocked',tr('擋拳','Blocks'),0,0,9999) }}
+      <label><input type="checkbox" name="jackpot">{{ tr('刮中頭獎','Jackpot') }}</label>
+    </div>
+    <div class="sub-controls" data-mode="loss" hidden>
+      {{ num('peak',tr('最高存款','Peak balance'),50000,87,99999) }}{{ num('best',tr('最大連鎖','Best chain'),8,0,9999) }}
+    </div>
+    {% endif %}
+    <button type="reset" class="btn btn-line btn-sm">{{ tr('重設','Reset') }}</button>
+    <output aria-live="polite"></output>
+  </form>
+  {% if tool == 'kitchen' %}<p class="atlas-note">{{ tr('內用試算以同一星等計算每份價格，四捨五入後再加擺花 5 元和完美小費（基準價的 20%，四捨五入）。研發用料另計。','Dine-in orders use one fame level. Round the adjusted price per serving, then add 5 for flowers and a rounded 20% of base for perfect service if selected. Budget research separately.') }}</p>{% endif %}
+  <div class="atlas-grid {{ tool }}">
+    {% if tool == 'crops' %}
+    {% for c in atlas.crops %}<section data-days="{{ c.days }}" data-diff="{{ c.sell-c.seed }}">
+      <img class="pixel" src="{{ r }}{{ c.image }}" width="56" height="56" alt="">
+      <h3>{{ c.name if zh else c.en }}</h3><p>{{ tr('成長天數','Days to grow') }} <b>{{ c.days }}</b></p>
+      <p>{{ tr('種子','Seed') }} {{ c.seed }} · {{ tr('基礎售價','Base sale') }} {{ c.sell }}</p>
+      <p>{{ tr('每格差額','Margin per plot') }} <b>+{{ c.sell-c.seed }}</b></p>
+      <strong data-result></strong>
+    </section>{% endfor %}
+    {% elif tool == 'kitchen' %}
+    {% for dish in atlas.dishes %}
+      <section data-price="{{ dish.price }}">
+        <img class="pixel" src="{{ r }}{{ dish.image }}" width="64" height="64" alt="">
+        <small>{{ tr('初始','Initial') if loop.index <= 8 else (tr('山羊','Goat') if loop.index <= 10 else tr('溪邊','Creek')) }} · {{ t(atlas.methods[dish.kind]) }}</small>
+        <h3>{{ dish.name if zh else dish.en }}</h3>
+        <p>{{ tr('每份','Per serving') }} · {% for k,n in dish.needs.items() %}<span data-ingredient="{{ k }}" data-qty="{{ n }}">{{ t(atlas.ingredients[k]) }} × {{ n }}</span>{{ '、' if zh and not loop.last else (' + ' if not loop.last else '') }}{% endfor %}</p>
+        <p>{{ tr('基準價','Base price') }} {{ dish.price }}</p>
+        <strong data-result></strong>
+      </section>
+    {% endfor %}
+    {% elif tool == 'weapons' %}
+    {% for w in atlas.weapons %}
+      <section data-stars="{{ w.stars|join(',') }}" data-kind="{{ 'blade' if loop.index <= 6 else 'gun' }}">
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="42" height="42"><path d="{{ w.paths[0] }}" fill="currentColor"/><path d="{{ w.paths[1] }}" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>{{ w.name if zh else w.en }}</h3>
+        {% for n in w.stars %}<div class="rating">{{ t(atlas.axes[loop.index0]) }} <meter min="0" max="5" value="{{ n }}">{{ n }}</meter> {{ n }}/5</div>{% endfor %}
+        <p>{{ w.tip if zh else w.how }}</p>
+      </section>
+    {% endfor %}
+    {% elif tool == 'crew' %}
+    {% for cat in atlas.crew %}
+      <section data-cost="{{ cat.cost }}" data-tags="{{ 'floor' if cat.tile == '.' else 'high' }}{{ ' air' if cat.air else '' }}{{ ' guard' if cat.block == 3 else '' }}">
+        <img src="{{ r }}{{ cat.image }}" alt="" loading="lazy" width="88" height="100">
+        <small>{{ tr('地面','Ground') if cat.tile == '.' else tr('高台','High') }}{{ tr(' · 對空',' · Anti-air') if cat.air else '' }}</small>
+        <h3>{{ cat.name if zh else cat.en }}</h3>
+        <p>{{ tr('罐罐','Cans') }} {{ cat.cost }} · {{ tr('阻擋','Block') }} {{ cat.block }} · HP {{ cat.hp }}</p>
+        <p>{{ cat.skill if zh else cat.skill_en }}</p>
+      </section>
+    {% endfor %}
+    {% elif tool == 'titles' %}
+    {% for title in atlas.endings %}
+      <section data-ending="{{ title.id }}">
+        <small>{{ tr('脫貧','Won') if title.win else tr('倒下','Lost') }}　{{ (loop.index0 % 6) + 1 }} / 6</small>
+        <h3>{{ title.name }}</h3>
+        <p>{{ title.hint if zh else title.en }}</p>
+      </section>
+    {% endfor %}
+    {% endif %}
+  </div>
+</div>

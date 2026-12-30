@@ -1,0 +1,177 @@
+{
+  "ingredients": {
+    "egg": {
+      "zh": "雞蛋",
+      "en": "Egg"
+    },
+    "carrot": {
+      "zh": "胡蘿蔔",
+      "en": "Carrot"
+    },
+    "wheat": {
+      "zh": "小麥",
+      "en": "Wheat"
+    },
+    "tomato": {
+      "zh": "番茄",
+      "en": "Tomato"
+    },
+    "goat_milk": {
+      "zh": "羊奶",
+      "en": "Goat milk"
+    },
+    "ham": {
+      "zh": "火腿",
+      "en": "Ham"
+    },
+    "sausage": {
+      "zh": "香腸",
+      "en": "Sausage"
+    },
+    "mushroom": {
+      "zh": "野菇",
+      "en": "Mushroom"
+    },
+    "anyfish": {
+      "zh": "一般溪魚（不含金鯉）",
+      "en": "Common fish (no golden carp)"
+    }
+  },
+  "methods": {
+    "fry": {
+      "zh": "翻面",
+      "en": "Flip"
+    },
+    "bake": {
+      "zh": "烘烤",
+      "en": "Bake"
+    },
+    "mix": {
+      "zh": "攪拌",
+      "en": "Mix"
+    },
+    "simmer": {
+      "zh": "顧火",
+      "en": "Simmer"
+    }
+  },
+  "axes": [
+    {
+      "zh": "攻擊",
+      "en": "Power"
+    },
+    {
+      "zh": "速度",
+      "en": "Speed"
+    },
+    {
+      "zh": "距離",
+      "en": "Reach"
+    },
+    {
+      "zh": "失衡",
+      "en": "Stagger"
+    }
+  ],
+  "crops": [
+    "Carrot",
+    "Tomato",
+    "Wheat",
+    "Corn",
+    "Pumpkin"
+  ],
+  "dishes": [
+    "Cloud omelet",
+    "Carrot soup",
+    "Clear tomato soup",
+    "Golden roll",
+    "Sausage omelet",
+    "Ham with carrots",
+    "Egg salad roll",
+    "Tomato and ham sandwich",
+    "Goat milk pudding",
+    "Cream stew",
+    "Salt-grilled fish",
+    "Wild mushroom soup"
+  ],
+  "weapons": [
+    "Longsword",
+    "Twin blades",
+    "Katana",
+    "Greatsword",
+    "Spear",
+    "War hammer",
+    "Twin pistols",
+    "Rifle",
+    "Shotgun"
+  ],
+  "how": [
+    "Dodge mid-combo and finish with a stronger cut.",
+    "Stay on target. A pause or a hit costs you speed.",
+    "Tap again as the blade connects. Early taps miss the bonus.",
+    "Sprint or dodge into a heavy opener, then move out.",
+    "Pull back as you thrust. Aim with the tip.",
+    "Hit during a wind-up to interrupt susceptible foes.",
+    "Roll past the flank and shoot from the side or behind.",
+    "Fire as the slide stops with a click to pierce.",
+    "Push forward to close in and bounce back after firing."
+  ],
+  "crew": [
+    "Flight cadet",
+    "Standard bearer",
+    "Security chief",
+    "Laser marker",
+    "Sniper",
+    "Cutter",
+    "Disc thrower",
+    "Gravity officer",
+    "Arc technician",
+    "Paw mechanic",
+    "Nursing chief",
+    "Medic chef",
+    "Signal jammer",
+    "Projectionist",
+    "Starblade",
+    "Gravity hammer",
+    "Tower shield",
+    "Ambusher",
+    "Mortar operator",
+    "Armored guard"
+  ],
+  "skills": [
+    "Supply drop",
+    "Banner thrust",
+    "Armor shred",
+    "Red alert",
+    "Tail-wiggle aim",
+    "Midnight sprint",
+    "Triple disc",
+    "Gravity press",
+    "Chain spark",
+    "Paw slam",
+    "Purr resonance",
+    "Dinner call",
+    "Blackout",
+    "Hologram shift",
+    "Stellar flash",
+    "Station quake",
+    "Barricade",
+    "Frontier raid",
+    "Triple lob",
+    "Hold out"
+  ],
+  "endings": [
+    "Win with a jackpot.",
+    "Take no hits.",
+    "Finish in under 40 seconds.",
+    "Finish on one heart.",
+    "Block at least 11 punches.",
+    "Any other win.",
+    "Never exceed $87.",
+    "Peak at $80,000 or more.",
+    "Last under 18 seconds.",
+    "Chain at least eight groups.",
+    "Reach $50,000 at least once.",
+    "Any other loss."
+  ]
+}

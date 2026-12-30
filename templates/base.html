@@ -53,7 +53,7 @@
       </button>
       <nav class="nav" id="nav" aria-label="{{ ui.nav_aria }}">
         <ul>
-{% for key, href in [('games', 'games/'), ('news', 'news/'), ('services', 'services.html'), ('works', 'works.html'), ('about', 'about.html')] %}
+{% for key, href in [('games', 'games/'), ('guides', 'guides/'), ('wiki', 'wiki/'), ('devlog', 'devlog/'), ('news', 'news/'), ('services', 'services.html'), ('works', 'works.html'), ('about', 'about.html')] %}
           <li><a href="{{ p }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ ui['nav_' ~ key] }}</a></li>
 {% endfor %}
           <li><a class="lang" href="{{ r }}{{ '' if lang == 'en' else 'en/' }}{{ path if both_langs and path != '404.html' else '' }}" lang="{{ 'zh-Hant' if lang == 'en' else 'en' }}" hreflang="{{ 'zh-Hant' if lang == 'en' else 'en' }}">{{ '中文' if lang == 'en' else 'EN' }}</a></li>
@@ -86,6 +86,9 @@
           <div>
             <h2>{{ ui.footer_studio }}</h2>
             <ul>
+{% for shelf in shelves %}
+              <li><a href="{{ p }}{{ shelf }}/">{{ ui['nav_' ~ shelf] }}</a></li>
+{% endfor %}
               <li><a href="{{ p }}news/">{{ ui.nav_news }}</a></li>
               <li><a href="{{ p }}services.html">{{ ui.nav_services }}</a></li>
               <li><a href="{{ p }}works.html">{{ ui.nav_works }}</a></li>

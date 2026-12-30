@@ -1,0 +1,4 @@
+<figure class="puzzle">
+  <div aria-hidden="true">{% for row in ['ABCDA','ABCDA','ABCDA','DDDAB','CCCDA'] %}{% for v in row %}<span class="orb-{{ v }}">{{ v }}</span>{% endfor %}{% endfor %}</div>
+  <figcaption>{{ '七連鎖範例。上面三排由左到右是 A、B、C、D、A 五直組，最下面兩排各有一橫組 D 和 C。' if zh else 'Seven groups. The top three rows give five vertical matches (A, B, C, D, A). The last two rows add horizontal D and C triples.' }}</figcaption>
+</figure>

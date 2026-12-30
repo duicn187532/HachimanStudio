@@ -1,0 +1,822 @@
+[
+  {
+    "section": "guides",
+    "id": "first-week",
+    "game": "hachiman-farm",
+    "photo": 4,
+    "extra": 2,
+    "featured": true,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "牧場第一週，先顧好明天的早餐",
+      "lead": "第一天留下兩顆蛋，第二天開始讓另一隻貓顧田。用一週把雞舍、菜田和食堂接起來。",
+      "parts": [
+        [
+          "第 1 天，先清空雞窩",
+          "跟著妞妞刨土、播種，再換水壺澆水。剛播下去的胡蘿蔔要計入兩次夜間成長，今天開店靠的是手上的食材。先放兩顆蛋進食材櫃，剛好能研發一次雲朵蛋卷。研發會用掉材料，開店前再檢查一次庫存。",
+          "餵過的雞到了夜裡才下蛋。窩裡那顆要是沒撿，隔天早上看起來還是只有一顆。開雞洞讓雞曬太陽之前，先把窩清空，也替額外的蛋留位置。"
+        ],
+        [
+          "第 2、3 天，把補種交出去",
+          "第二天開始賣番茄種子。要種在哪一格有講究的話，自己先播，因為顧田的夥伴會優先挑便宜的種子。第一天種下又連澆兩天的胡蘿蔔，第三天早上可以收。收成時換回肉球。",
+          "第三天試著自己跑一輪。先看食材櫃，兩根胡蘿蔔能做一份已研發的濃湯。趕在上午十一點以前補好貨，再去翻開店的牌子。"
+        ],
+        [
+          "第 4 到 7 天，留一個出門日",
+          "週四食堂公休，適合去溪邊。去過之後回來看菜單，鹽烤溪魚用一條魚，野菇濃湯要兩朵野菇。週日再去鎮上看市集，平常和狸木還不夠熟也有機會買到玉米種子。",
+          "第一週結束前做個小檢查。累計招待五位客人就能買小麥。籃子只剩一顆蛋時，搭一份小麥就能做蛋沙拉包，不必再等一晚。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Your first week on the farm",
+      "lead": "Set two eggs aside, put a cat on field duty and make the coop, field and diner work together.",
+      "parts": [
+        [
+          "Day 1 · Empty the nests",
+          "Follow Niuniu through tilling, sowing and watering. A carrot needs two watered nights, so use existing ingredients for the first service. Two eggs cover the first cloud omelet research attempt. Check stock again before opening.",
+          "Fed hens lay overnight. An egg left in the nest blocks the next one. Collect first and leave a spare nest for a possible extra egg after a sunny day outside."
+        ],
+        [
+          "Days 2–3 · Delegate the field",
+          "Tomatoes go on sale on day two. Place those yourself if layout matters. Your helper spends the cheaper seeds first. Switch back to paws on the third morning to harvest carrots watered on both days.",
+          "Try a service on your own. Two carrots make one soup. Stock the cabinet before 11 a.m., then flip the sign."
+        ],
+        [
+          "Days 4–7 · Take a trip",
+          "Use the Thursday closure to visit the creek. The new recipes take one fish or two mushrooms. The Sunday market lets you buy corn before reaching the usual friendship requirement.",
+          "Check your service tally. Five guests unlock wheat seeds. Keep wheat on hand for the day you have just one egg left. Together they make an egg salad roll."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "field-duty",
+    "game": "hachiman-farm",
+    "photo": 1,
+    "extra": 3,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "顧田的貓為什麼不播種？",
+      "lead": "看水壺、看籃子，最後才看空地。跟著夥伴走一趟，就能看出工作卡在哪一步。",
+      "parts": [
+        [
+          "先看看牠走向哪裡",
+          "晴天把顧田交出去，夥伴卻走向井邊，這時候先等一下。牠會替沒澆水又還沒熟的田找水，水壺空了就先裝。下雨會跳過這一步。附近有老鼠時，牠也可能先去趕老鼠。",
+          "第一次測試時，只留一塊需要澆的田。在井和那塊田之間跟一趟，就能分辨牠在補水還是真的沒有接到工作。"
+        ],
+        [
+          "把想留的種子先種下去",
+          "妞妞教完交代顧田後，夥伴會用共用籃子的庫存補種。假如手上有一包胡蘿蔔、一包番茄、一包小麥，價格依序是 6、10、8，補種順序就會是胡蘿蔔、小麥、番茄。",
+          "牠先找刨好的空田，找不到才去刨草地。籃子見底就停。如果明天開店要用番茄，先自己種好番茄那一排，再把其他的交出去。"
+        ],
+        [
+          "收完為什麼又是一片草？",
+          "一格正常收成會拿到一份作物，原地回到草地，下輪要再刨一次。想讓手邊兩格田接著種，收成前記得先預留兩包種子。",
+          "如果看到一隻老鼠在眼前跑，試著自己撲。第一次追老鼠的機會，夥伴會特地留給你。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Why did my helper stop planting?",
+      "lead": "Check the watering can, the shared basket and the empty plots in that order. Follow the helper for one round to find out what is missing.",
+      "parts": [
+        [
+          "Watch the first destination",
+          "On a dry day an empty can sends the helper to the well before the next unripe, dry plot. Rain skips that step. A mouse can take priority over both.",
+          "Try leaving a single dry plot and following the cat from the well. You can see whether the assignment took effect without clearing a whole field."
+        ],
+        [
+          "Plant the important row yourself",
+          "Once Niuniu has taught field assignments, the helper uses the shared basket. Carrot, tomato and wheat seeds cost 6, 10 and 8. The planting order is carrot, wheat, tomato.",
+          "Tilled plots come first. Only then will the cat dig grass, stopping when seeds run out. Put in your tomato row before delegating if you need it for the diner."
+        ],
+        [
+          "Why is the grass back?",
+          "Harvesting a normal plot puts one crop in the basket and returns the tile to grass. Keep two seed packets ready to restart a pair of plots.",
+          "If a mouse runs past, try catching it yourself. Your helper leaves the very first chase to you."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "diner",
+    "game": "hachiman-farm",
+    "photo": 2,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "六顆蛋要怎麼分？開店前的備料練習",
+      "lead": "用同一籃材料，比較蛋卷、餐包和三明治的備料方式。先看一份菜會消耗什麼，再決定哪些材料要留。",
+      "parts": [
+        [
+          "先算一張最單純的單子",
+          "假設已經研發好這幾道菜，櫃裡有六顆蛋和四份小麥。全部兩兩配對，可以做三份雲朵蛋卷和兩份金穗餐包。基準價是 3 × 40 加上 2 × 60，合計 240。這組單子只要記住翻面和烘烤兩種手法。"
+        ],
+        [
+          "同樣的材料，改配蛋沙拉包",
+          "把四份小麥各配一顆蛋，就有四份蛋沙拉包。剩下兩顆蛋還能做一份雲朵蛋卷。這次的基準價合計是 4 × 64 加 40，等於 296。兩套方案差了 56，第二套會用到攪拌。",
+          "這是配料比較。客人點什麼、你能不能及時做完、當天的實際結帳，仍然要看店裡的情況。"
+        ],
+        [
+          "有一片火腿時先看番茄",
+          "番茄火腿三明治還要各一份番茄和小麥。兩樣都齊，就先別把最後一份小麥用掉。要是番茄還在田裡，手上有胡蘿蔔，就可以改配烤火腿。把料理圖鑑篩到火腿，兩種做法會排在一起。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Six eggs before service",
+      "lead": "Compare three ways to spend the same basket of eggs and wheat. Work out which ingredients to hold back before you open.",
+      "parts": [
+        [
+          "Start with pairs",
+          "With the recipes researched, six eggs and four wheat make three cloud omelets and two golden rolls. At base prices that is 3 × 40 plus 2 × 60, or 240. You need only flipping and baking."
+        ],
+        [
+          "Try egg salad rolls",
+          "Pair each wheat with an egg for four egg salad rolls. Two eggs remain for an omelet. That comes to 4 × 64 plus 40, or 296. The difference is 56 and this time you need mixing.",
+          "This is a planning exercise. Orders, timing and the final bill can change what you actually earn."
+        ],
+        [
+          "When you have one slice of ham",
+          "A tomato and ham sandwich also needs one tomato and one wheat. Save the last wheat if both are available. If the tomato is still growing, roast ham with a carrot. Select ham in the cookbook to compare both recipes."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "tree",
+    "game": "xmas",
+    "photo": 1,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "七連鎖怎麼排？從棋盤兩側開始",
+      "lead": "五乘五的棋盤放得下七組三連。先練把同色分開，讓一次放手真的算到七組。",
+      "parts": [
+        [
+          "同色要留一條縫",
+          "橫直連到三顆就會標記。已經連線的同色珠子如果上下左右碰到，就會合成一組。兩排緊貼的紅珠看起來有六顆，計算時只算一組。斜角相碰沒關係。",
+          "下圖用四個字母代表四種普通珠子。先排左側三顆 A，再排右側三顆 A，中間三直排各用不同顏色。最後從左下角湊兩條橫線。"
+        ],
+        [
+          "為什麼有時少消一顆？",
+          "放手後第一輪，一組至少四顆、盤上又沒有同色亮珠，就會留下一顆亮珠。拖著的那顆如果在這一組裡，亮珠就留在它停下的位置。下次把亮珠連進去，盤上同色一起消掉。",
+          "要練上面的排法，先挑沒有亮珠的盤面。左右兩列的 A 如果被同一次全消帶走，就少了一次獨立計數。"
+        ],
+        [
+          "算一次可以掛幾顆",
+          "每組燈光等於實際消掉的顆數，再加上前面已經算過的組數。圖上七組都是三顆，不算後續掉落就有 3＋4＋5＋6＋7＋8＋9＝42 點。空樹的前兩顆要 13 和 21 點，這一手能掛兩顆金色吊飾，還剩 8 點。",
+          "每次放手最多掛兩顆。第三顆要 29 點，接著每顆 37 點。連到四組會發光，七組才會變金色。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Building a seven-chain board",
+      "lead": "Seven triples fit on a five-by-five board. Separate matching groups so each one counts when you let go.",
+      "parts": [
+        [
+          "Leave a gap",
+          "A line needs three matching pieces. Marked pieces of the same colour that touch along an edge merge into one group. Two red triples side by side count once. Diagonal contact is safe.",
+          "Each letter below stands for a different ordinary piece. Start with A on both edges. Fill the three vertical lanes in between, then make two horizontal runs at bottom left."
+        ],
+        [
+          "Where did the fourth piece go?",
+          "On the first pass, a group of four or more leaves a glowing piece if that colour has none. If your held piece is in the group, it stays right where you released it. Match the glow later to clear its whole colour.",
+          "Practise on an ordinary board. A glow can sweep away the second A column before it gets a separate count."
+        ],
+        [
+          "Count the lights",
+          "Each group earns its cleared pieces plus the number of earlier groups. These seven triples give 3 + 4 + 5 + 6 + 7 + 8 + 9 = 42 before any cascades. On an empty tree the first two ornaments cost 13 and 21. That gives two gold ornaments and eight lights left.",
+          "One release hangs at most two. The third costs 29, later ones 37. Four groups shine and seven turn gold."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "wish",
+    "game": "xmas",
+    "photo": 2,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "從 87 元到十萬，什麼時候先拿鍋蓋？",
+      "lead": "一拳的代價會跟著存款一起長大。拿五萬元的盤面算一次，看看眼前的鈔票值不值得搶。",
+      "parts": [
+        [
+          "先算這一拳",
+          "開場三顆心，手上沒有鍋蓋。一拳扣一顆心，醫藥費為當下存款的 12% 四捨五入，至少扣 20 元，最多扣到零。開場 87 元挨一拳剩 67 元。存到五萬元，同樣一拳要付六千。",
+          "身上最多一個鍋蓋。已經有蓋時，留一組在盤邊等下一拳，用掉再補。泡麵可以補心，補不回已付掉的錢。"
+        ],
+        [
+          "讓鈔票晚一點結算",
+          "每張鈔票值 500，前面每多一組，這組的倍率加 0.5。三張排第一組是 1,500，排第三組是 3,000。盤面會先從右下方找已經連好的組。試著把鍋蓋、泡麵排在下方，鈔票放上面。",
+          "在五萬元那一局，第三組鈔票仍然抵不過一拳。聖誕老人已經要出手而你只能選一組時，優先補蓋。如果這手能直接達成十萬，就先收鈔票。放手後遊戲會算完所有連鎖，先檢查有沒有達標，再處理等著落下的拳頭。"
+        ],
+        [
+          "跨過三萬以前先留亮珠",
+          "以這局到過的最高存款判斷階段。三萬起每次會嘗試凍住三顆，六萬五起變成四顆，全盤最多凍六顆。掉回三萬以下也不會回到開場速度。亮珠不會被選去結冰，留下來就能在下一輪清同色。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "From $87 to $100,000",
+      "lead": "A punch costs more as your balance grows. Try a $50,000 board and decide whether to chase cash or take a lid.",
+      "parts": [
+        [
+          "Price the next punch",
+          "You start with three hearts and no lid. A hit costs a heart and 12% of your balance, rounded, with a $20 minimum capped at your balance. A hit at $87 leaves $67. At $50,000 it costs $6,000.",
+          "You can hold just one lid. With one in hand, leave a group near the edge to refill after the next punch. Noodles restore hearts but never refund fees."
+        ],
+        [
+          "Let the cash resolve later",
+          "Each note pays $500. Each earlier group adds 0.5 to the multiplier. Three notes pay $1,500 first or $3,000 third. The scan starts at bottom right, so try matching lids and noodles below the cash.",
+          "Even that third payout falls short of the $6,000 fee. With time for one group and a punch coming, cover up first. If the cash will take you to $100,000, grab it. The game resolves all chains and checks for a win before a pending punch."
+        ],
+        [
+          "Keep a glow before $30,000",
+          "Your peak sets the phase. Snow can freeze three pieces from $30,000 and four from $65,000, with six frozen at most. Dropping below $30,000 does not reverse the change. Glowing pieces are safe from freezing. Save one for a sweep."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "tower",
+    "game": "valley",
+    "photo": 4,
+    "extra": 1,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "從銀帶橋到第 20 層，兩次塔門怎麼開",
+      "lead": "還在草原繞圈，或敲完第一口大鐘卻上不去？先看地面上的任務，再回塔裡找下一個目標。",
+      "parts": [
+        [
+          "第一道門，在銀帶橋找第二座鐘",
+          "到晨風鎮找守衛隊長葛蘭，再去聽郵差米洛說那封退件。留意鎮上的鐘石，接著往銀帶橋走。兩座鐘都響過，才輪到穿越草原、走到塔門前。",
+          "看到冷掉的營火就去找旁邊的鐘石。先敲鐘再點火，坐下來能補血。兩處都亮過以後，回程可以用小雲鯨往返，省下再跑一次的時間。"
+        ],
+        [
+          "第 10 層之後，先回鎮上",
+          "從塔根帶回大鐘的聲音，覺得打得慢就回鎮上找鐵匠強化。爬到第 10 層，打贏守塔魔王後記得讓兩隻貓一起敲大鐘。",
+          "第一次看到傍晚時，回晨風鎮找葛蘭。選一盞燈點亮，接著再敲鐘叫小雲鯨。只在塔頂找樓梯，很容易漏掉點燈這一步。"
+        ],
+        [
+          "第 11 到 20 層，沙漠裡的鐘",
+          "到沉沙遺跡先找測繪員尤恩。這次要在沙漠重新敲兩座鐘石，再穿過沙海去塔門。塔根要打的是吞金匣。",
+          "流沙會拖慢腳步，把敵人引進沙地，自己從邊緣繞去翻沙漏，等沙子變硬再出手。第 20 層打贏巨像，敲響第二口大鐘，就是這次試玩的終點。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "From the bridge to floor 20",
+      "lead": "Stuck on the grassland or stranded after the first great bell? Follow the surface quests to get back into the tower.",
+      "parts": [
+        [
+          "The second bell is on the bridge",
+          "Speak to Captain 葛蘭 in 晨風鎮, then find the postman 米洛 and his returned letter. Check the town bell stone and head to 銀帶橋. Ring both bells before crossing the grassland to the tower.",
+          "A cold campfire needs its bell stone activated first. Light the fire and sit down to recover. Once both stops are lit you can ride the cloud whale between them."
+        ],
+        [
+          "After floor 10, go back to town",
+          "Recover the sound from the roots. If fights drag on, visit the smith. Beat the keeper on floor 10, then have both cats ring the great bell.",
+          "Return to the captain at dusk. Light one lamp in town, then call the whale. Searching for stairs on the roof can leave the lamp quest unfinished."
+        ],
+        [
+          "Floors 11–20 · The sand",
+          "Speak to the surveyor 尤恩 in 沉沙遺跡. Activate two local bell stones and cross the sand to the gate. Look for the gold-eating chest at the roots.",
+          "Draw enemies onto sand, skirt the edge and flip the hourglass to trap them. Defeat the colossus on floor 20 and ring the second great bell to finish the demo."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "combat",
+    "game": "valley",
+    "photo": 3,
+    "extra": 2,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "魔王出招時，該閃、該擋還是該打？",
+      "lead": "地上亮起來，先認顏色，再看敵人的平衡。用同一個營地練三次，每次只改一個動作。",
+      "parts": [
+        [
+          "第一趟，先學會晚一點躲",
+          "挑一隻會蓄力的敵人，先不要連按攻擊。看到地上亮起，走到預告範圍的邊緣，等攻擊快要落下才閃。對上菁英或魔王，抓準最後一刻會出現時間變慢的貓步。",
+          "紅色範圍擋不住，直接離開。碰到「兇猛的」要多等半拍；遇到「巨大的」，第一下躲過後先別回原位，地上還有餘震。"
+        ],
+        [
+          "第二趟，換一種回手方法",
+          "拿盾時在命中前舉盾可以盾反。用長劍就先打一段，中間閃一次再把連段打完，最後一刀有加成。戰鎚適合抓對方剛要出手的時機，但看到「堅韌的」就別硬拚打斷。"
+        ],
+        [
+          "第三趟，留一招給失衡",
+          "菁英和魔王站不穩時按「技」可以處決。打到半血附近，先注意對手的平衡還剩多少，等招牌動作開始再把平衡打空。",
+          "如果一直抓不到時機，換長槍後拉著刺。先讓自己多看清一輪攻擊，再換回原來那把試。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Dodge, block or interrupt?",
+      "lead": "Read the warning colour and the enemy’s balance. Try three passes through the same camp, changing one move at a time.",
+      "parts": [
+        [
+          "First pass · Wait for impact",
+          "Find an enemy with a wind-up. Move to the edge of the telegraph and dodge just before impact. A well-timed dodge against an elite or a boss can slow time.",
+          "Leave red zones even with a shield. 兇猛的 delays its swing. 巨大的 leaves an aftershock, so stay out after dodging the first hit."
+        ],
+        [
+          "Second pass · Pick a counter",
+          "Raise the shield just before a blockable hit to parry. With a longsword, dodge mid-combo and finish for a heavier last cut. Try the hammer during a wind-up, except against 堅韌的 foes that resist interruption."
+        ],
+        [
+          "Third pass · Save a skill",
+          "Press 技 when an elite or boss staggers to execute. Near half health, watch the balance gauge and try to finish breaking it as the signature attack starts.",
+          "If the timing feels too tight, try a retreating spear thrust. Watch a full attack cycle at that distance before switching back."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "opening",
+    "game": "space",
+    "photo": 3,
+    "extra": 1,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "第一關只有 20 罐，先派哪兩隻貓？",
+      "lead": "「掃地機入侵」有三波，最後一波來得最快。用初始四隻貓試兩種開局，看看你漏掉的是哪一段路。",
+      "parts": [
+        [
+          "先找轉角，再放飛行見習",
+          "第一關的三波分別有 6、8、10 隻掃地機，出現間隔從 1.7 秒縮到 1.4 秒，再縮到 1.1 秒。找一個高台能照到前後兩段路的轉角，把地面貓擺在火力範圍內。",
+          "飛行見習花 7 罐，標記雷射官花 13 罐，剛好用掉開場的 20 罐預算。先讓見習擋住第一隻，再把雷射官放上高台。見習只能擋一隻，別把牠單獨留在入口。"
+        ],
+        [
+          "第二種開局，先守後打",
+          "如果怪物總是排隊穿過去，先派 12 罐的堅甲守衛加 7 罐的飛行見習。守衛能擋三隻，放在見習後方攔漏網之魚。接著補 10 罐的切割技師或等 13 罐上高台。",
+          "上面都用基本出動費算，沒有扣掉見習出場帶來的補給。看到罐罐回來，先看路上有沒有漏怪，再決定要補哪裡。"
+        ],
+        [
+          "第三波，別把堵路當成輸出",
+          "如果守衛還活著，身後卻有掃地機跑過去，問題常在前面三隻打不完。把下一隻輸出放到能打中守衛面前的位置。若守衛先倒，改讓兩隻地面貓前後分擔。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Your first 20 cans",
+      "lead": "Three waves approach, each faster than the last. Try two openings with the four starting cats and spot where the line breaks.",
+      "parts": [
+        [
+          "Find a bend before deploying",
+          "The waves contain 6, 8 and 10 vacuums. Intervals fall from 1.7 to 1.4 to 1.1 seconds. Look for high ground that can cover both sides of a turn and put a ground cat in range.",
+          "Flight cadet costs 7 cans and Laser marker costs 13. Send the cadet to hold the first vacuum and put the marker above. The cadet blocks only one, so keep the two together."
+        ],
+        [
+          "Hold first, then add damage",
+          "If groups keep slipping through, pair Armored guard (12) with Flight cadet (7). The guard blocks three. Place it behind the cadet and save for Cutter (10) or Laser marker (13).",
+          "Both openings use base costs, before the cadet’s supply refund. Spend the extra cans where enemies actually break through."
+        ],
+        [
+          "Read the last wave",
+          "A living guard with enemies behind it may already be holding three. Put your next attacker where it can hit the front of that queue. If the guard falls first, spread the pressure across two ground positions."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "votes",
+    "game": "havalon",
+    "photo": 1,
+    "extra": 2,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "五到十人怎麼組隊？第四輪一張失敗算不算？",
+      "lead": "開桌前查人數，任務結束後對照失敗門檻。七人局最常搞混的兩種投票，分開算給你看。",
+      "parts": [
+        [
+          "表格看的是誰要出任務",
+          "左邊找總人數，上面找第幾個任務。格子內的數字是隊長要選的隊員人數。組隊遭否決時，任務還沒往前走，下一位隊長仍然看同一欄。"
+        ],
+        [
+          "全桌表決，平手就換隊長",
+          "七人局的第四個任務，隊長要選四人，但全桌七人都要投票。四票贊成就通過。八人局同樣是四票贊成，只到一半，所以會被否決。",
+          "連續五次否決會讓邪惡陣營直接獲勝。前四次都沒過時，先請反對的人提出一個明確替代人選，比整隊推翻更容易討論。"
+        ],
+        [
+          "出任務，七人以上第四輪要兩張失敗",
+          "七到十人局的第四個任務有特例，一張失敗仍然成功，兩張才失敗。五、六人局和其他輪次都只要一張。",
+          "七人局第四輪翻出一張失敗，記錄時把「任務成功」和「出現一張失敗」都寫下來。下輪保留三人、只換一人的話，討論時就能指出哪一個位置改變了。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Team sizes and the fourth mission",
+      "lead": "Look up team sizes and failure thresholds. A seven-player example separates votes on the team from cards on the mission.",
+      "parts": [
+        [
+          "Read the team size",
+          "Find the player count on the left and the mission number above. Each cell shows how many to select. A rejected team keeps the same mission column for the next leader."
+        ],
+        [
+          "Everyone votes on the team",
+          "Mission four at seven players needs four members. All seven vote and four approvals pass. At eight players, four approvals only tie, so the team is rejected.",
+          "Five consecutive rejections give evil the win. After four, ask each dissenter for one specific substitution before throwing out the entire slate."
+        ],
+        [
+          "The fourth mission exception",
+          "With seven to ten players, mission four fails at two fail cards. One still succeeds. Every other mission and every five- or six-player game requires just one fail.",
+          "Record both facts when one fail appears on a successful fourth mission. If you change one seat next time, the group can discuss exactly what changed."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "guides",
+    "id": "banners",
+    "game": "jianghu",
+    "photo": 1,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "青竹嶺的青旗，從哪一側切進去？",
+      "lead": "從竹海試招出發，沿石路往東走。先觀察護陣旗和刀兵的距離，再決定要繞路還是把人拉開。",
+      "parts": [
+        [
+          "旗邊的刀兵為什麼特別耐打？",
+          "護陣旗保護附近同隊的普通兵。假設一刀平常能打 100，其他條件相同時，護陣會讓這一下直接傷害只剩 65。旗手自己吃不到這面青旗的保護。",
+          "挑一隻靠外的刀兵，把牠帶離旗手再回頭打。用同一招比較兩個位置，比起在人堆裡反覆換武器，更容易看清楚護陣的差別。"
+        ],
+        [
+          "八萬貼側面，歐雷拉開一個槍身",
+          "選八萬時往側邊閃，等旗手的槍尖越過原來站的位置，回身先砍旗手。選歐雷時可以先退到隊伍邊緣，讓跑在前面的刀兵和後排錯開，再沿側面往旗手刺。",
+          "電腦用空白鍵閃身，滑鼠改瞄準方向。手機把左手滑動和右手拖曳瞄準分開練。先繞到側面再出招，能少吃一次迎面的槍。"
+        ],
+        [
+          "想重練，就從竹海試招開始",
+          "在這條路線兩隻貓從三級開始。按 P 或點「脈」試裝玄關，先只換一處，再走一次同樣的路。試招不會存檔，打算保留冒險進度時，回到標題選「新遊戲」。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Getting past the green banner",
+      "lead": "Start the bamboo trial and follow the stone path east. Watch the distance between the green banner and its guards before committing.",
+      "parts": [
+        [
+          "Why do those guards take so long?",
+          "The green banner protects nearby regular soldiers in its squad. A direct hit worth 100 under the same conditions becomes 65. The bearer gets no protection from its own green banner.",
+          "Draw one guard away and repeat the same strike. Keeping the weapon and move constant makes the difference easier to see."
+        ],
+        [
+          "Take the flank",
+          "With Hachiman, dodge sideways, let the spear pass and turn on the bearer. With Orei, back up until the leading guards separate from the rear, then thrust along the flank.",
+          "On desktop, dodge with Space and aim with the mouse. On mobile, practise moving with the left thumb and aiming with the right before combining them."
+        ],
+        [
+          "Practise without committing",
+          "Both cats start at level three in this trial. Press P or tap 脈 and change one node before repeating the route. The trial does not save. Choose 新遊戲 at the title screen for a persistent run."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "wiki",
+    "id": "kitchen",
+    "game": "hachiman-farm",
+    "photo": 2,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "食堂的 12 道料理與備料試算",
+      "lead": "選一樣食材，再填要做幾份。每道菜會分別列出需要的材料和預估內用收入，方便開店前對照食材櫃。",
+      "parts": [
+        [
+          "只有一顆蛋也能開工",
+          "選雞蛋，把份數改成 1。雲朵蛋卷要兩顆，香腸蛋卷和蛋沙拉包各只用一顆。山羊來了之後，有羊奶還可以做布丁。",
+          "選取食材只會找出包含它的料理。每張卡片各算一次，同一顆蛋不能同時拿去做兩道菜。"
+        ],
+        [
+          "試玩版的開放順序",
+          "前八道備好材料就能研發，另外兩道需要養山羊、兩道要先去過溪邊。食材放進櫃子，趁打烊時到爐邊研發。研發先扣一份料，分數達一半才成功。若要研發後再供應三份，至少備四份。鹽烤溪魚會先用售價最低的一般魚，金鯉不算。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Diner cookbook and portion planner",
+      "lead": "Choose an ingredient and a portion count. See ingredients and estimated dine-in revenue for each batch.",
+      "parts": [
+        [
+          "One egg left?",
+          "Select Egg and set portions to one. A cloud omelet takes two, while a sausage omelet or egg salad roll uses just one. With goat milk, pudding is another option.",
+          "Each card is an alternative. Filtering by egg does not mean the other ingredients are in stock."
+        ],
+        [
+          "Unlocks in the demo",
+          "Eight recipes need no extra unlock. Two require a goat and two a creek visit. Stock the cabinet and research at the stove while closed. Research consumes a portion before you attempt it. Score at least half to pass. For research plus three orders, bring at least four portions. Grilled fish uses the cheapest eligible fish first and excludes golden carp."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "wiki",
+    "id": "crops",
+    "game": "hachiman-farm",
+    "photo": 1,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "作物圖鑑與收成日曆",
+      "lead": "今天播種，第十四天前來得及收嗎？選遊戲裡的日期和格數，比較五種作物的生長時間與直接賣出的差額。",
+      "parts": [
+        [
+          "第 10 天種南瓜還來得及嗎？",
+          "從零開始的南瓜需要五個有水的夜晚，第 10 天播種最早第 15 天收，超過試玩期。改種玉米，第 14 天早上還趕得上。少澆一次水就會再往後推一天。",
+          "表格假設每格種一包、收一份，沒有老鼠搗亂。差額用基礎售價減種子價格，再乘上格數，沒有把料理加工算進來。"
+        ],
+        [
+          "買不到種子時",
+          "番茄第二天開始賣，小麥要先招待五位客人。玉米和南瓜平時要跟狸木先生培養交情，週日市集能提早買到玉米。手邊只有兩格時，也可以先種兩份胡蘿蔔，收成直接湊一鍋濃湯。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Crop calendar and margins",
+      "lead": "Enter a planting day and plot count to see which of five crops will be ready by day 14 and what remains after seed costs.",
+      "parts": [
+        [
+          "Can you plant pumpkins on day 10?",
+          "Pumpkins need five watered nights. Day 10 gives a day 15 harvest, outside the demo. Corn makes it on day 14 if you never miss watering.",
+          "Each plot uses one packet and gives one crop. The calculator assumes no mouse damage and multiplies sale value minus seed cost by plots, before any cooking."
+        ],
+        [
+          "When seeds are missing",
+          "Tomatoes unlock on day two and wheat after five guests. Corn and pumpkin normally require friendship with the seed merchant. Sunday’s market offers corn early. Two carrot plots will supply one soup."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "wiki",
+    "id": "weapons",
+    "game": "valley",
+    "photo": 2,
+    "extra": 0,
+    "featured": true,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "九種武器，先比你最在意的那一項",
+      "lead": "按攻擊、速度、距離或失衡重新排列武器架。每把武器的星等旁邊都有一個可以馬上試的動作。",
+      "parts": [
+        [
+          "同樣五星，怎麼選？",
+          "攻擊排在最前面的巨劍和霰彈槍都要找進場時機。習慣先閃再回頭砍，試巨劍。喜歡迎面貼上去，開完槍順勢拉開，試霰彈槍。",
+          "想在遠處慢慢看招，改按距離排序。步槍距離五星，開槍後留意滑行煞住的聲音。太早按下一發會錯過貫穿的時機。"
+        ],
+        [
+          "失衡和攻擊分開看",
+          "戰鎚的失衡五星，適合抓起手。雙刃速度五星，想維持連打就得避免被打斷。這裡列的是公開試玩版武器架的相對星等，角色裝備與實際傷害要回遊戲看。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Compare all nine weapons",
+      "lead": "Sort the rack by power, speed, reach or stagger. Each weapon has a move to try in your next encounter.",
+      "parts": [
+        [
+          "Breaking a five-star tie",
+          "Greatsword and shotgun both lead on power. Try the greatsword if you like a dodge before the first cut. Pick the shotgun if you prefer to close in and bounce away.",
+          "For a longer view, sort by reach. The rifle leads. Listen for the stop after sliding to time the next piercing shot."
+        ],
+        [
+          "Stagger versus power",
+          "The hammer gets five for stagger. Time it at the start of an attack. Twin blades get five for speed but need uninterrupted hits. These are the demo’s rack ratings. Equipment and damage still depend on your run."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "wiki",
+    "id": "titles",
+    "game": "xmas",
+    "photo": 2,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "這張收據能拿哪個稱號？",
+      "lead": "選脫貧或倒下，填這一局的數字。每組六個稱號由上到下判定，先符合的那一個會出現在收據上。",
+      "parts": [
+        [
+          "擋了十一拳，為什麼沒有鍋蓋宗師？",
+          "假設你在 45 秒時脫貧，擋了 11 拳，從頭到尾沒挨打。系統會先選「毫髮無傷」。把挨拳改成 1，剩餘愛心留 2 顆，沒有刮中頭獎，就會選到「鍋蓋宗師」。",
+          "閃電脫貧看的是實際計時小於 40 秒，開門即倒要小於 18 秒。收據顯示的秒數可能經過四捨五入，邊界附近以遊戲結算為準。"
+        ],
+        [
+          "倒下要看曾經有多少錢",
+          "如果最高曾經存到 80,000，後來被扣到 70,400，最後仍符合「就差那一點」。即使做出八連鎖，也會先拿到這個稱號。試算時填最高存款，別把最後一筆醫藥費再扣一次。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Which of the twelve titles did you earn?",
+      "lead": "Enter your result and stats. Within each outcome, the game awards the first matching title in numbered order. Names match the Chinese receipt.",
+      "parts": [
+        [
+          "Why did eleven blocks miss the lid title?",
+          "A 45-second win with eleven blocks and no hits gives 毫髮無傷. Change hits to one and hearts to two with no jackpot. Now 鍋蓋宗師 takes the slot.",
+          "The clock must be strictly below 40 or 18 seconds for the respective time checks. A receipt can show rounded time. The in-game result takes precedence."
+        ],
+        [
+          "Use the high-water mark",
+          "Reaching $80,000 and falling back to $70,400 still qualifies for 就差那一點, ahead of even an eight-chain loss. Enter your peak before the last fee."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "wiki",
+    "id": "crew",
+    "game": "space",
+    "photo": 2,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "呼嚕號的 20 位船員",
+      "lead": "用罐罐預算和站位挑下一位出動的貓。每張船員卡都有基本費用、阻擋數、生命值和本領名稱。",
+      "parts": [
+        [
+          "只有十二罐，先看地上還是天上？",
+          "地面漏怪就選「阻擋 3 隻」，上限 12 罐時能找到堅甲守衛。空中漏怪就切成「可對空」，會看到靜頻干擾官和幻像投影員。前者能減速，後者能投影出八萬去幫忙擋路。"
+        ],
+        [
+          "別把高台和對空混在一起",
+          "彈道拋投手站在高台，卻沒有一般對空標記。要接飛行波，先用對空篩選確認。表中的數字是基礎值，沒有套入改裝、部門加成或出動折扣。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "All 20 crew members",
+      "lead": "Filter by budget and position. Each portrait lists base cost, block count, health and the skill to look for.",
+      "parts": [
+        [
+          "Twelve cans left",
+          "Filter for three blocks with a budget of 12 to find Armored guard. Switch to anti-air for Signal jammer and Projectionist. One slows enemies and the other projects a hologram to help hold the path."
+        ],
+        [
+          "High ground and anti-air",
+          "Mortar operator uses high ground but lacks the normal anti-air flag. Check the anti-air list before a flying wave. Values are shown before upgrades, faction bonuses and discounts."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "devlog",
+    "id": "mouse",
+    "game": "hachiman-farm",
+    "photo": 1,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "那隻還沒看到就跑掉的老鼠",
+      "lead": "任務請你去撲老鼠，歐雷卻搶先一步。顧田的夥伴需要學會一件小事，把第一次留給你。",
+      "parts": [
+        [
+          "兩件都做對了，玩家卻沒得玩",
+          "老鼠跑進田裡，顧田的貓會把牠趕回洞裡。從保住作物的角度看，越快越好。偏偏第一次抓老鼠還牽著地下室的發現。試玩時發生過這樣的情況，任務條才剛叫人去追，田已經乾乾淨淨。",
+          "只把老鼠跑慢一點，夥伴還是能先到；乾脆關掉趕鼠，玩家去鎮上時又沒人守田。得改的是夥伴出手的條件。"
+        ],
+        [
+          "先看你抓過沒有，再看你站在哪裡",
+          "顧田的貓挑工作之前會先看累計抓鼠次數。只要還是零，這一隻就留給玩家。抓過以後，再看玩家是否還在牧場，和老鼠之間的距離有沒有小於 420 個遊戲座標單位。人在旁邊，牠就讓開。",
+          "所以第一次看見歐雷從老鼠旁邊走過，牠可能正要去幫你澆水。等你自己撲過一次，又走遠了，趕鼠才重新排到牠的工作前面。"
+        ],
+        [
+          "換個位置看這條規則",
+          "下次看到老鼠先停在牠附近，再跑遠一點，看看顧田的夥伴什麼時候轉身。要保留的是玩家能親手做出第一次發現的那幾秒鐘。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "The mouse that disappeared too soon",
+      "lead": "The quest asks you to catch a mouse. Orei gets there first. A good helper needs to know when to stand aside.",
+      "parts": [
+        [
+          "Two systems doing their jobs",
+          "The field helper chases a mouse back to its hole to protect the crop. The first catch also leads to the cellar. In a playtest the task appeared, but the field was clear before the player could act.",
+          "Slowing the mouse would still leave the helper free to beat you to it. Removing the job would leave the field exposed while you are in town. The deciding factor is when to intervene."
+        ],
+        [
+          "First check your history, then your position",
+          "Before choosing a job, the helper checks the number of mice you caught. Zero reserves the chase for you. After that, the cat checks whether you are on the farm and closer than 420 world units to the mouse. If so, it steps aside.",
+          "Orei may walk past a mouse to water the field. Once you have a catch and move away, chasing mice can take priority again."
+        ],
+        [
+          "Watch from two distances",
+          "After your first catch, stand near the next mouse, then move away. Watch when the helper turns around. Those few seconds of waiting protect a discovery you get to make yourself."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "devlog",
+    "id": "challenge",
+    "game": "xmas",
+    "photo": 2,
+    "extra": 0,
+    "featured": true,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "分享出去的那盤珠子，朋友怎麼拿到的？",
+      "lead": "兩支手機打開同一個挑戰，開場的鈔票和鍋蓋會落在同一格。連結裡其實沒有存下二十五顆珠子的位置。",
+      "parts": [
+        [
+          "先寄一個起點",
+          "普通開局會抽出一個數字，當作這局的起點。分享時，這個數字用數字和英文字母縮短，和輸贏、成績、挨拳次數一起放進連結。朋友按下挑戰，就從相同的數字重新開始排珠。",
+          "排第一盤的時候，由左到右一格一格放。要是新珠子會和左邊兩顆或上面兩顆湊成三連，就重抽這格。這樣輪到你伸手時，盤面不會自己先消一輪。"
+        ],
+        [
+          "刮刮樂不能把下一顆鈔票抽走",
+          "假如所有抽選都排在同一列，先多刮一張，下一顆補進來的珠子就會換掉。遊戲把補珠、刮獎和雪球拆成三列，各自往前走。刮獎只移動刮獎那一列。",
+          "兩個人做出不同的第一手，清掉的格數和留下的亮珠都不同，第二盤當然也會分岔。同一個起點讓兩個人能討論第一手要怎麼走，後面就看各自怎麼接了。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "How a challenge link recreates your board",
+      "lead": "Two phones open the same challenge and see cash and lids in identical places. The link never stored all 25 positions.",
+      "parts": [
+        [
+          "Send a starting point",
+          "A normal round draws a number. Sharing encodes it in base 36 next to the outcome, result and hit count. Your friend uses that number to deal the board again.",
+          "The board fills left to right. A piece that would make a triple with its two left or upper neighbours is rerolled. The opening board waits for the player."
+        ],
+        [
+          "A scratch card should not steal a banknote",
+          "If every draw used one queue, an extra scratch would change the next falling piece. Pieces, prizes and snow use three separate sequences. A scratch moves only the prize sequence.",
+          "Different moves leave different gaps and glows. The shared opening lets friends discuss the first move, then see where their choices take them."
+        ]
+      ]
+    }
+  },
+  {
+    "section": "devlog",
+    "id": "distance",
+    "game": "valley",
+    "photo": 3,
+    "extra": 0,
+    "featured": false,
+    "date": "2026-12-30",
+    "zh": {
+      "title": "為什麼退一步，長槍反而更痛？",
+      "lead": "同一個閃避動作，放在長劍、長槍和巨劍手裡，接下來要做的事完全不同。",
+      "parts": [
+        [
+          "把三把武器帶到同一個轉角",
+          "選一個能重複遇見的敵人，站在牠伸手就打得到的地方。長劍先出手，敵人要反擊時閃開，再接完最後一刀。這次閃避會保留連段，還替收尾那刀加重。",
+          "換巨劍再做一次，值得留意的是閃完的第一下。巨劍吃得到衝刺或閃避帶來的衝勁，第一刀打完就能往旁邊走，準備下一次進場。"
+        ],
+        [
+          "長槍把距離交回左手",
+          "長槍的甜蜜點在槍尖。兩隻貓和怪物擠成一團時，攻擊還是能碰到，卻吃不到槍尖那一下。往後拉著刺，把空間讓出來，才更容易維持距離。",
+          "武器架上的距離星等能告訴你哪一把摸得到遠處。要真正分出手感，試著觀察每次打中以後，自己的左手想往哪裡推。想追、想退、想繞到背後，答案各有一把合適的武器。"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Why a spear likes a step back",
+      "lead": "Dodge with a longsword, a spear and a greatsword. The same input invites three different follow-ups.",
+      "parts": [
+        [
+          "Three weapons at the same corner",
+          "Use the same enemy at arm’s length. Start a longsword combo, dodge the counter and finish. The dodge preserves the sequence and adds weight to the last cut.",
+          "Swap to a greatsword. Now the important strike is the opener after the dodge. Momentum from a sprint or evade feeds that first hit. Step aside and set up the next entry."
+        ],
+        [
+          "The spear puts distance in your left hand",
+          "A spear rewards its tip. Packed in beside the enemy, a thrust can connect without landing that sweet spot. Pull back as you attack to keep room in front.",
+          "Reach stars tell you what can connect. To feel the difference, pay attention to what your movement hand wants after a hit. Chasing, retreating and flanking each suit a different weapon."
+        ]
+      ]
+    }
+  }
+]

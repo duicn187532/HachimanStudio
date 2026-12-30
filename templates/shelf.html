@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from "_library.html" import cards with context %}
+{% block main %}
+{% set zh = lang == 'zh' %}
+{% set group = library|selectattr('section','equalto',section)|list %}
+<section class="wrap shelf">
+  <div class="head">
+    <div><h1>{{ ui['nav_' ~ section] }}</h1><p>{{ t(site.handbook[section]) }}</p></div>
+    <nav class="book-tabs" aria-label="{{ '遊戲手冊' if zh else 'Handbook' }}">
+    {% for k in shelves %}<a href="{{ p }}{{ k }}/"{% if k == section %} aria-current="page"{% endif %}>{{ ui['nav_' ~ k] }}</a>{% endfor %}
+    </nav>
+  </div>
+  <div class="book-tabs game-switch" data-enhance hidden>
+    <button type="button" value="" aria-pressed="true">{{ '全部' if zh else 'All' }} · {{ group|length }}</button>
+    {% for g in games if g.id in group|map(attribute='game')|list %}
+      <button type="button" value="{{ g.id }}" aria-pressed="false">{{ g.short }}</button>
+    {% endfor %}
+  </div>
+  {{ cards(group) }}
+</section>
+{% endblock %}
+{% block after %}<script src="{{ asset('assets/js/atlas.js') }}"></script>{% endblock %}

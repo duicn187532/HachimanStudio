@@ -28,7 +28,7 @@
   <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=0e3a89b8">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=621e1366">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Christmas by the Window","url":"https://hachimanstudio.com/en/games/xmas.html","description":"A Christmas drag-and-match game with two ways to play. Decorate the Tree has no timer and no way to lose, with Hachiman and Orei keeping you company. Who Made That Wish? is the parody: someone asked Santa for a world with no poor people, and he is handling it in person.","image":"https://hachimanstudio.com/assets/img/games/xmas-og.jpg","genre":"Drag-and-match puzzle","gamePlatform":"Web (phone and computer)","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://xmas.hachimanstudio.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://hachimanstudio.com/en/games/"},{"@type":"ListItem","position":2,"name":"Christmas by the Window","item":"https://hachimanstudio.com/en/games/xmas.html"}]}]}</script>
 </head>
 <body>
@@ -44,6 +44,9 @@
       <nav class="nav" id="nav" aria-label="Main menu">
         <ul>
           <li><a href="../games/" aria-current="page">Games</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a href="../wiki/">Atlas</a></li>
+          <li><a href="../devlog/">Devlog</a></li>
           <li><a href="../news/">News</a></li>
           <li><a href="../services.html">Services</a></li>
           <li><a href="../works.html">Work</a></li>
@@ -71,6 +74,7 @@
             <div class="actions">
               <a class="btn btn-tone" href="https://xmas.hachimanstudio.com/" target="_blank" rel="noopener" data-play="xmas">Play now<span class="sr"> (opens in a new tab)</span></a>
               <a class="btn btn-tone-line" href="https://xmas.hachimanstudio.com/wish/" target="_blank" rel="noopener" data-play="xmas">Play the parody<span class="sr"> (opens in a new tab)</span></a>
+              <a class="btn btn-tone-line" href="#handbook">Player resources</a>
             </div>
             <div class="social" data-stats="xmas" hidden>
               <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> Like <b data-n="up">0</b></button>
@@ -96,6 +100,16 @@
         </div>
       </section>
 
+      <section class="wrap reading-list" id="handbook">
+        <h2>Player handbook</h2>
+  <ul class="book-links">
+    <li><a href="../guides/tree.html"><small>Guides</small>Building a seven-chain board<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../guides/wish.html"><small>Guides</small>From $87 to $100,000<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../wiki/titles.html"><small>Atlas</small>Which of the twelve titles did you earn?<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../devlog/challenge.html"><small>Devlog</small>How a challenge link recreates your board<span aria-hidden="true">↗</span></a></li>
+  </ul>
+
+      </section>
       <div class="wrap article-grid">
 <nav class="toc-mobile" aria-label="On this page">
   <details>
@@ -111,7 +125,7 @@
   </details>
 </nav>
         <div class="prose">
-<p>A December evening. Hachiman and Orei are leaning on the windowsill, looking at a tree with nothing on it yet. Drag a piece around, line up three, and an ornament goes on the tree. The game is in Traditional Chinese.</p>
+<p>A December evening. Hachiman and Orei are leaning on the windowsill, looking at a tree with nothing on it yet. Drag a piece around, line up three and collect lights for the next ornament. The game is in Traditional Chinese.</p>
 <p>One address holds two ways to play. Pick one on the start page, and come back with the mode button at the top right.</p>
 
 <h2 id="modes">Two ways to play</h2>
@@ -123,7 +137,7 @@
 <h2 id="tree">Decorating the tree</h2>
 <ol>
   <li>Hold a piece and drag it. The pieces it passes move out of the way.</li>
-  <li>Let go, and every line of three or more goes onto the tree.</li>
+  <li>Release a horizontal or vertical line of three or more to earn lights. The first ornament takes 13.</li>
   <li>More groups at once make brighter ornaments: a four-chain glows, a seven-chain is golden.</li>
   <li>A line of four leaves a glowing piece behind. Match it again to clear every piece of its kind.</li>
   <li>Hachiman and Orei make wishes, and sometimes bring you a glowing piece.</li>
@@ -189,10 +203,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#xmas-20261225">New lines for Santa in “Who Made That Wish?”</a></h3>
-    <ul>
-      <li>He is now set on ending poverty, and has something to say when he punches, when you drop, when you get rich and when you share.</li>
-    </ul>
+    <h3><a href="../news/#xmas-20261225">New lines for Santa in “Who Made That Wish?”</a></h3>
   </div>
 </li>
 <li class="news-row" id="xmas-20261224-2" data-game="xmas" data-type="update">
@@ -201,11 +212,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#xmas-20261224-2">&#34;Who made that wish?&#34; now shows where you rank</a></h3>
-    <ul>
-      <li>When a round ends, the receipt tells you what top percentage of all players you are in. The share text and picture include it.</li>
-      <li>The game now counts players and plays anonymously. See the privacy policy.</li>
-    </ul>
+    <h3><a href="../news/#xmas-20261224-2">&#34;Who made that wish?&#34; now shows where you rank</a></h3>
   </div>
 </li>
 <li class="news-row" id="xmas-20261224" data-game="xmas" data-type="update">
@@ -214,13 +221,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#xmas-20261224">Who Made That Wish?: challenge edition</a></h3>
-    <ul>
-      <li>Santa fights harder: three hearts, and from $30,000 his snowballs freeze pieces</li>
-      <li>Twelve titles to collect</li>
-      <li>Share your result picture; friends who open your link play the same board</li>
-      <li>The tree game chains more: ornaments glow at four and turn golden at seven</li>
-    </ul>
+    <h3><a href="../news/#xmas-20261224">Who Made That Wish?: challenge edition</a></h3>
   </div>
 </li>
 <li class="news-row" id="xmas-20261223-2" data-game="xmas" data-type="update">
@@ -229,12 +230,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#xmas-20261223-2">Christmas by the Window: clearer blocking</a></h3>
-    <ul>
-      <li>A blocked punch now looks like one: no screen shake, and it tells you that you took no damage</li>
-      <li>Santa shows it hurts the moment he hits the lid</li>
-      <li>A short studio video plays after a game, and you can close it</li>
-    </ul>
+    <h3><a href="../news/#xmas-20261223-2">Christmas by the Window: clearer blocking</a></h3>
   </div>
 </li>
 <li class="news-row" id="xmas-20261223" data-game="xmas" data-type="release">
@@ -243,12 +239,7 @@
     <span class="tag tag-release">Launch</span>
   </div>
   <div class="news-text">
-    <h3><a href="#xmas-20261223">Christmas by the Window is open to play</a></h3>
-    <ul>
-      <li>Decorate the tree: drag the pieces, with no timer and no way to lose</li>
-      <li>Who Made That Wish?: Santa punches you in first person while you match your way out of being poor</li>
-      <li>No download, just open the page</li>
-    </ul>
+    <h3><a href="../news/#xmas-20261223">Christmas by the Window is open to play</a></h3>
   </div>
 </li>
           </ol>
@@ -323,6 +314,9 @@
           <div>
             <h2>Studio</h2>
             <ul>
+              <li><a href="../guides/">Guides</a></li>
+              <li><a href="../wiki/">Atlas</a></li>
+              <li><a href="../devlog/">Devlog</a></li>
               <li><a href="../news/">News</a></li>
               <li><a href="../services.html">Services</a></li>
               <li><a href="../works.html">Work</a></li>

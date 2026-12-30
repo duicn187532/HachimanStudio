@@ -1,0 +1,656 @@
+{
+  "crops": [
+    {
+      "image": "assets/img/handbook/item_carrot.png",
+      "name": "胡蘿蔔",
+      "days": 2,
+      "seed": 6,
+      "sell": 14
+    },
+    {
+      "image": "assets/img/handbook/item_tomato.png",
+      "name": "番茄",
+      "days": 3,
+      "seed": 10,
+      "sell": 22
+    },
+    {
+      "image": "assets/img/handbook/item_wheat.png",
+      "name": "小麥",
+      "days": 3,
+      "seed": 8,
+      "sell": 18
+    },
+    {
+      "image": "assets/img/handbook/item_corn.png",
+      "name": "玉米",
+      "days": 4,
+      "seed": 14,
+      "sell": 34
+    },
+    {
+      "image": "assets/img/handbook/item_pumpkin.png",
+      "name": "南瓜",
+      "days": 5,
+      "seed": 18,
+      "sell": 48
+    }
+  ],
+  "dishes": [
+    {
+      "id": "omelet",
+      "image": "assets/img/handbook/item_omelet.png",
+      "name": "雲朵蛋卷",
+      "needs": {
+        "egg": 2
+      },
+      "price": 40,
+      "kind": "fry"
+    },
+    {
+      "id": "potage",
+      "image": "assets/img/handbook/item_potage.png",
+      "name": "胡蘿蔔濃湯",
+      "needs": {
+        "carrot": 2
+      },
+      "price": 52,
+      "kind": "simmer"
+    },
+    {
+      "id": "broth",
+      "image": "assets/img/handbook/item_broth.png",
+      "name": "番茄清湯",
+      "needs": {
+        "tomato": 2
+      },
+      "price": 78,
+      "kind": "simmer"
+    },
+    {
+      "id": "roll",
+      "image": "assets/img/handbook/item_roll.png",
+      "name": "金穗餐包",
+      "needs": {
+        "wheat": 2
+      },
+      "price": 60,
+      "kind": "bake"
+    },
+    {
+      "id": "sausage_omelet",
+      "image": "assets/img/handbook/item_omelet.png",
+      "name": "香腸蛋卷",
+      "needs": {
+        "sausage": 1,
+        "egg": 1
+      },
+      "price": 78,
+      "kind": "fry"
+    },
+    {
+      "id": "ham_roast",
+      "image": "assets/img/handbook/item_roast.png",
+      "name": "胡蘿蔔烤火腿",
+      "needs": {
+        "ham": 1,
+        "carrot": 1
+      },
+      "price": 104,
+      "kind": "bake"
+    },
+    {
+      "id": "sandwich",
+      "image": "assets/img/handbook/item_sandwich.png",
+      "name": "蛋沙拉包",
+      "needs": {
+        "wheat": 1,
+        "egg": 1
+      },
+      "price": 64,
+      "kind": "mix"
+    },
+    {
+      "id": "tomato_ham",
+      "image": "assets/img/handbook/item_sandwich.png",
+      "name": "番茄火腿三明治",
+      "needs": {
+        "ham": 1,
+        "tomato": 1,
+        "wheat": 1
+      },
+      "price": 152,
+      "kind": "mix"
+    },
+    {
+      "id": "pudding",
+      "image": "assets/img/handbook/item_custard.png",
+      "name": "羊奶布丁",
+      "needs": {
+        "goat_milk": 1,
+        "egg": 1
+      },
+      "price": 92,
+      "kind": "bake"
+    },
+    {
+      "id": "stew",
+      "image": "assets/img/handbook/item_stew.png",
+      "name": "奶油燉菜",
+      "needs": {
+        "goat_milk": 1,
+        "carrot": 1
+      },
+      "price": 98,
+      "kind": "simmer"
+    },
+    {
+      "id": "grilled_fish",
+      "image": "assets/img/handbook/food_fish.png",
+      "name": "鹽烤溪魚",
+      "needs": {
+        "anyfish": 1
+      },
+      "price": 96,
+      "kind": "fry"
+    },
+    {
+      "id": "mushroom_soup",
+      "image": "assets/img/handbook/food_mushroom.png",
+      "name": "野菇濃湯",
+      "needs": {
+        "mushroom": 2
+      },
+      "price": 92,
+      "kind": "simmer"
+    }
+  ],
+  "weapons": [
+    {
+      "paths": [
+        "M41 7l-3 9-18 18-6-6L32 10z",
+        "M9 25l14 14M14 34l-7 7"
+      ],
+      "name": "長劍",
+      "stars": [
+        3,
+        3,
+        2,
+        3
+      ],
+      "tip": "閃避不會打斷連段。中間閃一次再打完，最後一刀特別重。"
+    },
+    {
+      "paths": [
+        "M40 8l-1 8-17 17-5-5L34 9zM8 8l1 8 8 8 5-5-8-9zM31 33l-5-5 5-5 2 2z",
+        "M13 24l11 11M16 33l-6 7M35 24L24 35M32 33l6 7"
+      ],
+      "name": "雙刃",
+      "stars": [
+        2,
+        5,
+        1,
+        2
+      ],
+      "tip": "一直砍中就越來越快、越來越痛。停手或被打到就慢下來。"
+    },
+    {
+      "paths": [
+        "M42 6C35 20 27 28 16 35l-3-4C24 25 33 17 42 6z",
+        "M10 27l9 11M12 36l-6 5"
+      ],
+      "name": "太刀",
+      "stars": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "tip": "砍中的那一刻才按下一刀，又快又重。搶著按就沒有。"
+    },
+    {
+      "paths": [
+        "M43 5l-2 14-19 19-12-12L29 7z",
+        "M7 23l18 18M13 35l-7 7"
+      ],
+      "name": "巨劍",
+      "stars": [
+        5,
+        1,
+        3,
+        5
+      ],
+      "tip": "帶著跑步或閃避的衝勁，第一刀最重。砍完就走，別站著。"
+    },
+    {
+      "paths": [
+        "M43 5l-3 14-5-1-5-5-1-5z",
+        "M32 16L6 42M26 16l6 6"
+      ],
+      "name": "長槍",
+      "stars": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "tip": "槍尖打到才痛，太近會鈍。搖桿往後拉著按，邊退邊刺。"
+    },
+    {
+      "paths": [
+        "M18 13L31 4l13 14-9 12z",
+        "M25 22L7 42"
+      ],
+      "name": "戰鎚",
+      "stars": [
+        4,
+        1,
+        2,
+        5
+      ],
+      "tip": "敵人正要出手時砸下去，會打斷牠，而且特別痛。"
+    },
+    {
+      "paths": [
+        "M5 13h33l4 4v7H23l-2 4h-5l-4 13H4l4-17H5z",
+        "M23 25c1 6-2 8-6 7"
+      ],
+      "name": "雙槍",
+      "stars": [
+        2,
+        5,
+        4,
+        1
+      ],
+      "tip": "搖桿推哪裡，就往哪裡邊衝、邊翻邊開槍。正面打不痛，繞到側面、背後才痛。打完閃避，落地就裝好子彈。"
+    },
+    {
+      "paths": [
+        "M2 27l11-7h13v-3h4v3h16v4H32l-2 5h-5l-2 7h-5l1-7h-5L4 36z",
+        "M17 13h14M20 13v5M28 13v5"
+      ],
+      "name": "步槍",
+      "stars": [
+        4,
+        2,
+        5,
+        2
+      ],
+      "tip": "開完槍會滑出去。煞住、喀一聲的時候再按，那一發會貫穿。"
+    },
+    {
+      "paths": [
+        "M2 29l13-9h31v4H29v5h-6l-3 6h-5l2-6h-3L5 38z",
+        "M29 28h15"
+      ],
+      "name": "霰彈槍",
+      "stars": [
+        5,
+        2,
+        2,
+        4
+      ],
+      "tip": "推向敵人會撲上去開槍，越近越痛，轟完自己彈開。"
+    }
+  ],
+  "crew": [
+    {
+      "name": "飛行見習",
+      "role": "melee",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 7,
+      "block": 1,
+      "hp": 300,
+      "air": false,
+      "skill": "呼叫補給艙",
+      "image": "assets/img/crew/card_hachiman_cadet.png"
+    },
+    {
+      "name": "艦隊旗手",
+      "role": "melee",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 9,
+      "block": 2,
+      "hp": 420,
+      "air": false,
+      "skill": "旗槍突刺",
+      "image": "assets/img/crew/card_hachiman_banner.png"
+    },
+    {
+      "name": "呼嚕保全長",
+      "role": "melee",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 13,
+      "block": 1,
+      "hp": 520,
+      "air": false,
+      "skill": "三連破甲爪",
+      "image": "assets/img/crew/card_hachiman_marshal.png"
+    },
+    {
+      "name": "標記雷射官",
+      "role": "ranged",
+      "cat": "歐雷",
+      "tile": "h",
+      "cost": 13,
+      "block": 0,
+      "hp": 240,
+      "air": true,
+      "skill": "紅點通緝",
+      "image": "assets/img/crew/card_orei_marker.png"
+    },
+    {
+      "name": "遠域狙擊官",
+      "role": "ranged",
+      "cat": "歐雷",
+      "tile": "h",
+      "cost": 15,
+      "block": 0,
+      "hp": 200,
+      "air": true,
+      "skill": "扭屁股瞄準",
+      "image": "assets/img/crew/card_orei_longshot.png"
+    },
+    {
+      "name": "切割技師",
+      "role": "melee",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 10,
+      "block": 2,
+      "hp": 360,
+      "air": false,
+      "skill": "半夜暴衝",
+      "image": "assets/img/crew/card_hachiman_cutter.png"
+    },
+    {
+      "name": "迴旋切盤手",
+      "role": "ranged",
+      "cat": "八萬",
+      "tile": "h",
+      "cost": 15,
+      "block": 0,
+      "hp": 260,
+      "air": true,
+      "skill": "三盤齊發",
+      "image": "assets/img/crew/card_hachiman_disc.png"
+    },
+    {
+      "name": "重力守務長",
+      "role": "block",
+      "cat": "歐雷",
+      "tile": ".",
+      "cost": 18,
+      "block": 3,
+      "hp": 1250,
+      "air": false,
+      "skill": "重力加壓",
+      "image": "assets/img/crew/card_orei_warden.png"
+    },
+    {
+      "name": "鏈電修務官",
+      "role": "ranged",
+      "cat": "歐雷",
+      "tile": "h",
+      "cost": 14,
+      "block": 0,
+      "hp": 230,
+      "air": true,
+      "skill": "連鎖跳火",
+      "image": "assets/img/crew/card_orei_chain.png"
+    },
+    {
+      "name": "工務拍退手",
+      "role": "melee",
+      "cat": "歐雷",
+      "tile": ".",
+      "cost": 8,
+      "block": 1,
+      "hp": 340,
+      "air": false,
+      "skill": "肉球全力拍",
+      "image": "assets/img/crew/card_orei_slapper.png"
+    },
+    {
+      "name": "星艦療護長",
+      "role": "support",
+      "cat": "歐雷",
+      "tile": "h",
+      "cost": 15,
+      "block": 0,
+      "hp": 240,
+      "air": false,
+      "skill": "呼嚕共振場",
+      "image": "assets/img/crew/card_orei_carechief.png"
+    },
+    {
+      "name": "星艦醫廚官",
+      "role": "support",
+      "cat": "八萬",
+      "tile": "h",
+      "cost": 12,
+      "block": 0,
+      "hp": 210,
+      "air": false,
+      "skill": "全艦開飯",
+      "image": "assets/img/crew/card_hachiman_galley.png"
+    },
+    {
+      "name": "靜頻干擾官",
+      "role": "support",
+      "cat": "八萬",
+      "tile": "h",
+      "cost": 12,
+      "block": 0,
+      "hp": 230,
+      "air": true,
+      "skill": "全頻當機",
+      "image": "assets/img/crew/card_hachiman_static.png"
+    },
+    {
+      "name": "幻像投影員",
+      "role": "support",
+      "cat": "歐雷",
+      "tile": "h",
+      "cost": 10,
+      "block": 0,
+      "hp": 210,
+      "air": true,
+      "skill": "代班八萬",
+      "image": "assets/img/crew/card_orei_mirage.png"
+    },
+    {
+      "name": "星旅刃客",
+      "role": "melee",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 16,
+      "block": 2,
+      "hp": 560,
+      "air": false,
+      "skill": "星塵一閃",
+      "image": "assets/img/crew/card_hachiman_wanderer.png"
+    },
+    {
+      "name": "重力戰鎚",
+      "role": "melee",
+      "cat": "歐雷",
+      "tile": ".",
+      "cost": 16,
+      "block": 2,
+      "hp": 520,
+      "air": false,
+      "skill": "全站都聽見",
+      "image": "assets/img/crew/card_orei_gravhammer.png"
+    },
+    {
+      "name": "塔盾衛士",
+      "role": "block",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 14,
+      "block": 3,
+      "hp": 900,
+      "air": false,
+      "skill": "先把門堵住",
+      "image": "assets/img/crew/card_hachiman_tower.png"
+    },
+    {
+      "name": "邊域伏擊爪",
+      "role": "melee",
+      "cat": "八萬",
+      "tile": ".",
+      "cost": 10,
+      "block": 0,
+      "hp": 340,
+      "air": false,
+      "skill": "邊域突襲",
+      "image": "assets/img/crew/card_hachiman_stalker.png"
+    },
+    {
+      "name": "彈道拋投手",
+      "role": "ranged",
+      "cat": "歐雷",
+      "tile": "h",
+      "cost": 11,
+      "block": 0,
+      "hp": 280,
+      "air": false,
+      "skill": "三連拋投",
+      "image": "assets/img/crew/card_orei_lobber.png"
+    },
+    {
+      "name": "堅甲守衛",
+      "role": "block",
+      "cat": "歐雷",
+      "tile": ".",
+      "cost": 12,
+      "block": 3,
+      "hp": 820,
+      "air": false,
+      "skill": "還能再撐",
+      "image": "assets/img/crew/card_orei_riot.png"
+    }
+  ],
+  "endings": [
+    {
+      "id": "jackpot",
+      "win": true,
+      "name": "歐皇脫貧",
+      "hint": "靠刮刮樂頭獎脫貧"
+    },
+    {
+      "id": "untouched",
+      "win": true,
+      "name": "毫髮無傷",
+      "hint": "一拳都沒挨就脫貧"
+    },
+    {
+      "id": "flash",
+      "win": true,
+      "name": "閃電脫貧",
+      "hint": "40 秒內脫貧"
+    },
+    {
+      "id": "last",
+      "win": true,
+      "name": "最後一口氣",
+      "hint": "剩一顆心脫貧"
+    },
+    {
+      "id": "lids",
+      "win": true,
+      "name": "鍋蓋宗師",
+      "hint": "擋下 11 拳再脫貧"
+    },
+    {
+      "id": "rich",
+      "win": true,
+      "name": "脫貧成功",
+      "hint": "脫貧"
+    },
+    {
+      "id": "zen",
+      "win": false,
+      "name": "視錢財如浮雲",
+      "hint": "一毛都沒賺就倒下"
+    },
+    {
+      "id": "close",
+      "win": false,
+      "name": "就差那一點",
+      "hint": "存到八萬卻倒下"
+    },
+    {
+      "id": "door",
+      "win": false,
+      "name": "開門即倒",
+      "hint": "撐不到 18 秒"
+    },
+    {
+      "id": "chain",
+      "win": false,
+      "name": "很會連，還是窮",
+      "hint": "打出 8 連鎖卻倒下"
+    },
+    {
+      "id": "middle",
+      "win": false,
+      "name": "小康幻覺",
+      "hint": "存到五萬卻倒下"
+    },
+    {
+      "id": "poor",
+      "win": false,
+      "name": "仍然窮",
+      "hint": "沒脫貧就倒下"
+    }
+  ],
+  "sizes": [
+    [
+      2,
+      3,
+      2,
+      3,
+      3
+    ],
+    [
+      2,
+      3,
+      4,
+      3,
+      4
+    ],
+    [
+      2,
+      3,
+      3,
+      4,
+      4
+    ],
+    [
+      3,
+      4,
+      4,
+      5,
+      5
+    ],
+    [
+      3,
+      4,
+      4,
+      5,
+      5
+    ],
+    [
+      3,
+      4,
+      4,
+      5,
+      5
+    ]
+  ]
+}

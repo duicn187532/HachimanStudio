@@ -13,6 +13,7 @@ on:
       - "assets/js/site.js"
       - "assets/js/alive.js"
       - "assets/js/social.js"
+      - "assets/js/atlas.js"
       - "assets/img/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:

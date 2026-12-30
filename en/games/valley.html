@@ -28,7 +28,7 @@
   <link rel="preload" href="../../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=0e3a89b8">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=621e1366">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Round Cat Tales: The Valley","url":"https://hachimanstudio.com/en/games/valley.html","description":"A fantasy 3D action RPG. Hachiman and Orei fight monsters, forge their gear and climb the tower at the end of the valley. The demo has nine weapons and two landscapes, goes up to floor 20 and runs in your browser.","image":"https://hachimanstudio.com/assets/img/games/valley-og.jpg","genre":"3D action RPG","gamePlatform":"Web (computer and phone)","applicationCategory":"Game","playMode":"https://schema.org/SinglePlayer","author":{"@type":"Organization","@id":"https://hachimanstudio.com/#studio","name":"HACHIMAN STUDIO","alternateName":"八萬工作室","url":"https://hachimanstudio.com/","logo":"https://hachimanstudio.com/assets/img/brand/logo-512.png","foundingDate":"2026-11","founder":{"@type":"Person","name":"Hachiman's Dad"},"sameAs":["https://github.com/duicn187532","https://www.threads.com/@joe0910","https://discord.gg/ePsvGJyeF8","https://duicn187532.itch.io/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","url":"https://valley.hachimanstudio.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://hachimanstudio.com/en/games/"},{"@type":"ListItem","position":2,"name":"The Valley","item":"https://hachimanstudio.com/en/games/valley.html"}]}]}</script>
 </head>
 <body>
@@ -44,6 +44,9 @@
       <nav class="nav" id="nav" aria-label="Main menu">
         <ul>
           <li><a href="../games/" aria-current="page">Games</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a href="../wiki/">Atlas</a></li>
+          <li><a href="../devlog/">Devlog</a></li>
           <li><a href="../news/">News</a></li>
           <li><a href="../services.html">Services</a></li>
           <li><a href="../works.html">Work</a></li>
@@ -70,6 +73,7 @@
 </ul>
             <div class="actions">
               <a class="btn btn-tone" href="https://valley.hachimanstudio.com/" target="_blank" rel="noopener" data-play="valley">Play now<span class="sr"> (opens in a new tab)</span></a>
+              <a class="btn btn-tone-line" href="#handbook">Player resources</a>
             </div>
             <div class="social" data-stats="valley" hidden>
               <button type="button" class="vote" data-vote="1" aria-pressed="false"><span aria-hidden="true">👍</span> Like <b data-n="up">0</b></button>
@@ -95,6 +99,16 @@
         </div>
       </section>
 
+      <section class="wrap reading-list" id="handbook">
+        <h2>Player handbook</h2>
+  <ul class="book-links">
+    <li><a href="../guides/tower.html"><small>Guides</small>From the bridge to floor 20<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../guides/combat.html"><small>Guides</small>Dodge, block or interrupt?<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../wiki/weapons.html"><small>Atlas</small>Compare all nine weapons<span aria-hidden="true">↗</span></a></li>
+    <li><a href="../devlog/distance.html"><small>Devlog</small>Why a spear likes a step back<span aria-hidden="true">↗</span></a></li>
+  </ul>
+
+      </section>
       <div class="wrap article-grid">
 <nav class="toc-mobile" aria-label="On this page">
   <details>
@@ -211,10 +225,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261225-2">Try all nine weapons from the start</a></h3>
-    <ul>
-      <li>All nine weapons now stand in the opening hall. Pull one out to use it, and come back to swap any time.</li>
-    </ul>
+    <h3><a href="../news/#valley-20261225-2">Try all nine weapons from the start</a></h3>
   </div>
 </li>
 <li class="news-row" id="valley-20261225" data-game="valley" data-type="update">
@@ -223,15 +234,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261225">The demo now climbs to floor 20</a></h3>
-    <ul>
-      <li>The tower has been rebuilt. Floors 1 to 10 rise through the meadow and floors 11 to 20 through the sunken ruins. Ring the great bell on floor 20 to finish the demo. The full version is on its way.</li>
-      <li>New floor mechanisms: strike the swinging bell to send it crashing into foes, or flip the hourglass to harden the quicksand and trap them.</li>
-      <li>Time on the meadow has stopped at morning. Ring the bell stones to set the sun moving again.</li>
-      <li>Both sky whales have been remade and flying is freer. Riding the pig now has real starts and stops.</li>
-      <li>The camera sits close behind your cat, enemies take turns attacking, and speech appears in a caption below.</li>
-      <li>Existing saves carry over with levels and gear intact. If you had climbed higher, you will continue from within the first 20 floors.</li>
-    </ul>
+    <h3><a href="../news/#valley-20261225">The demo now climbs to floor 20</a></h3>
   </div>
 </li>
 <li class="news-row" id="valley-20261224-2" data-game="valley" data-type="update">
@@ -240,12 +243,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261224-2">The Valley update: every townsperson remade</a></h3>
-    <ul>
-      <li>All 17 townsfolk are new, each with their own face, eyes and habits: Milo the mailman pulls a letter out of his quills to read, Vera blows the powder ash off her paw, and once the great furnace in Ashhill Camp is lit, Dag swings a hammer at the anvil</li>
-      <li>They look at you, nod and gesture while you talk</li>
-      <li>Your progress from the previous version carries over</li>
-    </ul>
+    <h3><a href="../news/#valley-20261224-2">The Valley update: every townsperson remade</a></h3>
   </div>
 </li>
 <li class="news-row" id="valley-20261224" data-game="valley" data-type="update">
@@ -254,19 +252,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261224">The Valley update: a town in every region, and all-new monsters</a></h3>
-    <ul>
-      <li>A new opening: your partner leads the way and teaches as you walk, so you reach the labyrinth and the tower sooner</li>
-      <li>Clearing a floor of a labyrinth or the tower now raises two doors: one to the next floor, one back to the valley</li>
-      <li>Four new towns that come to life when you ring their bell stone. Trade materials at Crescent Spring Market, light the lighthouse at Morning Mist Pier to clear the fog off the lake, forge weapons up to +12 at the great furnace in Ashhill Camp, and choose one town's strength to carry into the tower at the star dial of Cloud Ferry</li>
-      <li>All 23 monsters and bosses have been remade, every one of them round and sturdy</li>
-      <li>The boar you ride is now a little pink pig</li>
-      <li>The game opens faster on phones</li>
-      <li>Fixed: a boss's horns, legs and tail breaking after a single hit</li>
-      <li>Fixed: bounties giving far too much experience, which sent your level soaring</li>
-      <li>Fixed: low bridge railings that could not be jumped over</li>
-      <li>Your progress from the previous version carries over</li>
-    </ul>
+    <h3><a href="../news/#valley-20261224">The Valley update: a town in every region, and all-new monsters</a></h3>
   </div>
 </li>
 <li class="news-row" id="valley-20261223" data-game="valley" data-type="update">
@@ -275,17 +261,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261223">The Valley update: every weapon now has its own way to fight</a></h3>
-    <ul>
-      <li>Swings, shots and the feel of every hit have been rebuilt for all nine weapon types</li>
-      <li>Each weapon asks for a different habit: slip in one dodge before you finish a sword combo, step back as you thrust the spear, circle to the side with the pistols</li>
-      <li>The first time you pick up a new weapon type, your partner tells you how to use it</li>
-      <li>The three guns no longer shoot standing still: the cats dash, slide and flip as they fire</li>
-      <li>Six melee weapons have new heavy attacks</li>
-      <li>Monsters now bend the way the blade travels, and heavy cuts hold for longer</li>
-      <li>Fixed: cuts landing from too far away, repeated presses of the skill button cutting the previous move short, and some moves carrying the cats off cliffs</li>
-      <li>Your progress from the previous version carries over</li>
-    </ul>
+    <h3><a href="../news/#valley-20261223">The Valley update: every weapon now has its own way to fight</a></h3>
   </div>
 </li>
 <li class="news-row" id="valley-20261220" data-game="valley" data-type="update">
@@ -294,15 +270,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261220">The Valley, remade: everyone starts fresh</a></h3>
-    <p>Saves from the old version no longer work.</p>
-    <ul>
-      <li>Start with a longsword, or a sword and a shield. The shield blocks, and with good timing it knocks attacks away</li>
-      <li>A new main story: help Milo the mailman deliver returned letters</li>
-      <li>Ring a bell stone and a small cloud whale comes to fly both cats across the valley</li>
-      <li>You choose your own gear. The game no longer picks for you</li>
-      <li>Phones have a jump button, and you can play upright too</li>
-    </ul>
+    <h3><a href="../news/#valley-20261220">The Valley, remade: everyone starts fresh</a></h3>
   </div>
 </li>
           </ol>
@@ -315,15 +283,7 @@
     <span class="tag tag-update">Update</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261218">New models for both cats, and a new address</a></h3>
-    <ul>
-      <li>Both cats have new models, and close combat has been reanimated</li>
-      <li>Ultimates and finishers have camera shots of their own, and you learn moves one by one as you level up</li>
-      <li>The new address is valley.hachimanstudio.com</li>
-      <li>Phones use the power-saving graphics by default, and loading is faster</li>
-      <li>Fixed buttons and characters getting stuck</li>
-      <li>Added anonymous usage statistics, which you can turn off in the settings</li>
-    </ul>
+    <h3><a href="../news/#valley-20261218">New models for both cats, and a new address</a></h3>
   </div>
 </li>
 <li class="news-row" id="valley-20261217" data-game="valley" data-type="release">
@@ -332,8 +292,7 @@
     <span class="tag tag-release">Launch</span>
   </div>
   <div class="news-text">
-    <h3><a href="#valley-20261217">The Valley opens for play</a></h3>
-    <p>Hachiman and Orei walk into five regions to climb, glide and take on the bosses of the tower. It runs in your browser.</p>
+    <h3><a href="../news/#valley-20261217">The Valley opens for play</a></h3>
   </div>
 </li>
             </ol>
@@ -409,6 +368,9 @@
           <div>
             <h2>Studio</h2>
             <ul>
+              <li><a href="../guides/">Guides</a></li>
+              <li><a href="../wiki/">Atlas</a></li>
+              <li><a href="../devlog/">Devlog</a></li>
               <li><a href="../news/">News</a></li>
               <li><a href="../services.html">Services</a></li>
               <li><a href="../works.html">Work</a></li>

@@ -1,0 +1,21 @@
+{% macro links(items) %}
+  <ul class="book-links">
+  {% for b in items %}
+    <li><a href="{{ p }}{{ b.path }}"><small>{{ b.category }}</small>{{ b.title }}<span aria-hidden="true">↗</span></a></li>
+  {% endfor %}
+  </ul>
+{% endmacro %}
+{% macro cards(items) %}
+  <ul class="books">
+    {% for b in items %}
+    <li data-book="{{ b.game }}">
+      <a href="{{ p }}{{ b.path }}">
+        <img src="{{ r }}{{ thumb(b.picture.src) }}" loading="lazy" alt="" width="640" height="360">
+        <div><small>{{ b.source_game.short }}　/　{{ b.category }}</small>
+          <h3>{{ b.title }}</h3><p>{{ b.lead }}</p>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
